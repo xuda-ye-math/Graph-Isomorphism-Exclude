@@ -8,17 +8,19 @@
 
 [Paper (PDF)](Paper/main.pdf) · [LaTeX source](Paper/main.tex) · [Reading guide](Paper/README.md) · [Proof outline](Pseudo-Proofs/README.md) · [Interactive proof](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Pseudo-Proofs/dependencies.html) · [BibTeX](citation.bib)
 
+**Related project** · [Graph Isomorphism at Bounded Maximum Degree is FPT](https://github.com/xuda-ye-math/Graph-Isomorphism) · [English site](https://xuda-ye-math.github.io/Graph-Isomorphism/) · [中文主页](https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html)
+
 ## English
 
 Let $G,H$ be simple undirected graphs on at most $n$ vertices each. Suppose neither contains a subdivision of the complete graph $K_h$. For $h\ge 3$ and $n\ge 2$, [Theorem 1](Paper/main.pdf#page=3) gives a deterministic isomorphism algorithm with worst-case bit complexity
 
 $$
-T(n,h)\le h^{O(\log h)}\,n^{O(1)}.
+T(n,h) \le h^{O(\log h)}n^{O(1)}.
 $$
 
-**The only inputs are the two graphs.** The algorithm returns generators of both full automorphism groups, even on a negative instance. If the graphs are isomorphic, it also returns an isomorphism $\sigma$. With maps composed from left to right, all matches form the coset $\operatorname{Aut}(G)\sigma$.
+**The only inputs are the two graphs.** The algorithm returns generators of both full automorphism groups, even on a negative instance. If the graphs are isomorphic, it also returns an isomorphism $\sigma$. With maps composed from left to right, all matches form the coset $\mathrm{Aut}(G)\sigma$.
 
-The exponent of $n$ is independent of $h$. For each fixed $C>0$, the bound is polynomial in $n$ when $h\le 2^{C\sqrt{\log(n+2)}}$. [Table 2](Paper/main.pdf#page=6) gives choices of $h$ from maximum degree, treewidth, Euler genus and deletion parameters. For example, maximum degree at most $d$ allows $h=d+2$. A graph may also exclude a subdivision of $K_4$ while having arbitrarily high degree.
+The exponent of $n$ is independent of $h$. The algorithm runs in polynomial time whenever $h\le 2^{O(\sqrt{\log n})}$. [Table 2](Paper/main.pdf#page=6) gives choices of $h$ from maximum degree, treewidth, Euler genus and deletion parameters. For example, maximum degree at most $d$ allows $h=d+2$. A graph may also exclude a subdivision of $K_4$ while having arbitrarily high degree.
 
 ### Why a small boundary matters
 
@@ -37,7 +39,7 @@ In general, a component contributes a coset of possible boundary labelings. Ther
 | How does the factor improve from $2^{O(h)}$ to $h^{O(\log h)}$? | [Sections 6–8](Paper/main.pdf#page=25) and [Section 9.3](Paper/main.pdf#page=43) | [Strict descent](Pseudo-Proofs/3_labels/7_descent.md#3_labels/7_descent::thm::descent) |
 | How are long incidence rows compared? | [Appendix B](Paper/main.pdf#page=47) | [Incidence moments](Pseudo-Proofs/1_groups/5_moments.md#1_groups/5_moments::def::moments) |
 
-The [hypergraph corollary](Paper/main.pdf#page=9) handles $n$ vertices and $m$ explicitly listed edge occurrences in $(n+2)^{O(\log(n+2))}(m+1)^{O(1)}$ bit operations. Repeated edges are allowed.
+The [hypergraph corollary](Paper/main.pdf#page=9) handles $n$ vertices and $m$ explicitly listed edge occurrences in $n^{O(\log n)}(m+1)^{O(1)}$ bit operations. Repeated edges are allowed.
 
 The proof uses Neuen’s [structural results](Pseudo-Proofs/references.md#references::ref::Neuen) and the explicit-action algorithms of [Ye, Chu and Lin](https://xuda-ye-math.github.io/Graph-Isomorphism/). See the [references](Pseudo-Proofs/references.md) for the precise inputs from earlier work.
 
@@ -48,12 +50,12 @@ Open [index.html](index.html) locally to use the English homepage and [offline r
 给定两个各有至多 $n$ 个顶点的简单无向图 $G,H$。如果两图都不含完全图 $K_h$ 的细分作为子图，那么对 $h\ge 3$、$n\ge 2$，[定理 1](Paper/main.pdf#page=3) 给出的确定性同构算法满足以下最坏情形比特复杂度上界
 
 $$
-T(n,h)\le h^{O(\log h)}\,n^{O(1)}.
+T(n,h) \le h^{O(\log h)}n^{O(1)}.
 $$
 
-**算法只需输入两个图，无需给出 $h$。** 无论两图是否同构，算法都输出两个完整自同构群的生成集。若两图同构，算法还输出一个同构映射 $\sigma$。按从左到右复合映射的约定，全部同构映射恰好组成陪集 $\operatorname{Aut}(G)\sigma$。
+**算法只需输入两个图，无需给出 $h$。** 无论两图是否同构，算法都输出两个完整自同构群的生成集。若两图同构，算法还输出一个同构映射 $\sigma$。按从左到右复合映射的约定，全部同构映射恰好组成陪集 $\mathrm{Aut}(G)\sigma$。
 
-其中 $n$ 的指数与 $h$ 无关。对任意固定常数 $C>0$，只要 $h\le 2^{C\sqrt{\log(n+2)}}$，算法就在多项式时间内完成。[表 2](Paper/main.pdf#page=6) 给出了如何利用最大度、树宽、欧拉亏格或删除参数选取 $h$。例如，最大度不超过 $d$ 时可取 $h=d+2$。反过来，即使图中不含 $K_4$ 的细分，最大度仍可任意大。
+其中 $n$ 的指数与 $h$ 无关。只要 $h\le 2^{O(\sqrt{\log n})}$，算法就在多项式时间内完成。[表 2](Paper/main.pdf#page=6) 给出了如何利用最大度、树宽、欧拉亏格或删除参数选取 $h$。例如，最大度不超过 $d$ 时可取 $h=d+2$。反过来，即使图中不含 $K_4$ 的细分，最大度仍可任意大。
 
 ### 小边界上的匹配问题
 
@@ -70,7 +72,7 @@ $$
 | 如何把参数因子从 $2^{O(h)}$ 降至 $h^{O(\log h)}$？ | [第 6–8 节](Paper/main.pdf#page=25) 和[第 9.3 节](Paper/main.pdf#page=43) | [陪集的逐层细化](Pseudo-Proofs/3_labels/7_descent.md#3_labels/7_descent::thm::descent) |
 | 如何比较子集族的关联矩阵？ | [附录 B](Paper/main.pdf#page=47) | [关联矩](Pseudo-Proofs/1_groups/5_moments.md#1_groups/5_moments::def::moments) |
 
-[超图同构推论](Paper/main.pdf#page=9) 适用于至多有 $n$ 个顶点、显式列出至多 $m$ 条超边的输入，允许重边。比特复杂度为 $(n+2)^{O(\log(n+2))}(m+1)^{O(1)}$。
+[超图同构推论](Paper/main.pdf#page=9) 适用于至多有 $n$ 个顶点、显式列出至多 $m$ 条超边的输入，允许重边。比特复杂度为 $n^{O(\log n)}(m+1)^{O(1)}$。
 
 证明使用了 [Neuen 的结构定理](Pseudo-Proofs/references.md#references::ref::Neuen) 和 [Ye、Chu、Lin 的有界度图同构论文](https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html) 中的显式群作用算法。具体引用见[参考文献](Pseudo-Proofs/references.md)。
 

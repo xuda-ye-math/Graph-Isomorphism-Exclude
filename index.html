@@ -107,13 +107,14 @@ window.MathJax = {
     <a class="secondary" href="#cite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6v6q0 5-6 6l3-6H4zM14 6h6v6q0 5-6 6l3-6h-3z"/></svg>Cite</a>
     <a class="secondary" href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M10 5H4v15h15v-6"/></svg>GitHub</a>
   </nav>
+  <p class="fine">Related paper · <a href="https://xuda-ye-math.github.io/Graph-Isomorphism/">Graph Isomorphism at Bounded Maximum Degree is FPT</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism">Repository</a></p>
 </header>
 <main>
 <section class="thm" aria-labelledby="statement">
   <h2 class="label" id="statement">Main theorem <span><a href="Paper/main.pdf#page=3">Theorem 1 · p. 3</a><a href="Paper/main.pdf#page=42">Proof · p. 42</a></span></h2>
   <p>Let $G$ and $H$ be simple undirected graphs on at most $n$ vertices each. Suppose neither contains a subdivision of $K_h$. Our deterministic algorithm decides isomorphism and returns generators of <strong>both automorphism groups</strong>, even for nonisomorphic graphs. If they are isomorphic, it also returns one isomorphism. For $h\ge 3$ and $n\ge 2$, the worst-case bit cost satisfies</p>
   <p class="eq">\[T(n,h)\le h^{O(\log h)}\,n^{O(1)}.\]</p>
-  <p>The algorithm takes only the two graphs as input. The exponent of $n$ is independent of $h$. For each fixed $C&gt;0$, it runs in <a href="Paper/main.pdf#page=6">polynomial time</a> whenever $h\le 2^{C\sqrt{\log(n+2)}}$.</p>
+  <p>The algorithm takes only the two graphs as input. The exponent of $n$ is independent of $h$. The algorithm runs in <a href="Paper/main.pdf#page=6">polynomial time</a> whenever $h\le 2^{O(\sqrt{\log n})}$.</p>
 </section>
 <h2 id="guide">One boundary, many components</h2>
 <p>Remove the two diamonds from either graph in <a href="Paper/main.pdf#page=2">Figure 1</a>. Four identical paths remain. Any one path can be matched to any other if we can choose which diamond goes where. Can one choice work for all four?</p>
@@ -148,7 +149,7 @@ window.MathJax = {
     </nav>
   </div>
 </section>
-<p class="fine"><a href="Paper/main.tex">LaTeX source</a> · <a href="Paper/README.md">Build instructions</a> · <a href="Pseudo-Proofs/README.md">Outline by topic</a> · <a href="https://xuda-ye-math.github.io/Graph-Isomorphism/">Related paper on bounded degree</a></p>
+<p class="fine"><a href="Paper/main.tex">LaTeX source</a> · <a href="Paper/README.md">Build instructions</a> · <a href="Pseudo-Proofs/README.md">Outline by topic</a></p>
 <div class="cite-head"><h2 id="cite">Cite</h2><a href="citation.bib" download>Download BibTeX ↓</a></div>
 <pre>@misc{YeChuZhang2026,
   author = {Ye, Xuda and Chu, Deming and Zhang, Zhihan},
