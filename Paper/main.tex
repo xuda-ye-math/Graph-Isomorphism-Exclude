@@ -1,0 +1,43 @@
+\documentclass[11pt,letterpaper]{article}
+\input{preamble}
+\title{Graph Isomorphism with an\\Excluded Topological Minor}
+\author[1]{Xuda Ye}
+\author[2]{Deming Chu}
+\author[3]{Zhihan Zhang}
+\affil[1]{Department of Mathematics, Purdue University}
+\affil[2]{Department of Computer Science, Purdue University}
+\affil[3]{Department of Computer Science and Operations Research, Université de Montréal}
+\date{\today}
+
+\begin{document}
+\linespread{1.065}\selectfont
+\thispagestyle{empty}
+\maketitle
+\pagestyle{fancy}
+
+\input{sections/01-introduction}
+\clearpage
+\input{sections/02-families}
+\input{sections/03-transport}
+\input{sections/04-cores}
+\input{sections/05-extension}
+\input{sections/06-labelings}
+\input{sections/07-linear}
+\input{sections/08-simple}
+\Needspace{11\baselineskip}
+\input{sections/09-exclusion}
+\Needspace{24\baselineskip}
+\input{sections/10-conclusion}
+
+\Needspace{29\baselineskip}
+\appendix
+\input{appendices/a-parameters}
+\clearpage
+\input{appendices/b-subsets}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

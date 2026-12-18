@@ -1,0 +1,315 @@
+\section{Transport of subset families by incidence moments}\label{sec:subset-proof}
+
+We prove Proposition~\ref{prop:subsets}. A permutation of $I$ acts on ordered pairs of points, so we can compare the numbers of sets containing each pair. Counts on longer tuples carry more information. At the length where they determine the family, writing down the tuples may already take too long. We shall keep just one row for each listed set. Agreement of the counts at one length will give an action on the span of these rows in which we can compare counts at twice that length.
+
+After a change of basis the matrices on the span need have no visible permutation structure. We first prove the linear result that permits this change. We use the group calculations of Sections~\ref{sec:permutation} and~\ref{sec:tables} and the module constructions of Sections~\ref{sec:one-summand} and~\ref{sec:tensor}. None of these calls requires the subset comparison or the graph algorithm.
+
+\subsection{Nonmodular representations and minimum indices}\label{sec:minimum-indices}
+
+% PP Pseudo-Proofs/1_groups/4_nonmodular.md#1_groups/4_nonmodular::def::linear
+\begin{definition}\label{def:nonmodular}
+In \emph{nonmodular vector transport} we are given $\Gamma\Le S_v$ in $\widehat\Gamma_t$, a prime $p$ with $p\nmid |\Gamma|$, a linear action $\rho$ of $\Gamma$ on a row space over $\F_p$ and two vectors $x,y$. The matrices of the generators are given. We seek the complete answer in $\Gamma$ for $x\rho(g)=y$. The size $N$ in \eqref{eq:size} includes $p$ by value.
+\end{definition}
+
+In Section~\ref{sec:tensor} we obtained \eqref{eq:tensor} from a simple module. To bound the sum of the logarithms of the minimum indices, \eqref{eq:source} used the origin of that module in a permutation group. Here the module can be arbitrary. The freedom to choose the characteristic will allow us to bound this sum by the logarithm of the dimension alone.
+
+% PP Pseudo-Proofs/1_groups/4_nonmodular.md#1_groups/4_nonmodular::lem::index
+\begin{lemma}\label{lem:ordinary-index}
+For a nonabelian finite simple group $T$ let $D_0(T)$ be the least dimension of a nontrivial irreducible complex representation. There is an absolute constant $C$ such that
+\begin{equation}\label{eq:ordinary-index}
+                           \mu(T)\Le D_0(T)^C .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use the simple group families in \citet[Table~4.1]{YCL}. Every nontrivial representation of $T$ is faithful. In $A_j$, disjoint three-cycles generate an elementary abelian subgroup of rank $\lfloor j/3\rfloor$. The characters occurring on restriction must separate its elements. Thus $D_0(A_j)\Ge\lfloor j/3\rfloor$, while the natural action gives $\mu(A_j)\Le j$.
+
+Consider a classical group of natural dimension $l\Ge16$ and field parameter $q$. Its projective point action has a nontrivial orbit and the matrix field has size at most $q^2$, giving $\mu(T)\Le q^{2l}$. Use the copy of $\operatorname{SL}_j(q)$ up to scalars in the natural model of \citet[Definition~5.5 and the proof of Lemma~5.6]{YCL}. In the linear case take $j=l$. Otherwise choose $j\Ge(l-2)/2$ hyperbolic pairs. Act by a matrix and its inverse transpose on the two halves, fixing the remaining space. For a unitary form use entries in the fixed field. In the orthogonal case perfectness puts the image in the derived group.
+
+The subgroup of upper unitriangular matrices with free entries only in the first row survives the scalar quotient faithfully. Identify it with the rows $a\in\F_q^{j-1}$. For a fixed nontrivial additive character $\psi$ of $\F_q$, its characters are $a\mapsto\psi(az)$ for columns $z\in\F_q^{j-1}$. They are distinct since each nonzero linear form is onto. The group $\operatorname{SL}_{j-1}(q)$ on the remaining coordinates normalizes this subgroup and is transitive on the nonzero columns. At least one nontrivial character occurs on restriction, so all of them occur. Since $j-1\Ge l/4$, we have
+\begin{equation*}
+          D_0(T)\Ge q^{j-1}-1,\qquad
+          \mu(T)\Le q^{2l}\Le \bigl(D_0(T)+1\bigr)^8.
+\end{equation*}
+
+The remaining groups of Lie type have bounded rank. For rank $r$, \citet[Proposition~2.3]{GPS20} give $|T|<D_0(T)^{8r^2}$, and $\mu(T)\Le |T|$. The sporadic groups and any exceptional small cases can be absorbed by increasing $C$, since $D_0(T)\Ge2$.
+\end{proof}
+
+% PP Pseudo-Proofs/1_groups/4_nonmodular.md#1_groups/4_nonmodular::lem::weight
+\begin{lemma}\label{lem:nonmodular-weight}
+Let $X$ be a homogeneous leaf obtained by splitting a simple summand in Definition~\ref{def:nonmodular}. Put $\delta=\dim_E X$. Index the nonabelian simple factors in \eqref{eq:tensor} by $\nu$, with multiplicity. Then
+\begin{equation}\label{eq:nonmodular-weight}
+                   \Sigma=\sum_\nu\log\mu(T_\nu)\Le 2C\log\delta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First let $p\nmid |T|$. The dimensions of the simple modules of $T$ over $\overline{\F}_p$ are the ordinary irreducible degrees, with the trivial module corresponding to the trivial character. To see this, localize the ring of integers of the cyclotomic field of $|T|$-th roots of unity at a prime above $p$. The local ring $\mathcal O$ contains all the ordinary character values and $|T|$ is a unit. For each ordinary irreducible character $\chi$ take the central idempotent
+\begin{equation*}
+               e_\chi=\frac{\chi(1)}{|T|}\sum_{g\in T}\chi(g^{-1})g.
+\end{equation*}
+These idempotents are orthogonal and sum to one. Each $\mathcal O[T]e_\chi$ is a direct summand of a finite free module over a local ring, hence free. Extending to the complex numbers gives its rank $\chi(1)^2$.
+
+After reduction and extension to $\overline{\F}_p$ the summands therefore retain these dimensions. The algebra is semisimple by averaging, and its center has the class sums as a basis. The number of simple matrix blocks is consequently the number of ordinary irreducible characters. Each reduced summand is nonzero and must account for exactly one block. The trivial idempotent remains the averaging operator. This proves the assertion on dimensions.
+
+Each $T_\nu$ is a section of a subgroup of $\Gamma$, so $p\nmid |T_\nu|$. Its action on $X_\nu$ in Lemma~\ref{lem:tensor} is projective. Conjugation $B\mapsto A^{-1}BA$ on $\End_E(X_\nu)$ is independent of the scalar chosen for the lift $A$, and only scalar matrices act trivially. This genuine faithful representation has a nontrivial simple constituent over $\overline{\F}_p$. Hence $D_0(T_\nu)\Le e_\nu^2$. Applying \eqref{eq:ordinary-index} to the factors in the dimension product \eqref{eq:tensor} gives
+\begin{equation*}
+                \sum_\nu\log\mu(T_\nu)\Le 2C\sum_\nu\log e_\nu
+                                      \Le 2C\log\delta.
+\end{equation*}
+The change of characteristic enters only in the estimate.
+\end{proof}
+
+\subsection{Nonmodular vector transport}\label{sec:nonmodular-vectors}
+
+A vector in a tensor product can have many expressions as a sum of pure tensors. Choosing an expression and matching its terms could lose a map. Instead we use linear projections that separate vectors in a fourth tensor power. This power allows the elementary abelian layers to be treated on permuted lines. The fourth power that will occur in the incidence calculation has a different origin, the doubling of the order of a moment.
+
+In \citet[Definition~7.19 and Theorem~24.11]{YCL} the module must have a permutation source. A permutation presentation of the acting group alone gives no such source for the compressed row space. We use the coordinate construction of that paper and bound its cost by \eqref{eq:nonmodular-weight}. Coprimality also simplifies the comparison at each coordinate.
+
+\Needspace{11\baselineskip}
+% PP Pseudo-Proofs/1_groups/4_nonmodular.md#1_groups/4_nonmodular::lem::coordinate
+\begin{lemma}\label{lem:projected-lines}
+Let $Y\Le \Gamma$ be the group of a leaf $X$ as in Lemma~\ref{lem:nonmodular-weight}. Write $\rho$ for its action on $X$, also after extension of scalars, and retain $N$ for the original input size. Over an explicit finite extension $F$ of $E$ one can construct surjections
+\begin{equation}\label{eq:leaf-projections}
+       \pi_\alpha:(F\otimes_E X)^{\otimes4}\longrightarrow W_\alpha,\qquad
+                      \bigcap_\alpha\ker\pi_\alpha=0 .
+\end{equation}
+The group $Y$ permutes $(\delta+2)^{O(1)}$ labels. Its maps $D_{\alpha,g}:W_\alpha\to W_{\alpha^g}$ satisfy
+\begin{equation}\label{eq:leaf-transitions}
+    \pi_\alpha D_{\alpha,g}=\rho(g)^{\otimes4}\pi_{\alpha^g},\qquad
+    D_{\alpha,g}D_{\alpha^g,h}=D_{\alpha,gh}.
+\end{equation}
+The construction and the complete transport of two given lines of $W_\alpha$ under the label stabilizer $Y_\alpha$ each take $(\mathfrak q_t N)^{O(1)}$ bit operations.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:sections} each simple section of $Y$ embeds in $S_t$. In particular $\mu(T_\nu)\Le t$. We use \citet[Proposition~4.18]{YCL} with parameter $t$ to construct the letter actions. The permutation degree $v$ enters only the polynomial factor of the running time. For each simple factor in \eqref{eq:tensor} its stabilizer induces a group between the inner and the full automorphism groups of $T_\nu$. The factor itself supplies the inner automorphisms. An element inducing the identity changes the lifts by a character of $T_\nu$, trivial by perfectness. Its matrix then centralizes their span, so it is scalar by Lemma~\ref{lem:tensor}. This gives the projective action required on each factor.
+
+Apply \citet[Lemma~7.20, Definition~7.21 and Lemma~23.16]{YCL} with composition bound $t$. Group the four copies of each factor. For each active elementary abelian layer of prime exponent $r$ use the joint eigenlines of the commuting tensor operators in \citet[Lemma~7.10]{YCL}. They are permuted by $Y$ and an extension of degree $r$ over $E$ suffices. Each such $r$ divides $d_\ell$. Taking the least common multiple of these exponents gives a common field with $[F:E]\Le\delta$ by \eqref{eq:tensor}.
+
+For $T_\nu\simeq A_j$ with $j\Ge7$ we need to count the possible distinguished sets of letters. Among the successful sizes in the dual line construction of \citet[Proposition~7.11 and Lemma~7.12]{YCL}, choose $s_\nu$ minimizing $2^s\binom{j}{s}$. The full bound there gives
+\begin{equation*}
+       2^{s_\nu}\binom{j}{s_\nu}\Le e_\nu^{32},\qquad
+       \binom{j}{s_\nu}^{4}\Le e_\nu^{128}.
+\end{equation*}
+Use the same family of subsets on all four copies, transporting it to like factors by the chosen identifications. The second bound counts the ordered quadruples of subsets. Since the product of the alternating factor dimensions is at most $\delta$, their combined contribution is at most $\delta^{128}$. The elementary abelian layers contribute at most $\prod_\ell d_\ell^4\Le\delta^4$ labels. Using the identity on all remaining factors gives at most $\delta^{132}$ labels in total.
+
+On each remaining type the refinement either keeps the fourth power or replaces it by a separating family of one-dimensional quotients. For some absolute $C'$ this multiplies the label count by at most
+\begin{equation*}
+       \prod_{\nu\ \mathrm{refined}}(e_\nu+2)^{C'}
+       \Le \prod_{\nu\ \mathrm{refined}}e_\nu^{2C'}\Le\delta^{2C'},
+\end{equation*}
+since $e_\nu\Ge2$. Each target has dimension at most $\delta^4$, so the total dimension and the number of ordered label pairs are polynomial in $\delta$.
+
+Each local map into a sum of targets has a linear retraction. Tensor the retractions and distribute over the sums to get the joint injectivity in \eqref{eq:leaf-projections}. The kernel of a tensor of surjections is the sum of the tensor subspaces with one factor in the corresponding kernel, as is seen in bases extending bases of these kernels. Thus the kernels move with the labels. For any section $s_\alpha$ with $s_\alpha\pi_\alpha=1$ put
+\begin{equation*}
+             D_{\alpha,g}=s_\alpha\rho(g)^{\otimes4}\pi_{\alpha^g}.
+\end{equation*}
+The moving kernels give independence of the section and the first identity in \eqref{eq:leaf-transitions}. Surjectivity gives the second. Thus the transitions retain the exact scalars of the fourth tensor power. The original vectors may still differ by a fourth root of unity.
+
+For the line comparison fix $\alpha$. By \citet[Definition~7.22 and Lemma~7.23]{YCL} its stabilizer maps into a group $P_\alpha$ allowing independent local actions and permutations among like factors. For an alternating factor $A_j$ with $j\Ge7$ the local action retains the letters in the four labels and the sign on their complement when that sign is present. Factors projected entirely onto lines in the elementary construction or the refinement can be omitted from this projective action. Write $A_\alpha$ for the image of $Y_\alpha$ in $P_\alpha$. Relations between the local actions are retained by working in $A_\alpha$.
+
+We use the bounds of \citet[Proposition~24.8]{YCL} before the source estimate of their Corollary~24.9. The construction gives $P_\alpha^1\Le P_\alpha$ and a surjection $\theta:\widehat P\to P_\alpha^1$. On the cover we use
+\begin{equation*}
+     \widetilde A_\alpha=\theta^{-1}(A_\alpha^1),\qquad
+                       A_\alpha^1=A_\alpha\cap P_\alpha^1.
+\end{equation*}
+For $a,b\in A_\alpha$ we have $A_\alpha^1a=A_\alpha^1b$ exactly when $ab^{-1}\in P_\alpha^1$. This membership test lets us traverse the cosets in the actual image and obtain Schreier generators of $A_\alpha^1$. Lift them and include $\ker\theta$. Thus the construction needs no general subgroup intersection in $P_\alpha$.
+
+In this construction every position is light in the sense of \citet[Definition~24.1]{YCL}. Indeed, each original $T_\nu$ is a section of $\Gamma$, so $p\nmid |T_\nu|$. A large classical group in defining characteristic $p$ contains the nontrivial elementary abelian $p$-subgroup constructed in the proof of Lemma~\ref{lem:ordinary-index}. Thus case~\textup{(ii)} of \citet[Lemma~23.16]{YCL} cannot occur.
+
+Take $u_\star=129\lceil\log(\delta+2)\rceil$ and $\lambda_\star=\lceil\log(u_\star+2)\rceil$. Let $c_\nu$ count the letters in the union of the four distinguished sets at an alternating factor. Then
+\begin{equation*}
+          \sum_\nu c_\nu\Le4\sum_\nu s_\nu\Le128\log\delta,
+\end{equation*}
+where both sums run over these factors. The cover fixes individually the names of the $l$ factors with $c_\nu+2\Ge\lambda_\star$. Since $l\Le\log\delta$, for $l>0$ this costs at most
+\begin{equation*}
+      \log(l!)\Le l\log l\Le l\lambda_\star
+         \Le128\log\delta+2l
+\end{equation*}
+in log index. For $l=0$ there is no cost. At each fixed factor the further restriction has bounded index by \citet[Proposition~24.8]{YCL} and the retained letters have weight one. Each other alternating factor with $j\Ge7$ contributes one position of weight $c_\nu+2<\lambda_\star$.
+
+Every remaining simple factor whose entire fourth power is retained falls under case~\textup{(i)}. Restricting its local group to the identity costs at most $|\Aut(T_\nu)|\Le |T_\nu|^2$ in the index, with $\log|T_\nu|=O(\log\mu(T_\nu))$. A position of weight one still records permutations of like factors. There are at most $128\log\delta$ individual letters and at most $\log\delta$ other positions. Thus the number of positions is at most $u_\star$, and the index and the total weight $W$ satisfy
+\begin{equation}\label{eq:nonmodular-cover}
+       \log[A_\alpha:A_\alpha^1]+W+u_\star
+       =O\bigl(\log(\delta+2)+\Sigma\bigr)=O\bigl(\log(\delta+2)\bigr).
+\end{equation}
+Here Lemma~\ref{lem:nonmodular-weight} counts the original factors with multiplicity before taking the fourth power, including those subsequently projected onto lines. The local data have size $(\mathfrak q_t N)^{O(1)}$. Constructing them and listing the cosets costs $2^{O(\log(\delta+2)+\Sigma)}(\mathfrak q_t N)^{O(1)}$.
+
+In each coset $A_\alpha^1a$ move the target line back by $a^{-1}$. With the scalar algebra on $W_\alpha$, \citet[Lemma~24.2]{YCL} gives the full line transporter in $\widetilde A_\alpha$ at cost $2^{O(W+u_\star)}(\mathfrak q_t N)^{O(1)}$ per coset. The action is pulled back, so $\ker\theta$ fixes every line. Project by $\theta$ and restore $a$ on the right. Merge the successful pieces by Lemma~\ref{lem:merge} and take the full inverse image in $Y_\alpha$ as in Section~\ref{sec:permutation}. By \eqref{eq:nonmodular-cover} the product of the index and $2^{O(W+u_\star)}$ is polynomial in $\delta+2$, hence in $N$.
+\end{proof}
+
+% PP Pseudo-Proofs/1_groups/4_nonmodular.md#1_groups/4_nonmodular::lem::leaf
+\begin{lemma}\label{lem:nonmodular-leaf}
+The complete transport of two vectors at such a leaf takes $(\mathfrak q_t N)^{O(1)}$ bit operations.
+\end{lemma}
+\begin{proof}
+We shall use the scalar comparison of \citet[Lemmas~5.18 and~5.19]{YCL} twice. Suppose every element of a coset $Lf$ carries the line of $w$ to the line of $w'$ in a genuine action $g\mapsto D_g$. Then
+\begin{equation}\label{eq:two-scalars}
+              w'D_f^{-1}=\lambda w,\qquad
+              wD_l=\chi(l)w\quad(l\in L).
+\end{equation}
+Read the scalars at any nonzero coordinate of $w$. The second rule is a homomorphism, and the required elements of $Lf$ form $\chi^{-1}(\lambda)f$.
+
+For completeness put $\Lambda=\operatorname{lcm}(1,\ldots,v)$, taking the empty value to be one. Every permutation on $v$ points has order dividing $\Lambda$. Reject if $\lambda^\Lambda\ne1$. For each maximal prime power $q^a$ dividing $\Lambda$, raise both sides of $\chi(l)=\lambda$ to the power $\Lambda/q^a$. The resulting homomorphism acts by multiplication on the orbit of $1$, of size at most $q^a\Le v$. Use the generator images to find the full transporter to the prescribed value, rejecting if it lies outside the orbit. The exponents $\Lambda/q^a$ together with $\Lambda$ have greatest common divisor one, so intersecting these answers gives the exact fiber. For $\Lambda=1$ the initial test suffices. The integers used have polynomial bit length. We can impose the tests successively by Section~\ref{sec:maps} without listing the multiplicative group of the field.
+
+Return $Y$ for two zero vectors and reject a single zero. Otherwise write
+\begin{equation*}
+               a_\alpha=x^{\otimes4}\pi_\alpha,\qquad
+               b_\alpha=y^{\otimes4}\pi_\alpha .
+\end{equation*}
+Keep every label, including those with zero output. For each pair $\alpha,\beta$ choose $h\in Y$ carrying $\alpha$ to $\beta$, leaving the entry empty if there is none. For $g=lh$ with $l\in Y_\alpha$ we require
+\begin{equation*}
+               a_\alpha D_{\alpha,l}=b_\beta D_{\alpha,h}^{-1}.
+\end{equation*}
+For two zeros the entry is $Y_\alpha h$. For exactly one zero it is empty. Otherwise compare the lines by Lemma~\ref{lem:projected-lines}, apply \eqref{eq:two-scalars} with the genuine transitions in $Y_\alpha$, then restore $h$.
+
+A successful entry is the stabilizer of a label and its vector followed by one match. A match, a reverse match and a match on successive labels carry the first vector to the last by \eqref{eq:leaf-transitions}. This proves \eqref{eq:rectangle}. Solve the table by Proposition~\ref{prop:explicit}. By \eqref{eq:leaf-projections} its solutions are exactly the $g$ satisfying
+\begin{equation*}
+                      \bigl(x\rho(g)\bigr)^{\otimes4}=y^{\otimes4}.
+\end{equation*}
+Choose a linear functional $\ell$ with $\ell(y)=1$. Contract the last three factors to get $w\ell(w)^3=y$ for $w=x\rho(g)$. Thus every solution carries the original line to the required line. Apply \eqref{eq:two-scalars} to the entire answer in the original action. This second test removes any remaining fourth root of unity. There are $(\delta+2)^{O(1)}$ entries. Lemma~\ref{lem:projected-lines} and \eqref{eq:explicit} give the cost.
+\end{proof}
+
+% PP Pseudo-Proofs/1_groups/4_nonmodular.md#1_groups/4_nonmodular::prop::vectors
+\begin{proposition}\label{prop:nonmodular}
+Nonmodular vector transport takes $(\mathfrak q_t N)^{O(1)}$ deterministic bit operations.
+\end{proposition}
+\begin{proof}
+In dimension zero return $\Gamma$. Since $p\nmid |\Gamma|$, every submodule has an invariant complement. Find a simple submodule by the algorithms in Section~\ref{sec:one-summand}. Solve linear equations for an equivariant retraction onto it, which exists by averaging, and continue on the kernel. Each summand obtained this way is invariant, even in the presence of isomorphic copies. Intersect the complete comparisons on these summands inside $\Gamma$ by Proposition~\ref{prop:explicit}.
+
+Take a simple summand of prime-field dimension $u$. Pass to its endomorphism field and split as in Lemma~\ref{lem:split}. We use only simplicity here and charge the characteristic by value. At a homogeneous leaf use Lemma~\ref{lem:nonmodular-leaf}.
+
+At a split keep all $z$ summands $X_i$ over the extended field. Write $Y$ for the current group, $x_i,y_i$ for the components of the two vectors and $F_{i,g}:X_i\to X_{i^g}$ for the restriction of $g\in Y$.
+
+For each ordered pair $i,j$ choose $h\in Y$ with $i^h=j$, possible by transitivity. Every element carrying $i$ to $j$ has the form $lh$ with $l\in Y_i$. Recurse in the stabilizer $Y_i$ and restore $h$ on the right to obtain the entry
+\begin{equation*}
+            T_{ij}=\{lh:l\in Y_i,\ x_i F_{i,l}=y_j F_{i,h}^{-1}\}.
+\end{equation*}
+Each entry is empty or a coset since the recursive answer is complete. For $g\in T_{ij}$, $k\in T_{i'j}$ and $w\in T_{i'j'}$, the product $gk^{-1}w$ carries $x_i$ through $y_j$ and $x_{i'}$ to $y_{j'}$. This proves \eqref{eq:rectangle}. Apply Proposition~\ref{prop:explicit} in $Y$ itself, since elements fixing all summand names may still move the vectors. The table imposes all component equalities on one element. Extension of scalars reflects equality.
+
+Count nodes using the dimension $a$ over the current field $E$. There are at most $z^2$ children of dimension $a/z$ over the new field $E'$. Hence
+\begin{equation*}
+         \sum_{\mathrm{children}} a_{\mathrm{child}}^3
+             \Le z^2(a/z)^3=a^3/z\Le a^3/2.
+\end{equation*}
+At depth $d$ the sum of cubed dimensions is at most $u^3/2^d$. Each node contributes at least one, so the geometric series gives at most $2u^3$ nodes for this summand. If the original space has dimension $n_0$ and its simple summands have dimensions $u_i$, the recursion uses at most $2\sum_i u_i^3\Le2n_0^3$ nodes.
+
+For storage we count dimensions over the prime field. At a split $e=[E':E]$ divides $z$, so
+\begin{equation*}
+          (a/z)[E':\F_p]=(e/z)\,a[E:\F_p]\Le a[E:\F_p]\Le u.
+\end{equation*}
+At a leaf the common field of Lemma~\ref{lem:projected-lines} satisfies $[F:\F_p]\Le\delta[E:\F_p]\Le u$. We use a prime-field basis. A generator matrix before the fourth power uses $a^2[E:\F_p]\Le u^2$ prime-field entries.
+
+All current groups are subgroups of $\Gamma$, so their orders remain prime to $p$ and Lemma~\ref{lem:sections} preserves the parameter $t$. Compress generators on the original $v$ points, evaluate their straight-line programs on the current matrices and store the restrictions in the new basis. Only compressed cosets pass back to the parent. Thus each table has at most $u^2$ entries of polynomial length in the original $N$.
+
+The work at a node apart from its recursive calls is at most $(\mathfrak q_t N)^C$ for an absolute $C$. Summing over the nodes and intersecting the answers for the simple summands gives the stated bound.
+\end{proof}
+
+\subsection{Incidence moments and compression}\label{sec:incidence-moments}
+
+Return to a group $J\Le\Sym(I)$ in $\widehat\Gamma_t$ and two sets $\cA,\cB$ of subsets of $I$. To see what pair counts miss, arrange six points in three ordered pairs. Choose one point per pair to form a triple. Put it in $\cA$ or $\cB$ according as the number of second choices is even or odd. On each side every point occurs twice, points from different pairs occur together once, and partners never occur together. The identity passes the pair comparison and fails on every listed triple.
+
+% PP Pseudo-Proofs/1_groups/5_moments.md#1_groups/5_moments::def::moments
+\begin{definition}\label{def:moments}
+Adjoin one fixed point to $I$. For $A\subseteq I$ let $u_A=(1,\mathbf 1_A)$ be the \emph{augmented indicator} and let $Q_g$ be the permutation matrix with $u_AQ_g=u_{A^g}$. For either family $\mathcal C$ define its \emph{incidence moment} of order $j$ and its \emph{row space} at order $s$ by
+\begin{equation}\label{eq:moments}
+    M_j(\mathcal C)=\sum_{A\in\mathcal C}u_A^{\otimes j},\qquad
+    U_s(\mathcal C)=\Span\{u_A^{\otimes s}:A\in\mathcal C\}.
+\end{equation}
+Write $A_s(\mathcal C)$ for the integer matrix with rows $u_A^{\otimes s}$ in any order. We take spans and evaluate moments over the field in use.
+\end{definition}
+
+The fixed point lets us read counts of smaller orders in the same tensor. It also gives a nonzero row to the empty set. The tensors in \eqref{eq:moments} specify the comparisons mathematically. Except at the first stage the algorithm will use coordinates in much smaller spaces.
+
+% PP Pseudo-Proofs/1_groups/5_moments.md#1_groups/5_moments::lem::detect
+\begin{lemma}\label{lem:separation}
+Suppose $|\cA|=|\cB|=r>0$. Over any field, for $j\Ge1$ with $j\Ge\min\{|I|,\lfloor\log(2r)\rfloor\}$,
+\begin{equation}\label{eq:moment-separation}
+        M_j(\cA)Q_g^{\otimes j}=M_j(\cB)
+                         \quad\Longleftrightarrow\quad \cA^g=\cB .
+\end{equation}
+\end{lemma}
+\begin{proof}
+A match permutes the summands. Conversely equality on the left gives equal sums of every monomial of degree at most $j$ on the two lists of indicators, by padding with the fixed point. The same holds for every polynomial of that degree.
+
+Suppose the symmetric difference of $\cA^g$ and $\cB$ is nonempty. Regard its elements as points of the Boolean cube. While at least two remain, split on a coordinate on which they differ and keep a smaller nonempty side. Starting with the constant one, multiply by that coordinate for the one side and by its complement for the zero side. No coordinate is used twice. Each choice at least halves the number remaining, so after at most $\min\{|I|,\lfloor\log(2r)\rfloor\}$ choices the product isolates a single point of the difference. Common rows cancel in the two sums. Their difference is therefore $1$ or $-1$, nonzero even in characteristic two.
+\end{proof}
+
+Group the first $s$ and last $s$ indices of $M_{2s}(\mathcal C)$ into a row and a column index. The resulting matrix is $A_s^{\mathsf T}A_s$, where we suppress $\mathcal C$. Over the reals this matrix has the same row space as $A_s$. Over a finite field the choice of characteristic matters.
+
+% PP Pseudo-Proofs/1_groups/5_moments.md#1_groups/5_moments::rem::seven
+\begin{remark}\label{rem:prime-seven}
+On four points take the empty set, all four singletons and the whole set. The first five augmented rows form a basis over every field. Yet the row sums of $A_1^{\mathsf T}A_1$ are $14,7,7,7,7$. Over $\F_7$ the all-ones column lies in its kernel, though seven exceeds both the point and set counts.
+\end{remark}
+
+% PP Pseudo-Proofs/1_groups/5_moments.md#1_groups/5_moments::lem::prime
+\begin{lemma}\label{lem:common-prime}
+For two families of size $r>0$ take the stages $s=1,2,4,\ldots$ through the first with $2s\Ge\min\{|I|,\lfloor\log(2r)\rfloor\}$. In $N^{O(1)}$ bit operations one can find a prime $|I|<p\Le N^{O(1)}$ such that on both sides at every stage
+\begin{equation}\label{eq:gram-space}
+         \operatorname{rowspan}_{\F_p}(A_s^{\mathsf T}A_s)
+           =\operatorname{rowspan}_{\F_p}A_s=U_s(\mathcal C).
+\end{equation}
+Consequently every $g$ matching $M_{2s}$ satisfies $U_s(\cA)Q_g^{\otimes s}=U_s(\cB)$ over this field.
+\end{lemma}
+\begin{proof}
+Choose a basis of actual columns of $A_s$ over $\mathbb Q$ and put them in a matrix $C_s$. At $s=1$ use the constant and indicator columns to find the basis. Every column at $2s$ is an entrywise product of two columns at $s$. By bilinearity the pairwise products of columns of $C_s$, including squares, span the new column space. They are themselves actual columns of $A_{2s}$. We can therefore choose $C_{2s}$ from at most $r^2$ binary columns of length $r$.
+
+For each basis the integer $\det(C_s^{\mathsf T}C_s)$ is positive by independence over the reals. By the Gram determinant inequality it is at most $r^r$. There are $O(1+\log\log(r+2))$ stages, so the product $\Delta$ of these integers on both sides has polynomial bit length. Fraction-free elimination suffices throughout since the same norm bounds give polynomial bit lengths for all minors.
+
+Choose $p>|I|$ with $p\nmid\Delta$. If $C_s$ has $k$ columns, its Gram matrix is a principal submatrix of $A_s^{\mathsf T}A_s$. All larger minors of $A_s$ vanish over the integers. Thus
+\begin{equation*}
+            k\Le\operatorname{rank}_{\F_p}(A_s^{\mathsf T}A_s)
+             \Le\operatorname{rank}_{\F_p} A_s\Le k .
+\end{equation*}
+The inclusion of the first row space in the second now gives \eqref{eq:gram-space}. With $D=Q_g^{\otimes s}$ the matrix of the transported moment is $D^{\mathsf T}A_s^{\mathsf T}A_sD$. Its row space is $U_s(\mathcal C)D$ since the left multiplier is invertible. This proves the transport assertion.
+
+To bound the search let $L$ be $|I|$ plus the bit length of $\Delta$. At most $L$ primes are forbidden. Put $a=8(L+1)^2$ and write $\pi(b)$ for the number of primes at most $b$. In the factorial formula for the valuation of $\binom{2a}{a}$ at a prime $q$, each power of $q$ up to $2a$ contributes at most one. Hence
+\begin{equation*}
+             2^a\Le\frac{2^{2a}}{2a+1}
+                   \Le\binom{2a}{a}\Le(2a)^{\pi(2a)} .
+\end{equation*}
+As $a/\log(2a)>L$, a sieve through $2a$ and divisibility tests suffice. Finally $|J|$ divides $|I|!$, so $p$ is prime to the order of every subgroup of $J$.
+\end{proof}
+
+\subsection{Complete transport of subset families}\label{sec:doubling}
+
+At stage $s$ a full row would have $(|I|+1)^s$ entries. Yet the $r$ rows span a space of dimension at most $r$ for every $s$. The moment just compared tells us how the remaining permutations act on this span. We can thus make the next comparison in coordinates of bounded length.
+
+% PP Pseudo-Proofs/1_groups/5_moments.md#1_groups/5_moments::prop::subsets
+\begin{proof}[Proof of Proposition~\ref{prop:subsets}]
+Reject unequal cardinalities and return $J$ for two empty lists. Otherwise use the stages and field of Lemma~\ref{lem:common-prime}. At stage $s$ retain exactly the elements matching all moments tested through $M_{2s}$. Stop on failure and write a nonempty answer as $\Pi_sw_s$. On each side store the rows $u_A^{\otimes s}$ in a basis of their span. Restricting $Q_g^{\otimes s}$ for $g\in \Pi_s$ and $Q_{w_s}^{\otimes s}$ gives the maps
+\begin{equation}\label{eq:stored-action}
+       D_s(g):U_s(\cA)\longrightarrow U_s(\cA),\qquad
+       P_s:U_s(\cA)\longrightarrow U_s(\cB).
+\end{equation}
+These are isomorphisms by \eqref{eq:gram-space}, since $\Pi_s$ fixes the source moments. Store $P_s$ and $D_s(g)$ for generators of $\Pi_s$. At $s=1$ compare $M_2$ as a field-valued string on ordered pairs of the augmented domain by Proposition~\ref{prop:explicit}. Elimination on the augmented rows gives the bases and restrictions.
+
+For the next test write $u_{A,s}$ for a stored row and form
+\begin{equation*}
+             X_s=\sum_{A\in\cA}u_{A,s}^{\otimes4},\qquad
+             Y_s=\sum_{B\in\cB}u_{B,s}^{\otimes4}.
+\end{equation*}
+Each fourth power here gives the order $4s$ needed at the next stage. To justify the comparison, let $\iota$ be either basis inclusion into the original tensor space. It has a linear retraction $\tau$ with $\iota\tau=1$. Then $\iota^{\otimes4}\tau^{\otimes4}=1$, so the fourth power of the inclusion is injective. The two inclusions carry $X_s,Y_s$ to the corresponding moments of order $4s$. The algorithm never constructs $\iota$ or $\tau$. By \eqref{eq:stored-action}, $gw_s$ with $g\in \Pi_s$ passes exactly when
+\begin{equation}\label{eq:moment-test}
+              X_sD_s(g)^{\otimes4}=Y_s(P_s^{-1})^{\otimes4}.
+\end{equation}
+The subgroup $\Pi_s$ has order prime to $p$ and belongs to $\widehat\Gamma_t$ by Lemma~\ref{lem:sections}. Apply Proposition~\ref{prop:nonmodular} to its genuine representation in \eqref{eq:moment-test}. A nonempty answer $Kk$ gives $\Pi_{2s}=K$ and $w_{2s}=kw_s$.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/moment-spans}
+\caption{Doubling on the source side. Extract a basis from the squared rows by elimination. Square all rows again and sum to get the vector in \eqref{eq:moment-test}. Surviving maps carry one new span onto the other.}\label{fig:moment-spans}
+\end{figure}
+
+To update the bases, form the rows $u_{A,s}^{\otimes2}$ on each side, choose a basis from them and express them in it, as in Figure~\ref{fig:moment-spans}. For a generator $l$ of $K$ and the new representative use the restrictions of
+\begin{equation*}
+                D_s(l)^{\otimes2}\qquad\text{and}\qquad
+                    \bigl(D_s(k)P_s\bigr)^{\otimes2}.
+\end{equation*}
+These restrictions exist by Lemma~\ref{lem:common-prime} at $2s$. Flattening the fourth power in the stored basis also recovers the new span. With $\iota_2=\iota^{\otimes2}$ the flattened matrix $Z$ becomes $\iota_2^{\mathsf T}Z\iota_2$ in full coordinates. Since $\iota_2$ has a right inverse, the latter matrix has the same rank as $Z$. By \eqref{eq:gram-space} this is the dimension of the span of the squared rows. The rows of $Z$ lie in this span, so they generate it.
+
+For $l$ and $k$ evaluate their straight-line programs in the generators of $\Pi_s$ on the stored matrices. This restores the invariant even when an intermediate map fails to permute the listed rows.
+
+Every match passes each test. At the last stage \eqref{eq:moment-separation} gives the converse, so the final coset is the complete answer. The spans have dimension at most $r$. Each squared row has at most $r^2$ entries, and the comparison has dimension at most $r^4$, with at most $r^8$ entries per generator matrix. At a leaf of this vector comparison the local fourth tensor power has dimension at most $(r^4)^4=r^{16}$.
+
+The next stage starts again with at most $r$ basis rows. Compress the groups on $I$ after each comparison and keep fresh matrices over the same field. Thus each input has size polynomial in the original $N$, and the sum of all the costs is $(\mathfrak q_t N)^{O(1)}$.
+\end{proof}
+\FloatBarrier

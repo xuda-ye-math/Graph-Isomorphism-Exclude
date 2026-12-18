@@ -1,0 +1,79 @@
+# Graph Isomorphism with an Excluded Topological Minor
+
+**Xuda Ye** · Purdue University, Mathematics  
+**Deming Chu** · Purdue University, Computer Science  
+**Zhihan Zhang** · Université de Montréal, Computer Science and Operations Research
+
+[Project page](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/) · [中文主页](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/index-zh.html) · [English](#english) · [中文](#中文)
+
+[Paper (PDF)](Paper/main.pdf) · [LaTeX source](Paper/main.tex) · [Reading guide](Paper/README.md) · [Proof outline](Pseudo-Proofs/README.md) · [Interactive proof](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Pseudo-Proofs/dependencies.html) · [BibTeX](citation.bib)
+
+## English
+
+Let $G,H$ be simple undirected graphs on at most $n$ vertices each. Suppose neither contains a subdivision of the complete graph $K_h$. For $h\ge 3$ and $n\ge 2$, [Theorem 1](Paper/main.pdf#page=3) gives a deterministic isomorphism algorithm with worst-case bit complexity
+
+$$
+T(n,h)\le h^{O(\log h)}\,n^{O(1)}.
+$$
+
+**The only inputs are the two graphs.** The algorithm returns generators of both full automorphism groups, even on a negative instance. If the graphs are isomorphic, it also returns an isomorphism $\sigma$. With maps composed from left to right, all matches form the coset $\operatorname{Aut}(G)\sigma$.
+
+The exponent of $n$ is independent of $h$. For each fixed $C>0$, the bound is polynomial in $n$ when $h\le 2^{C\sqrt{\log(n+2)}}$. [Table 2](Paper/main.pdf#page=6) gives choices of $h$ from maximum degree, treewidth, Euler genus and deletion parameters. For example, maximum degree at most $d$ allows $h=d+2$. A graph may also exclude a subdivision of $K_4$ while having arbitrarily high degree.
+
+### Why a small boundary matters
+
+[<img src="assets/boundary.svg" alt="The same four paths have leaves split three to one in the first graph and two to two in the second." width="440">](Paper/main.pdf#page=2)
+
+Delete the two diamonds from either graph in [Figure 1](Paper/main.pdf#page=2). Four identical paths remain. Each path can be matched to any path of the other graph by choosing a correspondence of the diamonds. But no single correspondence works for all four. Exchanging the ends changes the split $(3,1)$ to $(1,3)$ and never to $(2,2)$.
+
+In general, a component contributes a coset of possible boundary labelings. There may be many components on the same boundary. [Proposition 8.5](Paper/main.pdf#page=41) compares two colored multisets of these cosets on $b$ points in $2^{O(\log^2(b+2))}N^{O(1)}$ bit operations, where $N$ includes the full input length. The algorithm refines only the cosets that occur.
+
+### Reading routes
+
+| Question | Paper | Proof outline |
+| --- | --- | --- |
+| How can the algorithm work without knowing $h$? | [Lemma 9.1 and the proof of Theorem 1](Paper/main.pdf#page=42) | [Common threshold](Pseudo-Proofs/5_graphs/2_exclusion.md#5_graphs/2_exclusion::lem::uniform) |
+| Which maps on the core extend to the whole graph? | [Section 5](Paper/main.pdf#page=20) | [Boundary records](Pseudo-Proofs/4_pieces/1_boundaries.md#4_pieces/1_boundaries::lem::extension) |
+| How does the factor improve from $2^{O(h)}$ to $h^{O(\log h)}$? | [Sections 6–8](Paper/main.pdf#page=25) and [Section 9.3](Paper/main.pdf#page=43) | [Strict descent](Pseudo-Proofs/3_labels/7_descent.md#3_labels/7_descent::thm::descent) |
+| How are long incidence rows compared? | [Appendix B](Paper/main.pdf#page=47) | [Incidence moments](Pseudo-Proofs/1_groups/5_moments.md#1_groups/5_moments::def::moments) |
+
+The [hypergraph corollary](Paper/main.pdf#page=9) handles $n$ vertices and $m$ explicitly listed edge occurrences in $(n+2)^{O(\log(n+2))}(m+1)^{O(1)}$ bit operations. Repeated edges are allowed.
+
+The proof uses Neuen’s [structural results](Pseudo-Proofs/references.md#references::ref::Neuen) and the explicit-action algorithms of [Ye, Chu and Lin](https://xuda-ye-math.github.io/Graph-Isomorphism/). See the [references](Pseudo-Proofs/references.md) for the precise inputs from earlier work.
+
+Open [index.html](index.html) locally to use the English homepage and [offline reader](Pseudo-Proofs/dependencies.html). Keep the directories together. The reader links 102 mathematical entries across 22 modules and 9 bibliography entries to the paper. Search for a tag, a page or a result such as **Proposition B.6**.
+
+## 中文
+
+给定两个各有至多 $n$ 个顶点的简单无向图 $G,H$。如果两图都不含完全图 $K_h$ 的细分作为子图，那么对 $h\ge 3$、$n\ge 2$，[定理 1](Paper/main.pdf#page=3) 给出的确定性同构算法满足以下最坏情形比特复杂度上界
+
+$$
+T(n,h)\le h^{O(\log h)}\,n^{O(1)}.
+$$
+
+**算法只需输入两个图，无需给出 $h$。** 无论两图是否同构，算法都输出两个完整自同构群的生成集。若两图同构，算法还输出一个同构映射 $\sigma$。按从左到右复合映射的约定，全部同构映射恰好组成陪集 $\operatorname{Aut}(G)\sigma$。
+
+其中 $n$ 的指数与 $h$ 无关。对任意固定常数 $C>0$，只要 $h\le 2^{C\sqrt{\log(n+2)}}$，算法就在多项式时间内完成。[表 2](Paper/main.pdf#page=6) 给出了如何利用最大度、树宽、欧拉亏格或删除参数选取 $h$。例如，最大度不超过 $d$ 时可取 $h=d+2$。反过来，即使图中不含 $K_4$ 的细分，最大度仍可任意大。
+
+### 小边界上的匹配问题
+
+在上面的[图 1](Paper/main.pdf#page=2) 中，删去两端的菱形顶点后，每个图都剩下四条相同的路径。只看一条路径时，总能选取一种端点对应使它与另一个图中的任意一条路径匹配。但是，所有路径必须共用同一种端点对应。交换两端只能把叶子的分布从三比一变成一比三，无法得到二比二。
+
+一般地，每个分支都给出一个允许的边界标号陪集，而同一边界上可以连接任意多个分支。[命题 8.5](Paper/main.pdf#page=41) 在 $b$ 个点上比较两份带颜色和重数的标号陪集列表，只细化实际出现的陪集。比特复杂度为 $2^{O(\log^2(b+2))}N^{O(1)}$，其中 $N$ 计入整个输入的长度。
+
+### 阅读路线
+
+| 问题 | 论文 | 证明提纲 |
+| --- | --- | --- |
+| 未知 $h$ 时如何选择参数？ | [引理 9.1 与定理 1 的证明](Paper/main.pdf#page=42) | [共同阈值](Pseudo-Proofs/5_graphs/2_exclusion.md#5_graphs/2_exclusion::lem::uniform) |
+| 哪些核心映射可以延拓到全图？ | [第 5 节](Paper/main.pdf#page=20) | [边界记录](Pseudo-Proofs/4_pieces/1_boundaries.md#4_pieces/1_boundaries::lem::extension) |
+| 如何把参数因子从 $2^{O(h)}$ 降至 $h^{O(\log h)}$？ | [第 6–8 节](Paper/main.pdf#page=25) 和[第 9.3 节](Paper/main.pdf#page=43) | [陪集的逐层细化](Pseudo-Proofs/3_labels/7_descent.md#3_labels/7_descent::thm::descent) |
+| 如何比较子集族的关联矩阵？ | [附录 B](Paper/main.pdf#page=47) | [关联矩](Pseudo-Proofs/1_groups/5_moments.md#1_groups/5_moments::def::moments) |
+
+[超图同构推论](Paper/main.pdf#page=9) 适用于至多有 $n$ 个顶点、显式列出至多 $m$ 条超边的输入，允许重边。比特复杂度为 $(n+2)^{O(\log(n+2))}(m+1)^{O(1)}$。
+
+证明使用了 [Neuen 的结构定理](Pseudo-Proofs/references.md#references::ref::Neuen) 和 [Ye、Chu、Lin 的有界度图同构论文](https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html) 中的显式群作用算法。具体引用见[参考文献](Pseudo-Proofs/references.md)。
+
+在本地打开 [index-zh.html](index-zh.html) 即可浏览中文主页。保持目录结构不变，[离线阅读器](Pseudo-Proofs/dependencies.html) 可查阅 22 个模块的 102 个数学条目及 9 条文献条目，支持按照命题编号、标签或页码搜索。
+
+Questions and corrections · 问题与建议请联系 [Xuda Ye](mailto:ye481@purdue.edu)。

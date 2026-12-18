@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \dx/\rr/\ss in {0/3/1,7.05/2/2}{
+    \begin{scope}[shift={(\dx,0)}]
+      \coordinate (x) at (0,0);
+      \coordinate (y) at (5.5,0);
+      \draw[gi edge] (x) -- (y);
+      \foreach \i/\yy in {1/1.25,2/.48,3/-.48,4/-1.25}{
+        \coordinate (a) at (1.75,\yy);
+        \coordinate (b) at (3.75,\yy);
+        \draw[gi edge] (x)--(a)--(b)--(y);
+        \pgfmathsetmacro{\vdir}{\yy>0?.34:-.34}
+        \ifnum\i>\rr
+          \coordinate (c) at ($(b)+(-.32,\vdir)$);
+          \draw[gi edge] (b)--(c);
+        \else
+          \coordinate (c) at ($(a)+(.32,\vdir)$);
+          \draw[gi edge] (a)--(c);
+        \fi
+        \node[gi point] at (a) {};
+        \node[gi point] at (b) {};
+        \node[gi point,fill=Accent!22] at (c) {};
+      }
+      \node[gi root,label=left:$x$] at (x) {};
+      \node[gi root,label=right:$y$] at (y) {};
+      \node[gi label] at (2.75,-1.97) {$B_{\rr,\ss}$};
+    \end{scope}
+  }
+\end{tikzpicture}

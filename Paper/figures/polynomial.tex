@@ -1,0 +1,29 @@
+\begingroup
+\small
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xcc@{}}
+\toprule
+\textbf{Condition on each graph} & \textbf{Excluded order} $h$ & \textbf{At most} $2^{O(\sqrt{\log n})}$\\
+\midrule
+Maximum degree at most $d$ & $d+2$ & $d$\\
+At most $k$ vertices of degree greater than $d$ & $\max\{k+1,d+2\}$ & $k,d$\\
+\midrule
+Treewidth at most $w$ & $w+2$ & $w$\\
+Pathwidth or tree-depth at most $p$ & $p+2$ & $p$\\
+Vertex cover of size at most $k$ & $k+2$ & $k$\\
+Feedback vertex set of size at most $k$ & $k+3$ & $k$\\
+\midrule
+Euler genus at most $g$ & $5+\lceil\sqrt{6g}\rceil$ & $\sqrt{g}$\\
+Deletion of at most $k$ vertices gives a planar graph & $k+5$ & $k$\\
+Deletion of at most $k$ vertices leaves maximum degree at most $d$ & $k+d+2$ & $k,d$\\
+\midrule
+Exclusion of $K_{3,s}$ as a minor & $s+3$ & $s$\\
+Exclusion of an $a$-vertex graph as a minor or topological minor & $a$ & $a$\\
+Every block excludes a subdivision of $K_u$, with $u\Ge3$ & $u$ & $u$\\
+A set of at most $k$ vertices meets every subdivision of $K_u$ & $k+u$ & $k,u$\\
+\midrule
+Uncolored graphs whose complements satisfy an earlier row & \multicolumn{2}{c@{}}{Use that row on both complements}\\
+\bottomrule
+\end{tabularx}
+\endgroup

@@ -1,0 +1,100 @@
+\section{Polynomial ranges and hypergraph isomorphism}\label{sec:families}
+
+For graphs take $n$ to be the larger of the two orders. Suppose for a moment that $n=2^{j^2}$ and both graphs exclude a subdivision of $K_{2^j}$, for an integer $j\Ge2$. Although $2^j$ grows faster than any fixed power of $j$, the square of its logarithm is just $j^2$. The factor for the excluded order in Theorem~\ref{thm:main} is therefore at most a fixed power of the order bound. The same calculation gives a range of parameters for each of the families in Table~\ref{tab:comparison}.
+
+% PP Pseudo-Proofs/5_graphs/3_consequences.md#5_graphs/3_consequences::cor::window
+\begin{corollary}\label{cor:range}
+The algorithm of Theorem~\ref{thm:main} runs in polynomial time on every family of pairs with a common excluded order satisfying
+\begin{equation}\label{eq:range}
+                     h\Le 2^{O(\sqrt{\log(n+2)})}.
+\end{equation}
+The exponent of the polynomial can depend on the constant in this bound. The algorithm needs neither the constant nor the excluded order.
+\end{corollary}
+\begin{proof}
+For $h\Ge3$ the hypothesis gives $\lceil\log(h+2)\rceil^2=O(\log(n+2))$. The factor preceding $(n+2)^c$ in \eqref{eq:main} is then polynomial in $n+2$.
+\end{proof}
+
+Every fixed power of $\log n$ lies in this range. A subpolynomial bound by itself does not suffice for the calculation. For instance, the square of the logarithm of $2^{(\log n)^{2/3}}$ is $(\log n)^{4/3}$. We use \eqref{eq:range} as a sufficient condition throughout.
+
+\begin{table}[htbp]
+  \centering
+  \input{figures/polynomial}
+  \caption{Sufficient conditions for polynomial time, for $n\Ge2$. The middle column gives the order of an excluded clique subdivision, increased to three if necessary. The right column lists the quantities subject to the bound in its heading.}
+  \label{tab:polynomial}
+\end{table}
+
+Each row of Table~\ref{tab:polynomial} can be used on its own. Take common upper bounds on the indicated parameters of the two graphs. In particular we need no algorithm for finding an embedding, an optimal decomposition or a smallest deletion set. In the first thirteen rows the parameters bound the time on the given graphs. The last row applies the algorithm to their complements.
+
+\subsection{Branches, minors and bags}\label{sec:branches}
+
+% PP Pseudo-Proofs/5_graphs/3_consequences.md#5_graphs/3_consequences::cor::structural
+A subdivision of $K_h$ with $h\Ge d+2$ has at least $h$ vertices of degree greater than $d$. If at most $k$ vertices have such degree, it suffices to take $h$ greater than $k$ as well. There is no restriction on the degrees of these exceptional vertices. For example, one vertex can be joined to every other vertex without violating the condition with $k=1$ if the remaining degrees are at most $d$.
+
+Let $F$ be any simple graph on $a$ vertices. From a subdivision of $K_a$, keep the branches and just the paths for the edges of $F$. This gives a subdivision of $F$, including one branch for each isolated vertex of $F$. It also gives $F$ as a minor. In particular, excluding $K_{3,s}$ as a minor allows the choice $h=s+3$. The two graphs being compared may even exclude different graphs of the same order, since the resulting excluded clique is the same.
+
+\begin{definition}\label{def:tree}
+A \emph{tree decomposition} assigns a set of vertices, called a \emph{bag}, to each node of a tree. Each vertex occurs on a nonempty connected subtree, and the ends of each edge occur together in some bag. The \emph{treewidth} is the minimum, over all such decompositions, of the largest bag size minus one. For \emph{pathwidth} the tree must be a path.
+\end{definition}
+
+Deleting vertices or edges cannot increase treewidth. On contracting an edge, replace the two ends wherever they occur by the new vertex. The subtrees for the ends meet in a bag containing the edge. Hence their union is connected and no bag has grown. It follows that a minor has treewidth at most that of the original graph.
+
+The bags containing any one vertex of a clique form a subtree meeting every other such subtree. These subtrees have a common node. Indeed, root the decomposition tree and in each subtree take the node closest to the root. A deepest one of the chosen nodes belongs to every subtree, since it lies between the closest node of that subtree and a point of intersection with the subtree for which it was chosen. Thus $K_h$ has treewidth $h-1$. Width at most $w$ therefore excludes a $K_{w+2}$ minor.
+
+This argument applies to pathwidth immediately. For tree-depth at most $p$ there is a rooted forest of height at most $p$, counted in vertices, in which the ends of every edge are comparable by ancestry. Take as the bag at a vertex the chain from its root to itself. The bags containing that vertex occupy precisely its descendant subtree, including the vertex. Joining roots of different trees via an empty bag gives a tree decomposition. For a vertex cover take a central bag consisting of the cover and attach a copy enlarged by one vertex for each vertex outside it. A cover of size $k$ gives width at most $k$.
+
+\subsection{Surfaces and deletion sets}\label{sec:deletion}
+
+An embedding on a closed connected surface puts distinct vertices at distinct points and draws edges without crossings, with their interiors disjoint from the vertices. The Euler genus of the surface is two minus its Euler characteristic. The Euler genus of a graph is the minimum Euler genus of such a surface on which it embeds.
+
+Suppose a subdivision of $K_h$ is embedded on a surface of Euler genus $g$. Following each path as a single edge gives an embedding of the clique. Thicken this embedded graph and cap the resulting boundary circles by disks. This gives a cellular embedding on a surface of Euler genus at most $g$, since replacing the complementary surfaces by disks cannot lower the Euler characteristic. For $h\Ge3$ each face has length at least three. The sum of the face lengths is twice the number of edges. Euler's formula now gives
+\begin{equation}\label{eq:euler}
+                   \binom h2\Le3h-6+3g,\qquad (h-3)(h-4)\Le6g.
+\end{equation}
+For $h=5+\lceil\sqrt{6g}\rceil$ both factors on the left of the second inequality exceed $\sqrt{6g}$. Thus the same choice gives $h=5$ on the sphere.
+
+A vertex removed from the interior of a subdivided edge can interrupt a path between two surviving branches. The following observation accounts for these interruptions as well as for the branches that are removed.
+
+\begin{lemma}\label{lem:delete}
+If deleting at most $k$ vertices leaves a graph excluding a subdivision of $K_u$, then the original graph excludes a subdivision of $K_{u+k}$. The same implication holds for clique minors.
+\end{lemma}
+\begin{proof}
+In a subdivision with $u+k$ branches, discard every branch in the deletion set. For a deleted interior vertex discard one end of its path if both ends are still present. Each deletion costs at most one branch, because the path interiors are disjoint. Every path joining two of the remaining branches survives. Any $u$ of them would give the forbidden subdivision.
+
+For a clique minor take disjoint connected sets of vertices, one per clique vertex, with an edge between every two sets. Discard the sets meeting the deletion set. At least $u$ sets remain, with all required edges between them.
+\end{proof}
+
+A feedback vertex set leaves a forest, which has no subdivision of $K_3$. A planar deletion set leaves a graph excluding $K_5$ even as a minor, since edge contractions preserve planarity and \eqref{eq:euler} rules out a planar $K_5$. These give $k+3$ and $k+5$ in Lemma~\ref{lem:delete}. The minor assertion explains the two earlier bounds for planar deletion in Table~\ref{tab:comparison}. In particular the question of \citet[Question~5.17]{Neuen26} asks for a simple strongly uniform fixed-parameter test for this parameter. The substitution $h=k+5$ gives strong uniformity with an explicit parameter function. The group calculations used to obtain it are substantial.
+
+If the graph left after deletion has maximum degree $d$, the same lemma gives $k+d+2$. This condition concerns degrees measured \emph{after} deletion. For example, all the surviving vertices may initially be adjacent to all $k$ deleted ones. In each application, taking a sum of two quantities satisfying \eqref{eq:range}, or adding an absolute constant, leaves the order in the same range.
+
+\subsection{Blocks and complements}\label{sec:blocks}
+
+A block is a maximal 2-connected subgraph, a bridge with its ends, or an isolated vertex. Here 2-connectivity requires at least three vertices and connectivity after any one vertex is deleted. A subdivision of $K_u$ for $u\Ge3$ is 2-connected. Removing a branch leaves the subdivided clique on the other branches with possible paths attached. Removing an interior point leaves the ends of that path joined through a third branch. In either case the graph stays connected. The whole subdivision must therefore lie in a single block. We can use the same excluded order on all blocks even when the reasons for exclusion differ. Planar blocks and blocks of bounded degree can be joined at a cut vertex in arbitrary numbers.
+
+For uncolored graphs the complement has exactly the same automorphisms, and complementing both inputs preserves the set of isomorphisms itself. This gives the last row of Table~\ref{tab:polynomial}, including dense graphs such as those in which each vertex has few nonneighbors. If it is unknown which side of the complementation satisfies a useful bound, alternate the bit computations on the two pairs and keep the first completed answer. Both computations are correct on all inputs. Constructing the complements and interleaving the computations cost at most a polynomial overhead.
+
+\subsection{Large minors and small boundaries}\label{sec:large-minors}
+
+How much can be gained by allowing contractions in a minor to behave differently from paths in a subdivision? Fix $q\Ge5$. Replace each vertex of $K_q$ by a tree of maximum degree three with $q-1$ leaves. Assign one leaf to each incident edge and join the assigned leaves of different trees according to the edges of $K_q$. The resulting graph has maximum degree three and minimum degree two. Contracting each tree gives a $K_q$ minor.
+
+Now replace each edge of this graph by $q$ paths of length two, using a fresh interior vertex for each path. The old vertices all have degree at least $2q$. Keeping one path for each edge and contracting one edge of each retained path shows that the $K_q$ minor is still present. Yet we can take $h=5$ for every $q$. In a subdivision of $K_5$ all branches would have to be old vertices. The four paths out of a branch must reach four distinct old vertices on first leaving it through the new vertices. Two paths reaching the same old vertex would share an interior point, pass through another branch or end at the same branch. There are only three possible old neighbors. This proves the exclusion and gives graphs with arbitrarily many vertices of large degree and arbitrarily large clique minors. For each replaced edge the two old ends are a common boundary for $q$ new components when those ends are removed.
+
+Sparsity alone gives a different situation. Take an arbitrary simple graph, subdivide every edge once and attach three private leaves to every original vertex. The result is bipartite. In any nonempty subgraph some vertex has degree at most two, since the original vertices form an independent set and all other vertices have degree at most two. Thus the graph is 2-degenerate. With $v$ original vertices and $e$ edges it has $4v+e$ vertices and $3v+2e$ edges. For $v>0$ the edge count is less than twice the vertex count.
+
+The vertices of degree at least three are precisely the original vertices. The two neighbors of each degree-two vertex recover an edge. Every isomorphism of the original graphs extends by mapping the new edge vertices and matching the private leaves, and every isomorphism of the resulting graphs restricts to an original one. A polynomial test under these sparsity conditions alone would therefore give a polynomial test on arbitrary graphs. We next use a different feature of a bipartite graph, the size of one of its parts.
+
+\subsection{Hypergraphs by incidence}\label{sec:hypergraphs}
+
+Number the vertices of a hypergraph consecutively from one. Each edge is a subset of the vertices, possibly empty or repeated. Write it as a binary incidence row. An isomorphism is a vertex bijection whose permutation of the columns matches the multisets of rows.
+
+% PP Pseudo-Proofs/5_graphs/3_consequences.md#5_graphs/3_consequences::cor::incidence
+\begin{corollary}\label{cor:hypergraphs}
+Given two hypergraphs with at most $n$ vertices and at most $m$ explicitly listed edge occurrences each, a deterministic algorithm returns generators of both vertex automorphism groups and either an isomorphism or a negative answer. Its bit complexity is
+\begin{equation}\label{eq:hypergraphs}
+                    (n+2)^{O(\log(n+2))}(m+1)^{O(1)}.
+\end{equation}
+\end{corollary}
+
+For $n\Ge2$ and $m\Ge1$ the bound reads $n^{O(\log n)}m^{O(1)}$. One can see the different roles of $n$ and $m$ in the incidence graph. Color the original vertices red and add a blue vertex for each edge occurrence, adjacent to its members. The red vertices form a cover of size at most $n$ in a graph of order at most $n+m$. Deleting them leaves an independent set, so Lemma~\ref{lem:delete} gives the excluded order $\max(3,n+2)$. Each hypergraph isomorphism extends by pairing occurrences of each edge with those of its image. Restriction to the red vertices forgets just the permutations of equal occurrences.
+
+We give a direct proof in Section~\ref{sec:objects}. Recording a multiplicity on the row itself lets us work on the vertices alone, without decomposing the incidence graph.

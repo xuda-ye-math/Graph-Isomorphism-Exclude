@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  eqpt/.style={circle,draw=Ink!70,fill=white,minimum size=.56cm,
+    inner sep=0pt,font=\small,text=Ink,line width=.55pt},
+  chosen/.style={eqpt,fill=Accent,draw=Ink,text=white,line width=.8pt}]
+  \foreach \dx/\valuex in {0/{0},7.85/{(1,1,0,0,0)}}{
+    \begin{scope}[shift={(\dx,0)}]
+      \foreach \i in {1,2,3,4,5}{
+        \pgfmathsetmacro{\xx}{(\i-1)*1.04}
+        \node[gi label] at (\xx,.65) {$\lambda_{\i}$};
+        \draw[gi rule] (\xx,0)--(\xx,-.94);
+        \pgfmathtruncatemacro{\bit}{(\dx>0)&&(\i<3)}
+        \ifnum\bit=0
+          \node[chosen] at (\xx,0) {$0$};
+          \node[eqpt] at (\xx,-.94) {$1$};
+        \else
+          \node[eqpt] at (\xx,0) {$0$};
+          \node[chosen] at (\xx,-.94) {$1$};
+        \fi
+      }
+      \node[gi label] at (2.08,-1.65) {$x=\valuex$};
+    \end{scope}
+  }
+  \draw[gi arrow] (4.94,-.47)--(7.05,-.47);
+  \node[gi label] at (6,-.09) {$+e_1+e_2$};
+\end{tikzpicture}

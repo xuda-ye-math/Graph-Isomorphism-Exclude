@@ -1,0 +1,169 @@
+\section{Extending a map of the core}\label{sec:extension}
+
+Take a map of the shaded set in Figure~\ref{fig:attachments}. The image of $v$ is used in all three components. Even if the third component permits many choices at $v$, it must accept the one made for the first two. To impose this requirement we shall transfer the results of comparisons between the children to conditions on one permutation of the core.
+
+\subsection{The information at a boundary}\label{sec:rows}
+
+In this section isomorphisms of pieces always preserve the old boundary as a set and all original colors. We use $C$ for a child and $U_C$ for its boundary, as in \eqref{eq:child}. Isomorphisms between two children refer to their own boundary marks.
+
+% PP Pseudo-Proofs/4_pieces/1_boundaries.md#4_pieces/1_boundaries::lem::separate
+\begin{lemma}\label{lem:extend}
+Let $f:D\to D'$ be an isomorphism of the induced cores carrying $S$ onto $S'$. It extends to an isomorphism of the pieces if and only if the children admit a bijective pairing with isomorphisms inducing $f$ on every child boundary.
+\end{lemma}
+\begin{proof}
+A piece isomorphism carries cores to cores by invariance. Hence it matches the components of their complements in the pieces and maps the neighborhood of each component onto the corresponding neighborhood. Its restrictions supply the child isomorphisms.
+
+Conversely, two children meet only in the core, where the prescribed restrictions agree. The child maps send their disjoint interiors bijectively onto the disjoint target interiors. Their union with $f$ is a bijection. Each edge either lies in the core or has an end in a unique interior and lies in the corresponding child. This proves preservation of edges and their colors. The same reasoning for the inverse gives preservation of nonedges. All the old boundary marks were checked on the core.
+\end{proof}
+
+Assume for the moment that complete comparisons are available among the children, including comparisons of each child with itself. We want to extract exactly what these answers say on the boundaries. For a particular boundary of size $s$ it is convenient to start a map at the labels $[s]$ and end it at the actual vertices. Relabeling acts on the left and vertex maps on the right.
+
+% PP Pseudo-Proofs/3_labels/1_rows.md#3_labels/1_rows::def::row
+\begin{definition}\label{def:row}
+A \emph{row} on $U$ consists of a color, a group $\Theta\Le S_s$ given by generators, and a bijection $x:[s]\to U$. Its value is the color together with the set of maps
+\begin{equation}\label{eq:row}
+                     \Theta x=\{\theta x:\theta\in\Theta\}.
+\end{equation}
+For a bijection $f:U\to U'$ the transported row has the same color and set of maps $\Theta xf$. The inverses of the maps in $\Theta x$ form the labeling coset $x^{-1}\Theta$ on $U$.
+\end{definition}
+
+% PP Pseudo-Proofs/4_pieces/1_boundaries.md#4_pieces/1_boundaries::def::type
+A child's row is colored by its \emph{type}, the isomorphism class of the marked child among all children compared. Use one reference child $C_*$ for each type $\tau$, common to both graphs. Write $U_*$ for its boundary, choose $\delta:[s]\to U_*$ and let $B_*$ be the group induced on $U_*$ by $\Aut(C_*)$. For each child $C$ of this type choose a stored isomorphism $a_C:C_*\to C$ with boundary map $\bar a_C$. Put
+\begin{equation}\label{eq:coordinates}
+              \Theta_\tau=\delta B_*\delta^{-1},\qquad
+              x_C=\delta\bar a_C,\qquad
+              \text{row of }C=\Theta_\tau x_C.
+\end{equation}
+The row carries color $\tau$. In particular $\Theta_\tau$ acts on the labels, even when different children have different sets of boundary vertices.
+
+% PP Pseudo-Proofs/4_pieces/1_boundaries.md#4_pieces/1_boundaries::lem::extension
+\begin{lemma}\label{lem:row}
+The row of $C$ is independent of the witness $a_C$. A bijection $f:U_C\to U_{C'}$ extends to an isomorphism $C\to C'$ precisely when the types agree and
+\begin{equation}\label{eq:extension}
+                         \Theta_\tau x_C f=\Theta_\tau x_{C'}.
+\end{equation}
+For such an $f$ a lift and generators of the group fixing $U_C$ pointwise in $\Aut(C)$ can be obtained in polynomial time in the stored data.
+\end{lemma}
+\begin{proof}
+All isomorphisms from $C_*$ to $C$ form $\Aut(C_*)a_C$. Restricting to $U_*$ and preceding each restriction by $\delta$ gives the whole row in \eqref{eq:coordinates}. This proves independence of the witness. An extension of $f$ sends this set onto the corresponding set for $C'$ by composition.
+
+Conversely, for equal types the condition \eqref{eq:extension} says that $\theta=x_C f x_{C'}^{-1}$ belongs to $\Theta_\tau$. Lift $\delta^{-1}\theta\delta$ to an element $u\in\Aut(C_*)$ by the restriction homomorphism. The required isomorphism is
+\begin{equation*}
+                         a_C^{-1}u a_{C'}: C\longrightarrow C'.
+\end{equation*}
+Indeed its boundary map is $x_C^{-1}\theta x_{C'}=f$. All lifts differ on the source by the kernel of restriction to $U_C$. Compute it as the pointwise stabilizer using Section~\ref{sec:permutation}.
+\end{proof}
+
+In Figure~\ref{fig:ends}, for this illustration take $D=\{x,y\}$. Every child consists of one path with its leaf and the two endpoints with their common edge. They have the same marked type. Label the endpoint nearer the leaf by one and the other endpoint by two. No automorphism of a child exchanges its endpoints, so the group on these two labels is trivial. The two rows are the two possible placements of label one, with multiplicities $r$ and $s$. In larger examples it is the whole coset in \eqref{eq:row} which has a multiplicity.
+
+% PP Pseudo-Proofs/4_pieces/1_boundaries.md#4_pieces/1_boundaries::prop::lists
+For each occurring boundary $U$ form the multiset $\cB_U$ of rows of the children having exactly that boundary. For $U$ and $U'$ on the two sides put
+\begin{equation}\label{eq:admissible}
+       \cA(U,U')=\{f:U\to U'\ \text{bijective}:\cB_U^f=\cB_{U'}\}.
+\end{equation}
+Take the family to be empty for unequal sizes. For equal sizes it is a transporter of multisets under all bijections of the two sets and hence is empty or a coset.
+
+\begin{corollary}\label{cor:admissible}
+A map $f$ belongs to $\cA(U,U')$ exactly when it extends simultaneously to a matching of all the children on $U$ with all those on $U'$. Given $f$ in this family one can construct a matching and all the required individual lifts in polynomial time in the stored data.
+\end{corollary}
+\begin{proof}
+Group the transported rows and target rows by type and equality of their cosets. For a fixed type equality reduces to the membership test in Lemma~\ref{lem:row}. Equal multiplicities permit a pairing inside each group of rows. The lemma gives a lift for every paired child, and they agree on $U$. Conversely any such matching gives the equality of multisets.
+\end{proof}
+
+Computing \eqref{eq:admissible} for all possible maps at once is the remaining local problem. We first calculate how often we must solve it and what happens to its answer.
+
+\subsection{One condition at every boundary}\label{sec:extend-table}
+
+% PP Pseudo-Proofs/4_pieces/2_pasting.md#4_pieces/2_pasting::def::trial
+Call a coset from Proposition~\ref{prop:trials} a \emph{trial}. We need two properties of the trials. Each source group belongs to $\widehat\Gamma_t$, and every restriction of an isomorphism to the core occurs in at least one trial. We shall use the first property within a trial and the second only when the trials have been solved.
+
+Let $\cU$ and $\cU'$ be the sets of distinct boundaries of children. A trial need not yet carry one such set onto the other. In Figure~\ref{fig:attachments} the boundaries are $\{u,v\}$ and $\{v,w\}$. The pair $\{u,w\}$ has the same size, but no child attaches there. We must match the sets of boundaries before using them to index a permutation action.
+
+% PP Pseudo-Proofs/4_pieces/2_pasting.md#4_pieces/2_pasting::lem::align
+\begin{lemma}\label{lem:align}
+In $(\mathfrak q_t N)^{O(1)}$ bit operations one can retain exactly the maps in a trial which are isomorphisms of the induced cores respecting the old marks and carrying $\cU$ onto $\cU'$. In a nonempty answer $\Pi f$, the group $\Pi$ acts on $\cU$ and $f$ induces a bijection from $\cU$ to $\cU'$.
+\end{lemma}
+\begin{proof}
+Compare the vertex colors together with the old boundary indicator, and compare adjacency with the original arc colors on ordered pairs. These are string comparisons in Proposition~\ref{prop:explicit}. The family left after these tests acts on the core vertices. Apply Proposition~\ref{prop:subsets} to the two sets of subsets, pulling back the target by the current representative. The solution group fixes the set of source boundaries. Compute its action by evaluating each generator on each subset and looking up the resulting subset. The same calculation gives the map induced by $f$. With no children on either side only the graph and old mark tests are needed.
+\end{proof}
+
+The elements of $\Pi$ permute the source boundaries. To test a map $gf$ we can therefore use a table with \emph{both} indices on the source. The map $f$ still acts within the second boundary.
+
+% PP Pseudo-Proofs/4_pieces/2_pasting.md#4_pieces/2_pasting::lem::table
+\begin{proposition}\label{prop:boundary-table}
+Let $\Pi f$ be a nonempty answer in Lemma~\ref{lem:align}. Given the families \eqref{eq:admissible}, form the table on $\cU$ with entries
+\begin{equation}\label{eq:boundary-table}
+       T_{UV}=\{g\in \Pi:U^g=V,\ (gf)|_U\in\cA(U,V^f)\}.
+\end{equation}
+It is compatible. Its solutions followed by $f$ are exactly the maps in $\Pi f$ extending to isomorphisms of the pieces. Constructing and solving the table costs $(\mathfrak q_t N)^{O(1)}$ bit operations for $|U|\Le b\Le t$.
+\end{proposition}
+\begin{proof}
+The maps sending $U$ to $V$ form a point transporter in the action on $\cU$. If this is nonempty write it as $\Pi_U s$, where $\Pi_U$ is the setwise stabilizer of $U$. We now need the restriction to $U$ of a map in $\Pi_U sf$ to lie in $\cA(U,V^f)$. The group $\Pi_U$ acts on $U$ by restriction. Lemma~\ref{lem:small-restriction} imposes this condition. Removing the final $f$ on the right gives precisely $T_{UV}$ as a coset or the empty set. This keeps all the choices in $\Pi_U$ which have the same effect on $U$.
+
+Take $g\in T_{UV}$, $h_1\in T_{WV}$ and $k\in T_{WY}$. The restrictions of $gf,h_1f,kf$ transport the corresponding lists of rows. Follow the first map from $U$ to $V^f$, the inverse of the second from $V^f$ to $W$, and the third from $W$ to $Y^f$. Their composite is the restriction of
+\begin{equation*}
+                      (gf)(h_1f)^{-1}(kf)=g h_1^{-1}k f.
+\end{equation*}
+It takes $\cB_U$ to $\cB_{Y^f}$. Since $U^{g h_1^{-1}k}=Y$, this proves the rectangle condition \eqref{eq:rectangle}.
+
+A solution $g$ uses the same $gf$ on the whole core. Distinct source boundaries have distinct images, so the matchings of Corollary~\ref{cor:admissible} together pair all the children. Even on an intersection of two boundaries their maps agree, being restrictions of $gf$. Lemma~\ref{lem:extend} gives the extension. Conversely, an extension supplies the required matching at every $U$, so $g$ solves the table.
+
+The subgroup $\Pi$ remains in $\widehat\Gamma_t$. There are only as many indices as there are distinct occurring boundaries. The entries are computed on the original core and compressed there, and Proposition~\ref{prop:explicit} solves the resulting table once. This gives the stated cost.
+\end{proof}
+
+For example, the row for $\{u,v\}$ in Figure~\ref{fig:attachments} imposes both child conditions at that boundary. The row for $\{v,w\}$ has a different list. One could find a witness for each row separately without learning whether their values at $v$ agree. The shared element $g$ in \eqref{eq:boundary-table} enforces this agreement even when $g$ moves both boundary names.
+
+\subsection{Recovering the automorphisms}\label{sec:recover}
+
+Knowing all the restrictions to the core still leaves the freedom to interchange whole children and to move points inside each child. In particular, a calculation giving just the image on the core can miss a symmetric group of arbitrarily large degree.
+
+% PP Pseudo-Proofs/4_pieces/2_pasting.md#4_pieces/2_pasting::prop::recover
+\begin{proposition}\label{prop:recover}
+Given complete child comparisons and the exact extendible core maps of each trial, one can compute a complete piece comparison in time polynomial in the written answers and the graphs. Self-comparison gives generators of the full automorphism group.
+\end{proposition}
+\begin{proof}
+Take the union of the successful core cosets. By coverage and Proposition~\ref{prop:boundary-table} it is precisely the restriction of the isomorphism set. An empty union rejects the comparison. Otherwise the core is invariant, so the source automorphism group acts on it, and \eqref{eq:iso} shows that the union is a coset of the image group. Use Lemma~\ref{lem:merge} to compute it. No condition on the composition factors of the merged group is required.
+
+For any one map in this image coset, pair the transported rows with the target rows and lift the boundary maps by Corollary~\ref{cor:admissible}. Combine the lifts with the core map by Lemma~\ref{lem:extend}. For a comparison with itself, lift each generator of the image group in this way. For different pieces first lift one successful core map $z$ to a witness. For each generator $u$ of the source image, lift $uz$ as well. The latter lift followed by the inverse of the witness induces $u$. This gives lifts of a generating set in both cases. They need not respect products, since we shall adjoin generators of the entire kernel.
+
+An automorphism fixing the core pointwise can permute children only within classes of equal boundary, type and row. Conversely, two children in one such class admit an isomorphism fixing the boundary pointwise by \eqref{eq:extension}. Use this isomorphism in one direction and its inverse in the other, fixing the rest of the piece. Lemma~\ref{lem:extend} gives an automorphism inducing the transposition. Exchanges with one chosen child per class generate the product of the symmetric groups.
+
+After composing with these exchanges, any element of the kernel can be made to fix each child setwise. On each child it belongs to the pointwise boundary stabilizer of Lemma~\ref{lem:row}. Extend generators of these stabilizers by the identity outside their own children. Their supports lie in disjoint interiors. They generate all the remaining kernel elements. Thus the exchanges and the extended generators, together with the lifts of the image generators, generate the full automorphism group. Compress this list as in Section~\ref{sec:permutation}. For two isomorphic pieces the automorphisms of the first, followed by the witness already constructed, give every isomorphism.
+\end{proof}
+
+For $B_{r,s}$ the pointwise stabilizer of the two endpoints has order $r!\,s!$. Each path has a unique map to any path of the same orientation once its ends are fixed. An exchange of the endpoints is possible exactly when $r=s$, in which case reversing the paths in matched pairs gives a second coset. Thus the groups in Figure~\ref{fig:ends} have orders $3!=6$ and $2(2!)^2=8$ respectively. The boundary $\{x,y\}$ here illustrates the reconstruction. The rule in Definition~\ref{def:rule} is free to choose a larger core.
+
+\subsection{The number of piece comparisons}\label{sec:assembly}
+
+The order of the calculations affects the bound. If testing a possible map on a core started new calls on all the children, even the polynomial number of choices in Proposition~\ref{prop:trials} could be paid at every depth of a tree. We construct both trees in Definition~\ref{def:rule} before any comparison.
+
+% PP Pseudo-Proofs/4_pieces/3_trees.md#4_pieces/3_trees::lem::count
+\begin{lemma}\label{lem:pool}
+In each input the total number of pieces is at most $n^2$. All child comparisons required by a pair of pieces can be computed earlier in one order of the piece pairs, independently of the trials. The complete answers stored between comparisons have polynomial total length in $n+2$.
+\end{lemma}
+\begin{proof}
+The interior of $(G,S)$ is $V(G)\setminus S$. Each child interior lies in the parent interior since $S\subseteq D$. Siblings have disjoint interiors. The root interiors are the connected components. At any depth the interiors are therefore disjoint nonempty sets, even though the boundaries may overlap. There are at most $n$ pieces at that depth and at most $n$ depths by strict decrease.
+
+Use all ordered pairs from the combined collection of the two inputs. Order them by the larger of the two piece sizes. For a fixed size compare each piece of that size with itself before computing other comparisons at the same size. All children in a comparison of maximum size $j$ have size less than $j$. In particular we have already compared the children on the same side as well as those on opposite sides. Their types and one reference per type are available. Choose the references consistently in this collection. They require no invariant order, since the matching criterion in Lemma~\ref{lem:row} holds for every common choice.
+
+For each positive comparison keep one witness and compressed generators on at most $n$ vertices. A negative comparison needs only an empty indication. The original pieces, expansion records and these answers have polynomial total length. The lists of guesses and the auxiliary actions used in a comparison need not be stored for its parent.
+\end{proof}
+
+\Needspace{9\baselineskip}
+% PP Pseudo-Proofs/4_pieces/3_trees.md#4_pieces/3_trees::thm::pasting
+\begin{proposition}\label{prop:assembly}
+Suppose the construction in Definition~\ref{def:rule} succeeds on both graphs with $1\Le b\Le t$ and $t\Ge5$. Suppose also that complete comparison of two multisets of colored rows on at most $b$ points costs $F(b)N^{O(1)}$ bit operations. The bit complexity of computing the two automorphism groups and the full isomorphism answer is then
+\begin{equation}\label{eq:assembly}
+                  \bigl(F(b)+\mathfrak q_t^{O(1)}\bigr)(n+2)^{O(1)},
+\end{equation}
+with absolute polynomial exponents.
+\end{proposition}
+\begin{proof}
+Use the order of Lemma~\ref{lem:pool}. For a pair of equal size compute \eqref{eq:admissible} once for every pair of actual boundaries of equal size. Unequal sizes cannot match. The row lists come from the stored child answers in \eqref{eq:coordinates}. The comparison uses only groups on the labels, with the number of labels bounded by $b$. On a boundary of size $s$ use the local parameter $\max(5,s)$ in \eqref{eq:size}, independently of the refinement threshold $t$. Compression to at most $(s+1)^2$ generators on the boundary is included in the list comparison. Both the number of calls and the size of each written list are polynomial in $n+2$. Only the compressed results are used in the trials. Thus the entire contribution of the list comparisons is at most $F(b)(n+2)^{O(1)}$.
+
+Apply Proposition~\ref{prop:trials} and Lemma~\ref{lem:align}, and solve \eqref{eq:boundary-table} in each surviving trial. The tables and induced actions have polynomial size in $n+2$, apart from charging $t$ by value, which is absorbed in $\mathfrak q_t^{O(1)}$. A leaf has an empty table. Proposition~\ref{prop:recover} completes the calculation for this pair. The polynomial number of trials and pairs gives the other term of \eqref{eq:assembly}. Induction on the larger piece size proves that every stored comparison is exact.
+
+It remains to match the connected components. Equal multiplicities of the root types give a witness by pairing components and using the stored maps. On each graph separately take generators within the components and exchanges of isomorphic components, extending these permutations by the identity elsewhere. The exchanges can be obtained from one isomorphism and its inverse as in Proposition~\ref{prop:recover}. They realize all permutations of components of the same type, and the component groups generate the kernel. Compress the generators on each graph separately to at most $(n+1)^2$ permutations, as in Section~\ref{sec:permutation}. This gives both automorphism groups whether or not the multiplicities agree. In particular unequal input orders cause no loss of either answer. With no components take the trivial group and use the empty map when both inputs are empty.
+\end{proof}
+
+The sum in \eqref{eq:assembly} reflects the fact that the same boundary answers serve every trial. The number of children over a boundary still enters the size of a list. We turn to the question of keeping it out of the parameter factor $F(b)$.

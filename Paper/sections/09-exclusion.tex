@@ -1,0 +1,61 @@
+\section{The cost of excluding a subdivision}\label{sec:exclusion}
+
+Two integers remain to be chosen. The bound $b$ limits child boundary sizes, and $t$ determines which color classes can be split. If we knew an excluded order $h$ and the constant in Proposition~\ref{prop:structure}, we could take $b=h-1$ and $t$ a sufficiently large multiple of $h^5$. We can choose both integers directly from the graphs by checking the proposed cuts before computing the groups of possible maps.
+
+\subsection{Finding a common choice}\label{sec:search}
+
+% PP Pseudo-Proofs/5_graphs/3_consequences.md#5_graphs/3_consequences::lem::unknown
+\begin{lemma}\label{lem:search}
+Try the construction of Definition~\ref{def:rule} on both graphs in the order
+\begin{equation}\label{eq:search}
+                          b=2,4,8,\ldots,\qquad t=b^5.
+\end{equation}
+Stop as soon as both constructions succeed. The search takes polynomial time in $n+2$. For every common excluded order $h\Ge3$ the selected parameters satisfy $b=O(h)$ and $t=O(h^5)$.
+\end{lemma}
+\begin{proof}
+For a fixed choice, compute the partitions and perform the tests in Definition~\ref{def:rule}. All the tests are polynomial. At each expansion try the diagonal classes of $W$ in their invariant order. They partition $V(W)$, so testing \eqref{eq:anchor} on all of them takes at most $|V(W)|$ single-seed closures. There are at most $n$ expansions in a piece, as each increases the size of the core. Check strict decrease before entering a child. Even in a failed attempt the interiors at each depth are disjoint, so Lemma~\ref{lem:pool} bounds the number of pieces visited.
+
+Once $t\Ge n$, every initial ordinary closure at a root is full, because every nonsingleton class can be split. No child is needed and both constructions succeed. The empty graph has no roots and imposes no test. Thus there are $O(\log(n+2))$ attempts. After a failure we have $b^5<n$ and the next threshold is $32b^5$. In particular the value of $t$ actually used is at most $32(n+1)$.
+
+For the bound in terms of $h$, choose an absolute $C_0\Ge1$ with $C_0^5\Ge\max\{3,c_*\}$. The first power of two $b$ at least $C_0h$ is less than $2C_0h$. Its threshold satisfies both inequalities in Proposition~\ref{prop:structure}. At every expansion on a connected remainder a class satisfying \eqref{eq:anchor} is therefore available. Each final ordinary closure satisfies \eqref{eq:boundary}, so every child boundary has fewer than $h$ points and in particular at most $b$ points. Lemma~\ref{lem:cores} now gives success on both graphs. An earlier success only decreases the bounds. The algorithm has no need of $C_0$.
+\end{proof}
+
+Success need not be monotone in the parameters. Only invariance and the checks on the actual trees matter. A failure discards the trees and makes no decision about isomorphism.
+
+\subsection{Putting the bounds together}\label{sec:main-proof}
+
+% PP Pseudo-Proofs/5_graphs/2_exclusion.md#5_graphs/2_exclusion::thm::exclusion
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Run the search \eqref{eq:search} from the two graph presentations. At the first common success keep the pieces and their expansion records. Construct the trials of Proposition~\ref{prop:trials} only for these trees. By Lemma~\ref{lem:cores} every genuine isomorphism of marked pieces preserves the decomposition, and the trials cover its restrictions. Both statements hold even at an early success.
+
+Process the piece pairs in the order of Lemma~\ref{lem:pool}. Across both inputs there are at most $2n^2$ pieces, hence at most $4n^4$ ordered pairs including the comparisons within each input. Each pair gives at most $n+2$ trials, each with at most one table \eqref{eq:boundary-table}.
+
+We can count the lists over the entire collection as well. A list at an occurring boundary contains a row from at least one child. A child has just one parent and contributes to just one list there. Thus there are at most $2n^2$ lists and at most $4n^4$ ordered list comparisons, since we reuse the answers in every trial. Even the total number of table entries is at most $4n^4(n+2)$. Indeed, for a given trial the entry indexed by $U,V$ uses the lists at $U,V^f$, and $f$ is bijective on boundary names.
+
+For a child boundary of size at most $b$, Proposition~\ref{prop:descent} computes the whole set \eqref{eq:admissible} in the form required by Proposition~\ref{prop:assembly}. We may therefore use $F(b)=\mathfrak q_b^{O(1)}$ in \eqref{eq:assembly}. Together with the polynomial time of the search, this gives a bit bound of
+\begin{equation}\label{eq:combined}
+                  \bigl(\mathfrak q_b^{O(1)}+\mathfrak q_t^{O(1)}\bigr)
+                                    (n+2)^{O(1)}.
+\end{equation}
+The first term measures the cost of the lists at actual boundaries. The second covers the trials, the comparisons of the induced cores and the simultaneous use of the lists in \eqref{eq:boundary-table}. The number of components meeting any one boundary enters only the polynomial factor. In particular no sum of exponents over depths is needed.
+
+By Lemma~\ref{lem:search}, both $\log(b+2)$ and $\log(t+2)$ are $O(\log(h+2))$. Substitution into \eqref{eq:size} and \eqref{eq:combined} proves \eqref{eq:main}. All counts used absolute polynomial exponents, including the costs of arithmetic over finite fields, lifts to the given permutation domains and reconstruction of the automorphism groups. For $h\Ge3$ we have $\lceil\log(h+2)\rceil=O(\log h)$, and for $n\Ge2$ we can absorb the fixed constants into a power of $n$. This gives the stated equivalent form.
+
+The two groups from Proposition~\ref{prop:assembly} are given on the original vertices, each by at most $(n+1)^2$ generators. If there is a witness, \eqref{eq:iso} describes the complete answer. The rule for selecting the cores ignores optional input colors, so every color-preserving map is still covered. Lemma~\ref{lem:align} tests the actual colors in each core and Lemma~\ref{lem:extend} preserves them on passing from the children to the whole piece. This proves the assertion also with the indicated color data.
+\end{proof}
+
+\subsection{A shorter route to fixed-parameter tractability}\label{sec:shorter}
+
+The largest orbit on the labels has size $k_0\Le b$, regardless of the length of the list. The orbit bound in Proposition~\ref{prop:baseline} therefore suffices for a fixed polynomial exponent on $n$.
+
+\begin{corollary}\label{cor:shorter}
+One can obtain the full output of Theorem~\ref{thm:main} in $2^{O(h)}(n+2)^{O(1)}$ bit operations using the preliminary list comparison alone.
+\end{corollary}
+\begin{proof}
+Keep the search and the trials. In \eqref{eq:assembly} use the bound \eqref{eq:baseline} of Proposition~\ref{prop:baseline} in place of the descent, giving $F(b)=2^{O(b+1)}$. The remaining term is $\mathfrak q_t^{O(1)}=2^{O(\log^2(h+2))}$. Since $b=O(h)$, both costs fit the stated bound.
+\end{proof}
+
+\Needspace{10\baselineskip}
+This proof omits the construction of marks for the descent. Both arguments still need the subset comparison of Proposition~\ref{prop:subsets}, proved in Appendix~\ref{sec:subset-proof}. It matches the classes in Proposition~\ref{prop:closure} and the boundaries in Lemma~\ref{lem:align}. The preliminary estimate gives polynomial time for $h=O(\log(n+2))$. The full descent gives the larger range \eqref{eq:range} with the same trials and order of piece comparisons.
+
+Take $n=2^{j^2}$ and $h=2^j$ as in Section~\ref{sec:families}. Both proofs spend $2^{O(j^2)}$ on the cores, including the polynomial in $n$. For the lists the orbit estimate alone allows a factor of $2^{O(2^j)}$. Even using $m\Le n$ in \eqref{eq:baseline} gives $2^{O(j^4)}$, which does not guarantee polynomial time. Refining occupied cosets gives $2^{O(j^2)}$ for the lists as well.

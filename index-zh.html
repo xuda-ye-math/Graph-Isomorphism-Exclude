@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>排除拓扑子式的图同构问题</title>
+<meta name="description" content="对于不含给定完全图细分的图，确定性算法判定同构并计算两个自同构群。时间界关于完全图的阶为拟多项式，关于输入图的阶为固定次多项式。">
+<meta name="theme-color" content="#104940">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" sizes="32x32" href="assets/icon-32.png">
+<link rel="icon" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="canonical" href="https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/index-zh.html">
+<link rel="alternate" hreflang="en" href="https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/">
+<link rel="alternate" hreflang="zh" href="https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/index-zh.html">
+<meta name="citation_title" content="Graph Isomorphism with an Excluded Topological Minor">
+<meta name="citation_author" content="Ye, Xuda">
+<meta name="citation_author" content="Chu, Deming">
+<meta name="citation_author" content="Zhang, Zhihan">
+<meta name="citation_pdf_url" content="https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf">
+<meta property="og:type" content="article">
+<meta property="og:title" content="排除拓扑子式的图同构问题">
+<meta property="og:url" content="https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/index-zh.html">
+<meta property="og:image" content="https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/assets/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="排除拓扑子式的图同构问题">
+<meta property="og:description" content="对于不含给定完全图细分的图，确定性算法判定同构并计算两个自同构群。时间界关于完全图的阶为拟多项式，关于输入图的阶为固定次多项式。">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Graph Isomorphism with an Excluded Topological Minor",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Xuda Ye",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Purdue University"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Deming Chu",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Purdue University"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Zhihan Zhang",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Université de Montréal"
+      }
+    }
+  ],
+  "inLanguage": "en",
+  "dateModified": "2026-12-18",
+  "url": "https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}</script>
+<link rel="stylesheet" href="assets/page.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    enableMenu: false
+  }
+};
+</script>
+<script id="MathJax-script" defer src="assets/mathjax-3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<header>
+  <div class="top">
+    <span>论文手稿 · 2026 年 12 月 18 日</span>
+    <a href="index.html" lang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>English</a>
+  </div>
+  <div class="intro">
+    <div>
+      <h1>排除拓扑子式的图同构问题</h1>
+      <p class="sub" lang="en">Graph Isomorphism with an Excluded Topological Minor</p>
+      <p class="authors" lang="en"><a href="https://xuda-ye.com/">Xuda Ye</a><sup>1</sup>, Deming Chu<sup>2</sup>, Zhihan Zhang<sup>3</sup></p>
+      <p class="affil"><sup>1</sup> 普渡大学数学系　<sup>2</sup> 普渡大学计算机科学系<br><sup>3</sup> 蒙特利尔大学计算机科学与运筹学系</p>
+    </div>
+    <a class="example" href="Paper/main.pdf#page=2">
+      <img src="assets/boundary.svg" width="466" height="184" alt="每图有四条带叶路径。左图的叶子按两端分为三比一，右图为二比二。">
+      <span>四条路径，同一个边界 · 图 1 ↗</span>
+    </a>
+  </div>
+  <nav class="links" aria-label="项目资源">
+    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>论文 <small>PDF · 57 页</small></a>
+    <a class="secondary" href="Pseudo-Proofs/dependencies.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>交互式证明</a>
+    <a class="secondary" href="#guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4q5-2 10 1 5-3 10-1v16q-5-2-10 1-5-3-10-1zM12 5v16"/></svg>阅读路线</a>
+    <a class="secondary" href="#cite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6v6q0 5-6 6l3-6H4zM14 6h6v6q0 5-6 6l3-6h-3z"/></svg>引用</a>
+    <a class="secondary" href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M10 5H4v15h15v-6"/></svg>GitHub</a>
+  </nav>
+</header>
+<main>
+<section class="thm" aria-labelledby="statement">
+  <h2 class="label" id="statement">主定理 <span><a href="Paper/main.pdf#page=3">定理 1 · 第 3 页</a><a href="Paper/main.pdf#page=42">证明 · 第 42 页</a></span></h2>
+  <p>设简单无向图 $G,H$ 各有至多 $n$ 个顶点，且都不含完全图 $K_h$ 的细分作为子图。论文给出的确定性算法判定两图是否同构，并在任何情形下都输出<strong>两个完整自同构群的生成集</strong>。若两图同构，算法还给出一个同构映射。对 $h\ge 3$、$n\ge 2$，最坏情形下的比特操作次数满足</p>
+  <p class="eq">\[T(n,h)\le h^{O(\log h)}\,n^{O(1)}.\]</p>
+  <p>只需输入两个图，无需给出 $h$。其中 $n$ 的指数与 $h$ 无关。对任意固定常数 $C&gt;0$，当 $h\le 2^{C\sqrt{\log(n+2)}}$ 时，算法在<a href="Paper/main.pdf#page=6">多项式时间</a>内完成。</p>
+</section>
+<h2 id="guide">同一个边界上的许多分支</h2>
+<p>从<a href="Paper/main.pdf#page=2">图 1</a> 的任意一个图中删去两个菱形顶点，都会剩下四条一模一样的路径。只看一条路径时，只要允许交换两个菱形顶点，就能把它匹配到另一幅图中的任意一条路径。同一种端点对应能同时匹配四条路径吗？</p>
+<details class="demo">
+  <summary>两个图的度数序列相同，为什么仍不同构？</summary>
+  <p>只有两个菱形顶点的度数为五。在 $B_{3,1}$ 中，三个叶子离一端更近，一个离另一端更近。交换两端也只能把三比一变成一比三，得不到 $B_{2,2}$ 的二比二。这两个图均不含 $K_4$ 的细分。即使继续增加这样的路径，使两端的度数任意大，这一点也不变。</p>
+</details>
+<p>一般地，每个连通分支都给出一组允许的边界标号。算法要找到一个同时保持所有标号集合及其重数的映射。下面两个上界使用相同的图分解，区别在于比较标号列表的代价。</p>
+<nav class="stages" aria-label="两个时间界">
+  <a href="Paper/main.pdf#page=43"><strong>轨道估计</strong><span>$2^{O(h)}n^{O(1)}$</span><small>推论 9.2 · 第 43 页</small></a>
+  <a href="Paper/main.pdf#page=41"><strong>逐步细化实际出现的陪集</strong><span>$h^{O(\log h)}n^{O(1)}$</span><small>命题 8.5 → 定理 1</small></a>
+</nav>
+<h2 id="paper">论文阅读路线</h2>
+<nav class="reading" aria-label="论文章节">
+  <a href="Paper/main.pdf#page=2"><span class="part">第 1–2 节</span><span><strong>主定理与适用范围</strong>表 2 从最大度、树宽、亏格或顶点删除集给出可用的排除阶数。推论 2.4 处理允许重边的超图。</span><span class="pages">第 2–10 页</span></a>
+  <a href="Paper/main.pdf#page=10"><span class="part">第 3–5 节</span><span><strong>从连通分支到映射集合</strong>构造不变的核心，记录各个分支允许的边界标号，判定哪些核心映射能延拓到整个子图。</span><span class="pages">第 10–25 页</span></a>
+  <a href="Paper/main.pdf#page=25"><span class="part">第 6–8 节</span><span><strong>比较标号陪集</strong>边界有 $b$ 个点时，群计算的代价为 $2^{O(\log^2(b+2))}$ 乘以输入长度的固定次多项式。列表长度没有额外限制。</span><span class="pages">第 25–41 页</span></a>
+  <a href="Paper/main.pdf#page=42"><span class="part">第 9–10 节</span><span><strong>合并复杂度估计</strong>在未知 $h$ 时逐步增大边界上界，恢复所有自同构，包括相同分支之间的置换。</span><span class="pages">第 42–44 页</span></a>
+  <a href="Paper/main.pdf#page=45"><span class="part">附录 A</span><span><strong>由输入确定的局部参数</strong>利用在两个输入图上均通过检验的参数组合估计运行时间。</span><span class="pages">第 45–46 页</span></a>
+  <a href="Paper/main.pdf#page=47"><span class="part">附录 B</span><span><strong>子集族与关联矩</strong>在矩的阶数翻倍前压缩关联矩阵的行。命题 B.6 处理域的特征与群阶互素时的向量匹配。</span><span class="pages">第 47–55 页</span></a>
+</nav>
+<section class="proof" aria-labelledby="proof-title">
+  <a href="Pseudo-Proofs/dependencies.html"><img src="assets/proof-graph.webp" width="1040" height="720" alt="打开证明依赖图" loading="lazy"></a>
+  <div>
+    <h2 id="proof-title">探索证明依赖</h2>
+    <p>离线阅读器将 22 个模块中的 102 个数学条目与 9 条文献条目串联起来。选中一个结论，即可追溯它的前提、阅读证明或打开对应的论文页。</p>
+    <nav aria-label="重要结论">
+      <a href="Pseudo-Proofs/dependencies.html#5_graphs/2_exclusion::thm::exclusion">主定理 ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html#3_labels/4_orbits::thm::orbit">对偶空间的短轨道 ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html#3_labels/7_descent::thm::descent">标号陪集 ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html#1_groups/4_nonmodular::prop::vectors">非模向量运输 ↗</a>
+    </nav>
+  </div>
+</section>
+<p class="fine"><a href="Paper/main.tex">LaTeX 源码</a> · <a href="Paper/README.md">编译说明</a> · <a href="Pseudo-Proofs/README.md">证明提纲</a> · <a href="https://xuda-ye-math.github.io/Graph-Isomorphism/">相关论文 · 有界度图同构</a></p>
+<div class="cite-head"><h2 id="cite">引用</h2><a href="citation.bib" download>下载 BibTeX ↓</a></div>
+<pre>@misc{YeChuZhang2026,
+  author = {Ye, Xuda and Chu, Deming and Zhang, Zhihan},
+  title  = {Graph Isomorphism with an Excluded Topological Minor},
+  year   = {2026},
+  note   = {Manuscript, 18 December 2026}
+}</pre>
+<p>如有问题或修正建议，欢迎联系 <a href="mailto:ye481@purdue.edu">ye481@purdue.edu</a> (Xuda Ye)。</p>
+</main>
+<footer>Xuda Ye · Deming Chu · Zhihan Zhang &nbsp; / &nbsp; Purdue University · Université de Montréal</footer>
+</body>
+</html>

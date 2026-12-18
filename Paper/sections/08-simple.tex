@@ -1,0 +1,129 @@
+\section{Simple factors and the end of the descent}\label{sec:simple}
+
+Return to the groups in \eqref{eq:layer}. Suppose now that the minimal normal subgroup is a product of nonabelian simple groups,
+\begin{equation}\label{eq:product}
+                        M=\prod_{i\in I}T_i,\qquad I=[r].
+\end{equation}
+The intersection $L_0=M\cap P_0$ can be proper for two quite different reasons. A coordinate may take only a few values. Even when every value is possible in every coordinate, two of the values may have to determine one another. We shall record such a dependence by a relation on letters.
+
+\subsection{Actions on letters}\label{sec:letters}
+
+For each factor $T_i$ in \eqref{eq:product} choose the domain $\Omega_i$ of Lemma~\ref{lem:letters}. Conjugation by $K$ permutes the factors by isomorphisms. Use the induced letter bijections on the disjoint union
+\begin{equation*}
+                            \Omega=\coprod_{i\in I}\Omega_i.
+\end{equation*}
+Compatibility with composition makes this a $K$-action. Each $T_i$ acts faithfully on its own domain and fixes the others pointwise. On an element domain this uses the trivial center of a nonabelian simple group. For a natural alternating domain we get the usual permutations.
+
+% PP Pseudo-Proofs/3_labels/6_simple.md#3_labels/6_simple::lem::projection
+\begin{lemma}\label{lem:projection}
+Write $L_i$ for the projection of $L_0$ to $T_i$. The group $P_0$ acts transitively on the factors of $M$. Either all $L_i$ are trivial, all are full, or all are proper and nontrivial. The actions on letters and the projections of $L_0$ onto one or two factors are computable in $(\mathfrak q_b N)^{O(1)}$ bit operations.
+\end{lemma}
+\begin{proof}
+The factors are precisely the minimal normal subgroups of $M$ itself. Indeed a normal subgroup with nontrivial projection to $T_i$ has a nontrivial commutator with $T_i$ since $T_i$ is centerless. This commutator lies in the intersection with $T_i$, so that intersection equals $T_i$ by simplicity. It follows that conjugation by $K$ permutes the factors. The product over a proper nonempty orbit would contradict minimal normality of $M$ in $K$. Since $M$ fixes all factor names, $K=P_0M$ gives transitivity already for $P_0$. The group $P_0$ normalizes $L_0$ and therefore carries its projections to one another.
+
+Use Section~\ref{sec:permutation} on $M$ as a section in its own right. Its solvable radical is trivial, so the simple direct factors are available by generators. Conjugate their generators and identify the factors by membership. These same images specify the isomorphisms for Lemma~\ref{lem:letters}. To project an element of $M$, express it in the combined generating list of the direct factors, modulo the denominator, and evaluate the expression after setting generators of the omitted factors to the identity. Apply this to the generators of $L_0$. Orders distinguish the three cases. There are at most $\log(b!)$ factors and each domain has size $\mathfrak q_b^{O(1)}$, giving the cost bound.
+\end{proof}
+
+We construct in each case an object fixed by $P_0$ and moved by some element of $M$. Lemma~\ref{lem:supplement} will then give the required proper subgroup of $R$.
+
+\subsection{Trivial projections}\label{sec:trivial}
+
+% PP Pseudo-Proofs/3_labels/6_simple.md#3_labels/6_simple::lem::trivial
+If all projections are trivial then $L_0=1$ and the map $P_0\to K/M$ is an isomorphism. Compare two actions on the same letters. On the first copy of $\Omega$ let $K$ act as above and on the second through
+\begin{equation*}
+                            K\longrightarrow K/M\simeq P_0,
+\end{equation*}
+followed by the action of $P_0$ on $\Omega$. Specify this second action on generators of $P_0$ and $M$, using the identity on $M$. Evaluate it on the given generators of $K$ by constructive membership.
+
+Mark all ordered pairs consisting of a letter in the first copy and the same letter in the second. Every element of $P_0$ acts alike on the copies and preserves this set of pairs. Every nonidentity element of $M$ moves some letter on the first copy and fixes the second pointwise. Hence it moves the mark. In fact the stabilizer in $K$ is exactly $P_0$.
+
+\subsection{Surjective projections}\label{sec:links}
+
+With full projections we compare actions of different factors. For example, the diagonal subgroup of $T\times T$ projects onto each copy of $T$. Its elements preserve the graph identifying corresponding letters in the two domains. An element of a single factor can move that graph.
+
+% PP Pseudo-Proofs/3_labels/6_simple.md#3_labels/6_simple::lem::links
+\begin{lemma}\label{lem:diagonal}
+If $L_i=T_i$ for every $i$, a set of ordered pairs of letters in $\Omega$ gives a mark satisfying \eqref{eq:mark} after pullback.
+\end{lemma}
+\begin{proof}
+We first prove that $L_0$ is a product of diagonal subgroups on disjoint parts of $I$, with an isomorphism between the factors in each part. Order the indices and argue by induction on the number retained in the projection. For one index this is surjectivity. Suppose we have the asserted product on the first $a$ factors and adjoin the next factor $T$. The kernel of projecting back to the first $a$ is a subgroup of $T$ normal in $T$ by surjectivity onto $T$. If it is all of $T$, the new factor is independent and gives a new part. Otherwise the kernel is trivial. The new coordinate is therefore given by a surjective homomorphism from the preceding product of diagonal groups to $T$.
+
+Images of these diagonal groups are normal in $T$ and pairwise commute. At least one is nontrivial, and two nontrivial images would both be $T$, contrary to noncommutativity. Thus exactly one diagonal group maps onto $T$, and maps isomorphically by simplicity. The new coordinate joins its part. This proves the description.
+
+Call distinct indices $i,j$ \emph{linked} when they belong to the same part. At least one pair is linked since $L_0<M$. For every ordered linked pair the two-factor projection is the graph of an isomorphism $\phi_{ij}:T_i\to T_j$. Let $\bar\phi_{ij}:\Omega_i\to\Omega_j$ be the corresponding letter bijection and mark the union
+\begin{equation}\label{eq:link}
+       Z=\bigcup_{i,j\ \mathrm{linked}}
+                    \{(x,x^{\bar\phi_{ij}}):x\in\Omega_i\}.
+\end{equation}
+The union uses both orders. Conjugation by an element of $P_0$ sends each two-factor projection to that on the new indices, intertwining the corresponding isomorphisms. By compatibility of the letter maps it carries the graph in \eqref{eq:link} to the graph for the new pair. Thus $P_0$ fixes $Z$.
+
+For one linked pair $i,j$ a nonidentity element of $T_j$ alone fixes the first coordinate and moves some value of the second. It changes the graph in the block $\Omega_i\times\Omega_j$. The other blocks are disjoint and their names are fixed by $M$, so the mark moves.
+
+To find the links compute the orders of the two-factor projections by Lemma~\ref{lem:projection}. They are $|T_i|$ in the linked case and $|T_i|^2$ otherwise. In the first case the paired generators specify $\phi_{ij}$. If images on different generators are needed, express them in the first coordinates and evaluate the expressions on the second. Lemma~\ref{lem:letters} then supplies the graph on the letters. All graphs together use at most $|\Omega|^2$ ordered pairs.
+\end{proof}
+
+\subsection{Proper nontrivial projections}\label{sec:proper}
+
+We must distinguish a proper subgroup of one simple factor in a way preserved by the factor stabilizer in $P_0$. When the letters are group elements, the subgroup itself gives the required subset. Replacing $a$ natural letters by the elements of $A_a$ would be too costly.
+
+% PP Pseudo-Proofs/3_labels/6_simple.md#3_labels/6_simple::lem::proper
+\begin{lemma}\label{lem:proper}
+If $1<L_i<T_i$ for every $i$, a subset of $\Omega$ or a set of ordered tuples of its letters gives a mark of total size $(\mathfrak q_b N)^{O(1)}$.
+\end{lemma}
+\begin{proof}
+On element domains take the union of $L_i\subset T_i$ on the different copies. Membership tests on the enumerated elements give this set. It is preserved by $P_0$ because $P_0$ normalizes $L_0$. A nontrivial proper subgroup of a simple group cannot be normal. Thus conjugation by some element of $T_i$ moves the set in its own copy. This includes the cases of $A_5$ and $A_6$.
+
+Suppose instead that $T_i\simeq A_a$ with $a\Ge7$, in its natural action. Fix one index $i$. Let $D\Le S_a$ be the group induced on $\Omega_i$ by the stabilizer of $i$ in $P_0$. This group normalizes the permutation image of $L_i$. If $D$ contained $A_a$, then $L_i$ would be normal in $T_i$, a contradiction. We seek a set of tuples $Z_i$ fixed by $D$ and moved by $A_a$.
+
+If $D$ is not doubly transitive, choose one orbit on the ordered pairs of distinct letters. This is a nonempty proper subset of those pairs. Transitivity of $A_a$ on these pairs precludes invariance.
+
+If $D$ is doubly transitive it is primitive, since the pairs within nontrivial blocks and those between blocks could not belong to one orbit. We claim that
+\begin{equation}\label{eq:primitive}
+                              \log|D|\Le512\log^2 a .
+\end{equation}
+Apply the primitive group bound of \citet[Lemma~4.10]{YCL}, based on \citet[Theorem~1.1]{Maroti02}. Outside the order bound the action is on $\ell$-tuples of $k$-subsets of a set of size $v$, with $1\Le k\Le v/2$, and the group is between $A_v^\ell$ and $S_v\wr S_\ell$ in the product action. The four exceptional Mathieu actions already satisfy the order bound, even using $24!$. If $\ell\Ge2$, the number of coordinates in which two tuples differ is preserved and takes at least two positive values. If $\ell=1$ and $k\Ge2$, two distinct $k$-subsets can have different intersection sizes, again distinguishing ordered pairs. The remaining case $\ell=k=1$ contains $A_a$. This proves \eqref{eq:primitive}.
+
+Choose an ordering of the $a$ letters, viewed as one ordered tuple, and let $Z_i$ be its orbit under $D$. The setwise stabilizer of $Z_i$ in $S_a$ is exactly $D$. Indeed any element preserving the orbit takes the chosen ordering to the same tuple as some element of $D$, and agreement on the entire ordering forces equality. Thus some element of $A_a$ moves $Z_i$. Listing this orbit requires only $|D|$ tuples of length $a$, within the required bound by \eqref{eq:primitive} and $a\Le b$.
+
+In either case, for each $j$ choose $p_j\in P_0$ carrying $i$ to $j$, using transitivity in Lemma~\ref{lem:projection}, and put $Z_j=Z_i^{p_j}$. Two choices differ on the source by an element of the stabilizer of $i$, whose action lies in $D$. Hence they give the same $Z_j$. In particular $Z_j^p=Z_{j^p}$ for every $p\in P_0$. Their union on the disjoint letter domains is fixed by $P_0$. An element of $T_i$ moving $Z_i$ fixes the other domains pointwise and so moves the union. The number of domains is polynomial in $b$.
+\end{proof}
+
+The ordering in the proof is used only after the bound on the group acting on it has been established. Even in this case the tuple set need not be closed under the full group $K$. Lemma~\ref{lem:records} compares lists of such sets without forming the orbit of a tuple under $K$.
+
+% PP Pseudo-Proofs/3_labels/6_simple.md#3_labels/6_simple::prop::nonabelian
+\begin{corollary}\label{cor:nonabelian}
+For nonabelian $M$ one can construct a mark as in \eqref{eq:mark} in time $(\mathfrak q_b N)^{O(1)}$.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:projection} determines the case. For trivial projections use the pairs of Section~\ref{sec:trivial}, and for full projections use Lemma~\ref{lem:diagonal}. Both sizes are polynomial in the total number of letters. Lemma~\ref{lem:proper} gives the bound otherwise. The actions and marks pull back to $R$ by Lemma~\ref{lem:supplement}. Their stabilizers may properly contain the inverse image of $P_0$, but each misses an element of $R$.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\subsection{The cost of a list of labeling cosets}\label{sec:descent}
+
+We return to the two sets of points. The names of occupied cosets may involve equations over a prime field at one stage and tuples of letters of a simple group at another. Only the original rows and the permutations on the given points link successive stages.
+
+% PP Pseudo-Proofs/3_labels/7_descent.md#3_labels/7_descent::thm::descent
+\begin{proposition}\label{prop:descent}
+For two explicitly given colored multisets of labeling cosets on $b$ points, the deterministic bit complexity of complete transport is
+\begin{equation}\label{eq:descent}
+                       2^{O(\log^2(b+2))}N^{O(1)}.
+\end{equation}
+The groups of the rows can differ and multiplicities can be given in binary. The two automorphism groups can be obtained within the same bound even if there is no match.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:batches}, which covers empty lists and $b\Le1$. In a nonempty batch of equal size start with $R=S_b$ and all bijections. Given the exact answer for the $R$-parents with $\Theta<R$, form \eqref{eq:layer} and use Corollary~\ref{cor:abelian} or~\ref{cor:nonabelian}. Proposition~\ref{prop:step} gives $J$ and the exact answer for the $J$-parents. An empty answer rules out any match. Otherwise replace $R$ by $J$. Since $\Theta\Le J<R$, at most $\lfloor\log(b!)\rfloor$ steps bring us to $\Theta$ and the original batch.
+
+Let $m$ count the input rows before batching. Adding binary multiplicities increases their bit length by at most $\lceil\log(m+1)\rceil$. Retain only the new overgroup and the answer, both compressed on $b$ points. Rebuild the parents from the original rows of the batch. There are at most $m$ records and at most $m$ copies of the mark domain, one per occupied parent.
+
+Each copy and its action have length $(\mathfrak q_b N)^{O(1)}$ in the original $N$. A subgroup of $S_b$ acts on the copies, so the parameter stays $\max(5,b)$ regardless of their number or the tuple lengths. By the accounting after Lemma~\ref{lem:records}, one absolute exponent $C$ suffices for every step and every batch intersection. With at most $m$ batches the total cost is bounded by
+\begin{equation*}
+        (m+1)(1+\log(b!))(\mathfrak q_b N)^C
+        =2^{O(\log^2(b+2))}N^{O(1)}.
+\end{equation*}
+Intersect the answers in $S_b$ as in Lemma~\ref{lem:batches}. Two self-comparisons give both automorphism groups even if no match exists.
+\end{proof}
+
+In Figure~\ref{fig:parents} we can follow the answer through the two refinements by hand. At first all $4!$ bijections are possible. The parent of multiplicity two must then map to the parent of multiplicity two, and likewise for the parent of multiplicity one. The intersection forces $v\mapsto w'$. The two differences force $u\mapsto v'$ and $w\mapsto u'$, leaving $z\mapsto z'$. At this stage just the displayed map remains.
+
+The last refinement tests the image of label three within each parent. It succeeds in the figure. If the single circle over $\{u',w'\}$ were changed from $z'$ to $v'$, the parents and their multiplicities would stay the same, yet the last comparison would reject. The proof requires no advance knowledge of which refinement will decide a comparison. Any proper decrease suffices, because the next step starts from the original list.

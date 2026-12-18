@@ -1,0 +1,185 @@
+\section{Invariant cores and the last choice of images}\label{sec:cores}
+
+We first decide where to cut a graph. The cuts must be preserved even by isomorphisms which we have yet to find. Each cut should leave a small boundary on every component, and the maps on the part already separated should be accessible to the algorithms of Section~\ref{sec:transport}. These requirements concern different sets. The part we separate may occupy nearly the whole graph.
+
+% PP Pseudo-Proofs/4_pieces/1_boundaries.md#4_pieces/1_boundaries::def::piece
+\begin{definition}\label{def:piece}
+A \emph{piece} $(G,S)$ consists of a nonempty connected induced graph $G$ with its original colors and a subset $S$ called the \emph{old boundary}. An isomorphism from $(G,S)$ to $(H,S')$ is an isomorphism from $G$ to $H$ carrying $S$ onto $S'$. Each connected component of an input graph gives a root piece with $S=\varnothing$.
+
+An \emph{invariant core} is a nonempty set $D$ containing $S$, assigned to each piece so that every isomorphism of pieces carries cores to cores. For a connected component $Z$ of $G-D$ put
+\begin{equation}\label{eq:child}
+                U_Z=N_G(Z),\qquad C_Z=(G[Z\cup U_Z],U_Z),
+\end{equation}
+where $N_G(Z)$ consists of the vertices outside $Z$ adjacent to some vertex of $Z$. The \emph{child} $C_Z$ has interior $Z$ and boundary $U_Z\subseteq D$.
+\end{definition}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/attachments}
+  \caption{A core $D$ with the old boundary $S$ marked by a diamond. Each oval denotes a component of $G-D$. Lines to an oval indicate the neighbors of the component in $D$.}
+  \label{fig:attachments}
+\end{figure}
+
+In Figure~\ref{fig:attachments} the first two components have the same boundary $\{u,v\}$. The third has boundary $\{v,w\}$ and shares just $v$ with each of them. Every child inherits the original vertex and arc colors. Its only boundary mark is the new one in \eqref{eq:child}. All vertices of the old boundary lie in $D$, where we can check the old mark in a single comparison.
+
+There are two reasons to distinguish $D$ from the smaller sets $U_Z$. First, the graph induced by $D$ can have many vertices. A bound on the size of each $U_Z$ need not tell us anything useful about the number of bijections to try on $D$. Second, if a single component touches all of $D$, its child in \eqref{eq:child} has just as many vertices as its parent. We must choose $D$ so that we can compare maps on it and so that every child is strictly smaller.
+
+For a first illustration take $D=\{x,y\}$ in Figure~\ref{fig:ends}, with no old boundary. Each child contains the two ends, the edge between them and one path with its leaf. Changing the order in which the paths are listed has no effect on this choice of $D$. In a graph with no distinguished vertices of high degree we shall use the same idea with a set determined by refinement.
+
+\subsection{The vertices singled out by refinement}\label{sec:refinement}
+
+% PP Pseudo-Proofs/2_closure/1_refinement.md#2_closure/1_refinement::def::closure
+\begin{definition}\label{def:closure}
+Fix an integer $t\Ge5$ and a set $A$ of vertices called \emph{seeds}. Give each seed a separate name, retaining its old color and keeping seed names distinct from all other colors. Write $\gamma$ for the current vertex coloring and $\eta$ for the fixed coloring of oriented edges. One round of \emph{color refinement} retains the old color of $v$ and appends the multiplicities of the triples
+\begin{equation}\label{eq:counts}
+               \bigl(\gamma(w),\eta(v,w),\eta(w,v)\bigr),
+                             \qquad w\in N_G(v).
+\end{equation}
+A \emph{small split} replaces each class of size between two and $t$ by singleton classes. Refine until the partition stops changing, perform a small split, and repeat until neither operation changes the partition. The vertices in final singleton classes form the \emph{closure} of $A$. For the ordinary closure $\cl_t(G,A)$ we use the uncolored graph, with colors constant before individualizing the seeds.
+\end{definition}
+
+% PP Pseudo-Proofs/2_closure/1_refinement.md#2_closure/1_refinement::def::pairs
+For a coloring $\chi$ of all ordered pairs we also use $\cl_t(G,\chi,A)$. Here the graph on which we refine is complete. The old color of $v$ is $\chi(v,v)$ and the arc from $v$ to $w$ for $v\ne w$ has color
+\begin{equation*}
+                   \bigl(\mathbf 1_{\{v,w\}\in E(G)},\chi(v,w)\bigr).
+\end{equation*}
+This is the pair coloring convention of \citet[Section~3]{Neuen24topo}. In particular, nonneighbors contribute to the counts in this second calculation.
+
+% PP Pseudo-Proofs/2_closure/1_refinement.md#2_closure/1_refinement::lem::stable
+\begin{lemma}\label{lem:stable}
+The final partition is the coarsest refinement of the starting partition stable under both operations. Closure is equivariant under isomorphisms, increases with the seed set and with $t$, and can be computed in polynomial time. For $D=\cl_t(G,A)$ we have
+\begin{equation}\label{eq:idempotence}
+           A\subseteq B\subseteq D\quad\Longrightarrow\quad
+                              \cl_t(G,B)=D.
+\end{equation}
+The assertion holds also with a fixed pair coloring.
+\end{lemma}
+\begin{proof}
+Suppose one partition refines another. Equal signatures for the finer partition imply equal signatures for the coarser one by summing the counts over the finer classes. Each finer part inside a part of size at most $t$ also has size at most $t$. Thus both operations preserve refinement order, and increasing $t$ can only refine the result of a split.
+
+Any common stable refinement of the initial partition refines every successive partition by induction. This proves the first assertion and also shows that the order of operations does not matter if both are taken to stability. The rules are preserved by isomorphisms. Each proper change increases the class count, and we can store the signatures by sorting and assigning consecutive class indices. This proves the time bound. Adding seeds refines the starting partition. When they are taken from $D$ the first final partition is already a common stable refinement of the new starting partition. The two comparisons give \eqref{eq:idempotence}.
+\end{proof}
+
+\subsection{Maps on the classes}\label{sec:class-maps}
+
+The two vertices of a split pair have different names on each side. There is no reason for the first name we happened to assign on one side to match the first name on the other. We therefore keep the names as a permutation domain. A genuine map in the following proposition is an isomorphism of the supplied relations whose restriction to the seeds lies in the prescribed family.
+
+% PP Pseudo-Proofs/2_closure/2_action.md#2_closure/2_action::thm::closure
+\begin{proposition}\label{prop:closure}
+For either closure, let the allowed maps from the seeds $A$ to $A'$ form a coset $\Pi z$ with $\Pi\in\widehat\Gamma_t$. In time $(\mathfrak q_t N)^{O(1)}$ we can either reject, certifying that no genuine map exists, or return a coset of bijections between the two closures. Its group belongs to $\widehat\Gamma_t$, its maps respect the given seed family and it contains the restriction of every genuine map. Some of its maps may fail to extend even to the induced graphs on the closures.
+\end{proposition}
+
+\begin{proof}
+Keep a coset of bijections between the names of the classes which occur. It must preserve class sizes and contain every class map induced by a genuine map. On the classes of seeds it must respect $\Pi z$. Initially impose the old vertex colors on the seed maps by Proposition~\ref{prop:explicit}. Check equality of the multiplicities of the fixed colors outside the seeds. Extend the surviving family by the unique correspondence of these fixed names. If the color test fails or a multiplicity differs, no genuine map is possible.
+
+% PP Pseudo-Proofs/2_closure/2_action.md#2_closure/2_action::lem::counts
+For a refinement round make a binary row for every new class. The first block has one marked position, the old name of the class. In the second block write the counts in \eqref{eq:counts}, indexed by old neighbor name and ordered pair of arc colors. Use one list of arc color pairs on both sides and a common bit width sufficient for the larger graph. The last block gives the size of the new class. The first two blocks distinguish the rows. An old name map acts on the first block and on the name indices in the second. It fixes the bit positions within each count and the whole last block.
+
+Compare the two sets of rows by Proposition~\ref{prop:subsets}, using the copy of the original permutation points described after that proposition. Any genuine isomorphism induces a successful comparison. On success each generator and the representative give a bijection of the new names by row lookup. For the source group this lookup is a homomorphism, since the row action respects products. Its image belongs to $\widehat\Gamma_t$ by Lemma~\ref{lem:sections}. The size block preserves the sizes, and the first block tracks the old singleton names. In particular we have retained the condition at the seeds.
+
+% PP Pseudo-Proofs/2_closure/2_action.md#2_closure/2_action::lem::lifts
+At a small split the old maps pair classes of the same size. Lift each generator and the representative by arbitrary bijections between the new names over paired classes. For an unsplit class there is only one new name. Adjoin on the source generators of
+\begin{equation}\label{eq:split}
+                    \prod_{C\,:\,2\Le |C|\Le t}\Sym(C),
+\end{equation}
+where $C$ ranges over the old classes being split. The new group projects onto the old group. A map in the kernel permutes names only within their own fibers, and all these permutations were adjoined in \eqref{eq:split}. This gives all lifts, regardless of the initial choices. The new group is an extension of the old one by the displayed product, so Lemma~\ref{lem:sections} applies again.
+
+Run the same schedule of operations on the two sides. A proper change on only one side, or a failure of a name comparison, excludes every genuine map. At common stability the singleton names form an invariant set by size. Restrict the generators and representative to them. This gives the asserted coset as an image, with every genuine restriction still present. Each name domain has at most as many points as there are vertices, and the count arrays have polynomial length in the original input. Compress the generators at each round. The time bound now follows from \eqref{eq:explicit} and the polynomial number of rounds.
+\end{proof}
+
+% PP Pseudo-Proofs/2_closure/2_action.md#2_closure/2_action::cor::full
+If both closures contain all vertices, we can obtain the exact answer by checking the original colors and relations as strings on vertices and ordered pairs. Apply Proposition~\ref{prop:explicit}, using a separate symbol for a nonedge and including the given pair coloring when present. If just one closure is full, equivariance precludes an isomorphism. The following special case explains the advantage of having a small set of seeds.
+
+% PP Pseudo-Proofs/2_closure/2_action.md#2_closure/2_action::cor::anchors
+\begin{corollary}\label{cor:roots}
+For $t\Ge5$ suppose $G$ admits a tuple of $k$ distinct vertices whose ordinary $t$-closure is the entire graph. The set $\Iso(G,H)$ can be computed with bit complexity
+\begin{equation*}
+                   2^{O(\log^2(t+2)+k\log(n+2))}(n+2)^{O(1)}.
+\end{equation*}
+If both graphs admit such tuples, both automorphism groups can be returned within this bound even on a negative instance.
+\end{corollary}
+\begin{proof}
+Find one such tuple in $G$ by exhaustive search. Try every ordered image tuple of distinct vertices in $H$. Give Proposition~\ref{prop:closure} the unique map from the first tuple to the second. Discard a failed trial or an incomplete target closure. Otherwise test the original relations on all vertices, as above. Every isomorphism sends the fixed tuple to one of the tuples tried. Thus the union is exact, and \eqref{eq:merge} gives a single answer when the union is nonempty. The two tuple searches each require at most $(n+1)^k$ trials. Self-comparisons give the last assertion.
+\end{proof}
+
+In a star with $s>t$ leaves, even after individualizing the center and $k<s-t$ leaves, the remaining leaves form a single class too large to split. Here a single vertex, the center, suffices as a core. For a general proper closure even a genuine isomorphism of the induced graphs can fail to extend across a component outside them. We next explain how to keep the boundaries of those components small.
+
+\subsection{Two consequences of excluding a subdivision}\label{sec:structural}
+
+For the next construction we use the uncolored graph. On a nonempty connected graph $W$ run three-dimensional Weisfeiler--Leman refinement. Start each ordered triple with its equalities and adjacencies. At a round with colors $\xi$, retain the old color of $(u,v,w)$ and append the multiset
+\begin{equation*}
+         \bigl(\xi(a,v,w),\xi(u,a,w),\xi(u,v,a)\bigr),
+                              \qquad a\in V(W).
+\end{equation*}
+The same $a$ is used in all three places. Sort the signatures in lexicographic order at each round, using a sorted list for a multiset. Assign consecutive names in this order. At the first stable partition write $\xi_\infty$ for the colors and put
+\begin{equation}\label{eq:pair}
+                       \chi_W(v,w)=\xi_\infty(v,w,w).
+\end{equation}
+A diagonal class consists of all vertices of a given occurring color $\chi_W(v,v)$. The ordered list of these classes is invariant under isomorphisms. There are at most $|V(W)|^3$ proper changes, with polynomial work per round.
+
+% PP Pseudo-Proofs/5_graphs/2_exclusion.md#5_graphs/2_exclusion::prop::structure
+\begin{proposition}\label{prop:structure}
+Suppose $G$ excludes a subdivision of $K_h$.
+\begin{enumerate}
+\item For $t\Ge3h^3$, any ordinary closure $D=\cl_t(G,A)$ satisfies
+\begin{equation}\label{eq:boundary}
+                        |N_G(Z)|<h
+              \qquad\text{for every component $Z$ of $G-D$}.
+\end{equation}
+\item There is an absolute $c_*$ such that, for $t\Ge c_*h^5$ and each nonempty connected induced subgraph $W$ of $G$, some diagonal class $X$ for \eqref{eq:pair} satisfies
+\begin{equation}\label{eq:anchor}
+             X\subseteq\cl_t(W,\chi_W,\{v\})\qquad\text{for every }v\in X.
+\end{equation}
+The first such class in color order is computable in polynomial time.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The boundary bound is due to \citet[Theorem~4.1]{GNW23} in the form of \citet[Theorem~3.3]{Neuen24topo}. To see that the stopping convention is immaterial here, take $D$ itself as seed set in that statement. By \eqref{eq:idempotence} continuing both operations to stability yields precisely $D$ as singletons. Any earlier stopping point already has all these seeds as singletons and cannot have any other singleton. Thus the cited bound applies to this $D$.
+
+The subgraph $W$ inherits the exclusion. Use equation~(1), Theorem~4.1 and Corollary~4.2 of \citet{Neuen24topo}, with the ordered pairs in \eqref{eq:pair} and the complete graph coloring of Section~\ref{sec:refinement}. Their threshold is an absolute multiple of $h^5$. Continuing refinement to joint stability preserves every singleton already obtained. We can test \eqref{eq:anchor} for every class by computing the closure from each of its vertices. Both the test and the class order are invariant under isomorphisms. The choice therefore singles out a whole class without choosing one of its members.
+\end{proof}
+
+The ordinary closure controls the boundary in the original graph. The pair coloring lets us find many seeds by specifying the image of one point in a connected remainder. We next use one closure inside that remainder and the other on the whole piece.
+
+\subsection{Growing the core}\label{sec:growing}
+
+Fix integers $1\Le b\Le t$ with $t\Ge5$. Use the following rule on each of the two graphs, starting at its connected components. The rule uses the old boundary as seeds and otherwise ignores all original colors. We test those colors later, when extending a map of the core.
+
+% PP Pseudo-Proofs/5_graphs/1_cores.md#5_graphs/1_cores::def::rule
+\begin{definition}\label{def:rule}
+For a piece $(G,S)$ start with $D=\cl_t(G,S)$. While $|D|\Le b$ and $G-D$ has exactly one component, take $W=G-D$. Select its first diagonal class $X$ satisfying \eqref{eq:anchor}. If none exists the construction fails. Otherwise make the \emph{expansion}
+\begin{equation}\label{eq:expand}
+                          D\ \longleftarrow\ \cl_t(G,D\cup X).
+\end{equation}
+When the loop stops require $D\ne\varnothing$. Check for each remaining component $Z$ that $|U_Z|\Le b$ and $|Z\cup U_Z|<|V(G)|$. Continue on all children in \eqref{eq:child}. A failed check abandons this choice of parameters on both graphs.
+\end{definition}
+
+% PP Pseudo-Proofs/5_graphs/1_cores.md#5_graphs/1_cores::lem::invariant
+\begin{lemma}\label{lem:cores}
+Whenever the construction succeeds, the sets $D$ are invariant cores. It succeeds on graphs excluding a subdivision of $K_h$ for $b\Ge h-1$ and $t\Ge\max\{5,b,3h^3,c_*h^5\}$.
+\end{lemma}
+\begin{proof}
+The first closure is invariant under marked isomorphisms by Lemma~\ref{lem:stable}. If an expansion is called for, an isomorphism carries the entire connected remainder to its counterpart. It carries $X$ to the corresponding class and hence the new ordinary closure to its counterpart. Every expansion adds at least one vertex and keeps all the preceding vertices.
+
+For the specified parameters Proposition~\ref{prop:structure} supplies a class whenever one is needed. If $D$ starts empty the piece is connected and nonempty, so there must be an expansion. The final operation producing $D$ is always ordinary closure. Thus \eqref{eq:boundary} gives $|U_Z|\Le b$. With at least two remaining components each child omits a vertex of another component. With just one the loop has stopped at $|D|>b$, so the child omits a vertex of $D$. Each child is connected because all points of $U_Z$ have neighbors in $Z$. The exclusion is inherited by the children, and strict decrease proves termination.
+\end{proof}
+
+\subsection{Only the last expansion needs images}\label{sec:last}
+
+One might try the possible images of a vertex of $X$ at each expansion and carry all the resulting choices along. The number of expansions could then enter the exponent of the graph order. The size test on $D$ in Definition~\ref{def:rule} lets us forget all choices before the last expansion.
+
+% PP Pseudo-Proofs/5_graphs/1_cores.md#5_graphs/1_cores::prop::trials
+\begin{proposition}\label{prop:trials}
+For two pieces in successful trees one can compute a list of at most $n+2$ cosets of bijections between their cores. Each source group belongs to $\widehat\Gamma_t$, and the list covers the restrictions of all isomorphisms of the pieces. Given the expansion records the cost is $(\mathfrak q_t(n+2))^{O(1)}$.
+\end{proposition}
+\begin{proof}
+Compare the sizes of the old boundaries and the successive cores, the number of expansions and the selected colors. Any discrepancy permits the empty list by invariance. If neither piece needed an expansion, start with all bijections of the old boundaries. They have size at most $b$, so their symmetric groups belong to $\widehat\Gamma_t$. Apply Proposition~\ref{prop:closure} to the two ordinary closures, keeping its single candidate coset on success.
+
+Otherwise write $D_0$ for the core just before the last expansion, $W=G-D_0$ and $X$ for the class used there. Write $W'=H-D_0'$ and $X'$ for the corresponding data in the second piece. Choose any one $v\in X$. For every possible image $v'\in X'$ start the pair closure on the two remainders with the prescribed seed map $v\mapsto v'$. By \eqref{eq:anchor} the two closures contain $X$ and $X'$ respectively. Discard a rejection. In a returned coset impose the condition that $X$ maps onto $X'$ by comparing their indicator strings on the closures. Only after this comparison restrict the generators and representative to $X$. The group is an image of a subgroup and so lies in $\widehat\Gamma_t$.
+
+Take the product of these possible maps $X\to X'$ with \emph{all} bijections $D_0\to D_0'$. The two domains are disjoint and $|D_0|\Le b$. We need just generators for the symmetric group on $D_0$ and one bijection to $D_0'$. Use this product family on the seeds of the ordinary closure in the whole piece. By \eqref{eq:expand} we obtain a candidate on precisely the final core, unless the call rejects.
+
+Every genuine isomorphism sends $v$ to one of the vertices tried, respects the pair coloring on the remainder and carries the two selected classes to each other. Both closure calculations for that image retain its restrictions. The earlier expansions have entered this calculation only through $D_0$. All domains and compressed generating sets have polynomial size in $n+2$ and each trial uses a bounded number of calls to Propositions~\ref{prop:explicit} and~\ref{prop:closure}. This proves the cost bound.
+\end{proof}
+
+Here $v\in X\subseteq D$, so different images of $v$ give disjoint cosets on $D$. We have no need to assume that their union is a coset or that the group generated by taking differences of their maps belongs to $\widehat\Gamma_t$. We next test extendibility within each coset separately.

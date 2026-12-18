@@ -1,0 +1,148 @@
+---
+namespace: 1_groups/3_slots
+imports:
+  - 1_actions.md
+  - 2_algorithms.md
+---
+
+# Simple modules and their tensor factors
+
+To distinguish two groups of labelings we will construct an explicit orbit of linear forms on an elementary abelian section. One nonzero form suffices. We may therefore follow a single summand at each split, provided we account for the index of its stabilizer and the degree of its field of definition. The permutation origin of this section will control the sizes of its simple factors even in modular characteristic.
+
+<a id="1_groups/3_slots::def::leaf"></a>`def::leaf` << [1_groups/1_actions::def::action](1_actions.md#1_groups/1_actions::def::action), [1_groups/1_actions::def::size](1_actions.md#1_groups/1_actions::def::size)
+
+**Definition (Homogeneous leaf).**
+
+Start with a nonzero simple $\mathbb F_p \Gamma$-module $V$ of dimension $u$ given by generator matrices. A genuine representation respects all relations, although distinct elements may give the same matrix. A projective representation respects multiplication up to a nonzero scalar.
+
+Over a finite extension $E$ let $X$ be absolutely simple for the current subgroup $Y$, with representation $\rho$ and $m=\dim_E X$. Choose a chief series
+$$
+       1=Y_0\triangleleft Y_1\triangleleft\cdots\triangleleft Y_c=Y,
+       \qquad M_i=Y_i/Y_{i-1},\qquad A_i=\operatorname{span}_E\rho(Y_i).
+$$
+Every term is normal in $Y$. Call this a homogeneous leaf if every $A_i$ has center $E$.
+
+---
+
+<a id="1_groups/3_slots::lem::split"></a>`lem::split` << [def::leaf](#1_groups/3_slots::def::leaf), [1_groups/1_actions::def::size](1_actions.md#1_groups/1_actions::def::size)
+
+**Lemma (Descent to summands).**
+
+Starting with $V$, one reaches homogeneous leaves by passing to the endomorphism field, extending scalars and selecting summands. Each split has $z\ge2$ summands of equal dimension permuted transitively. Along a path to a leaf,
+$$
+                 [\Gamma:Y]\le u,\qquad m[E:\mathbb F_p]\le u .
+$$
+A split can be implemented with polynomial work in the original data, given a presentation of the current subgroup on the original points.
+
+**Proof.**
+
+Use the endomorphism field and chief algebra construction of [YCLSlots](../references.md#references::ref::YCLSlots). For a simple module the commuting division ring is a finite field. Over that field the action algebra is the full matrix algebra, so the module is absolutely simple. Each restriction to $Y_i$ is semisimple, since the sum of the translates of a simple submodule is the whole absolutely simple module. Compute $A_i$ by linear closure under the generators. If the center has dimension $z>1$, the group permutes its primitive idempotents transitively. Indeed, a sum over any nonempty proper orbit would give a nonzero idempotent projecting onto a proper submodule.
+
+The simple center factors are isomorphic fields of a common degree $e$, and $e$ divides $z$. Over one such extension the center splits into $z$ copies of the field. Their projections decompose the space. Absolute simplicity again implies transitivity, also over the algebraic closure. A proper nonzero invariant subspace of one summand for its stabilizer would give one in every summand by transport. Their direct sum is impossible. Each summand is therefore absolutely simple for its stabilizer.
+
+The subgroup index is $z$, the dimension falls by $z$ and the field degree rises by at most $z$. Multiplying along a path proves both bounds. The field arithmetic and the projections are computed by the algorithms of [YCLSlots](../references.md#references::ref::YCLSlots). The restricted permutation generators are computed and compressed by [calculus](2_algorithms.md#1_groups/2_algorithms::prop::calculus). The matrices on a summand are computed from the actual generating permutations and changes of basis. $\blacksquare$
+
+---
+
+<a id="1_groups/3_slots::def::slots"></a>`def::slots` << [def::leaf](#1_groups/3_slots::def::leaf)
+
+**Definition (Slots and minimum indices).**
+
+At a homogeneous leaf, an active layer is one for which the tensor factor from $C_{A_i}(A_{i-1})$ has dimension $d_i>1$ on its natural module. An active nonabelian layer is a direct product of isomorphic nonabelian simple groups. Each occurrence of such a simple group gives a **slot** $v$, with group $T_v$ and factor dimension $e_v$. Put
+$$
+      \mu(T)=\min_{J<T}[T:J],\qquad \Sigma=\sum_v\log\mu(T_v).
+$$
+The sum counts each slot once in the original leaf, before any tensor power. An empty product is one and an empty sum is zero.
+
+---
+
+<a id="1_groups/3_slots::prop::tensor"></a>`prop::tensor` << [def::leaf](#1_groups/3_slots::def::leaf), [def::slots](#1_groups/3_slots::def::slots), [1_groups/1_actions::def::action](1_actions.md#1_groups/1_actions::def::action)
+
+**Proposition (Projective factors of a homogeneous leaf).**
+
+The leaf admits computable tensor coordinates with
+$$
+        X\simeq\bigotimes_{i\in I} X_i
+                 \ \otimes\ \bigotimes_v X_v,\qquad
+        \prod_{i\in I} d_i\prod_v e_v=m,
+$$
+where $I$ indexes the active elementary abelian layers and $d_i=\dim_E X_i$. In the second product every $e_v=\dim_E X_v\ge2$. The action is a tensor product up to scalar, with permutations of the nonabelian slots within each layer.
+
+1. On $X_i$ the elementary abelian layer $M_i$ has $d_i^2$ projective lifts forming a basis of the matrix algebra. The induced projective group normalizes the projective image of $M_i$.
+2. On $X_v$ the projective action of $T_v$ is faithful and absolutely simple. Lifts span the matrix algebra. The slot stabilizer acts projectively through the normalizer of this copy of $T_v$.
+
+**Proof.**
+
+We give the tensor construction of [YCLSlots](../references.md#references::ref::YCLSlots) in the coordinates of [leaf](#1_groups/3_slots::def::leaf). Each $A_i$ is semisimple by the restriction argument in [split](#1_groups/3_slots::lem::split). Its center is $E$, so over the finite field $E$ it is a split full matrix algebra. Put $B_i=C_{A_i}(A_{i-1})$. A simple $A_i$-module restricts to copies of the natural $A_{i-1}$-module. Evaluation identifies it with the tensor product of that natural module and its multiplicity space. The algebra $B_i$ acts as the full matrix algebra on the second space. Thus
+$$
+          A_i=A_{i-1}\otimes_E B_i,\qquad A_0=E,\qquad
+          A_c=\operatorname{End}_E(X).
+$$
+The last equality uses absolute simplicity. Conjugation by $Y$ preserves each algebra. On $B_i$ it is implemented by an invertible matrix unique up to scalar. Since $Y_{i-1}$ centralizes $B_i$, the projective action of $Y_i$ factors through $M_i$.
+
+For $x\in M_i$ choose one implementing matrix $b_x\in B_i^\times$. Products $b_x b_y$ are scalar multiples of $b_{xy}$. If $g\in Y_i$ represents $x$, then $\rho(g)$ and $b_x$ induce the same conjugation on $B_i$. Their quotient lies in the centralizer $A_{i-1}$ in $A_i$. Consequently
+$$
+         A_i=\operatorname{span}_E\rho(Y_i)
+         \subseteq A_{i-1}\otimes_E
+                   \operatorname{span}_E\{b_x:x\in M_i\}.
+$$
+Hence the lifts span $B_i$. Discard the one-dimensional factors. For each remaining layer the projective kernel in $M_i$ is invariant under $Y$ because $Y$ normalizes both algebras. Minimal normality leaves two possibilities. The entire layer cannot be the kernel, since scalar lifts would span only $E$. The projective action is therefore faithful.
+
+1. **Elementary layers.** Conjugation by $b_y$ multiplies each $b_x$ by a scalar. For fixed $x$ the scalar is a character in $y$ since scalar changes of the conjugating matrices cancel. If two characters agree, the quotient of the corresponding lifts commutes with their whole span, hence is scalar. Faithfulness forces equal indices.
+
+   The distinct characters imply independence. In a shortest nonzero linear dependence choose two terms and a conjugating matrix that distinguishes their characters. Conjugate and subtract the first eigenvalue times the original relation. One term disappears and the other survives, contradicting minimality. The spanning lifts thus form a basis, giving $|M_i|=\dim_E B_i=d_i^2$.
+
+2. **Simple factors.** For $M_i=\prod_v T_v$ let $D_v$ be the span of the lifts of $T_v$. This is a unital algebra. Lifts from two distinct factors commute up to scalar. For fixed lift in one factor these scalar commutators give a character of the other, trivial by perfectness. Thus the $D_v$ commute and together generate $B_i$.
+
+   The center of $D_v$ centralizes all of $B_i$ and is $E$. If $D_v$ had a nonzero radical, its product with the algebra generated by the other factors would be a nonzero nilpotent two-sided ideal in $B_i$. Indeed those factors commute with the radical, and the product contains the radical since all factors contain the identity. This is impossible. Over $E$ each $D_v$ is therefore a split full matrix algebra. Multiplication maps their tensor product onto $B_i$ and is injective because the source is simple.
+
+   Each natural module $X_v$ has dimension at least two by projective faithfulness. The spanning assertion persists under scalar extension, giving absolute simplicity. Conjugation permutes the $T_v$ and the corresponding $D_v$ within the layer.
+
+Tensoring the implementing matrices and permuting the indicated factors gives the same conjugation as $\rho$ on every factor algebra. They generate $\operatorname{End}_E(X)$, so the two actions agree up to a scalar. An element stabilizing a factor normalizes the corresponding projective image. Taking dimensions gives the claimed product.
+
+For the computation use [calculus](2_algorithms.md#1_groups/2_algorithms::prop::calculus) to find each $T_v$ and its preimage in $Y_i$. For $g$ in this preimage representing $x\in T_v$ we have $\rho(g)=a_g b_x$ with $a_g\in A_{i-1}^{\times}$. The action algebra of the preimage contains $A_{i-1}$ and $\rho(g)$, so it contains $b_x$ as well. Thus it is exactly $A_{i-1}\otimes_E D_v$. Taking the centralizer of $A_{i-1}$ inside this algebra isolates $D_v$.
+
+Linear closure on generators, the module calculations of [split](#1_groups/3_slots::lem::split) and linear equations for intertwiners suffice. No large simple group is enumerated. $\blacksquare$
+
+---
+
+<a id="1_groups/3_slots::def::source"></a>`def::source` << [1_groups/1_actions::def::action](1_actions.md#1_groups/1_actions::def::action), [def::leaf](#1_groups/3_slots::def::leaf)
+
+**Definition (Permutation source).**
+
+A permutation source on $b$ points starts from an elementary abelian section $A/B$ with $A,B$ normal in a permutation group $R\le S_b$. The action is conjugation. Allowed operations are subgroup restriction, passage to an image of the acting group, invariant subspaces, quotients, finite sums of copies and extension or restriction of scalars. The promise concerns the module, beyond the existence of a permutation presentation for $\Gamma$.
+
+---
+
+<a id="1_groups/3_slots::prop::sourced"></a>`prop::sourced` << [def::source](#1_groups/3_slots::def::source), [def::slots](#1_groups/3_slots::def::slots)
+
+**Proposition (Cost of a permutation source).**
+
+For a simple module with a permutation source on $b$ points, every leaf in [split](#1_groups/3_slots::lem::split) satisfies
+$$
+                               \Sigma=O(\log(b+2)).
+$$
+This conclusion allows $p$ to divide the group order.
+
+**Proof.**
+
+An endomorphism field acts on the same additive space. Explicitly, multiplication gives an equivariant surjection $E\otimes_{\mathbb F_p}V\to V$ with the new scalar action on the target. Each subsequent projection is equivariant for the chosen summand stabilizer, so restriction, extension and projection preserve the source. Now use the first estimate of the active-layer proposition in [YCLSlots](../references.md#references::ref::YCLSlots). Its multiplicity for a nonabelian layer is precisely the number of slots of that layer in [tensor](#1_groups/3_slots::prop::tensor). $\blacksquare$
+
+---
+
+<a id="1_groups/3_slots::lem::letters"></a>`lem::letters` << [1_groups/1_actions::def::action](1_actions.md#1_groups/1_actions::def::action), [def::slots](#1_groups/3_slots::def::slots), [1_groups/1_actions::def::size](1_actions.md#1_groups/1_actions::def::size)
+
+**Lemma (Short domains for a simple group).**
+
+Let $T$ be a nonabelian simple section of a group in $\widehat\Gamma_t$. For $T\simeq A_j$ with $j\ge7$ one can use its $j\le t$ natural letters. In all other cases
+$$
+        \log|\operatorname{Aut}(T)|=O(\log^2\mu(T)),\qquad
+        |T|\le\mathfrak q_t^{O(1)} .
+$$
+Use the elements of $T$ as letters in these cases. On a permutation presentation all these domains and the bijections associated with specified isomorphisms can be computed in $(\mathfrak q_t N)^{O(1)}$ time. Identity maps and composites induce the corresponding identity maps and composites of bijections.
+
+**Proof.**
+
+By [sections](2_algorithms.md#1_groups/2_algorithms::lem::sections) the simple section embeds in $S_t$. A nontrivial orbit gives $\mu(T)\le t$. In the alternating case $\mu(A_j)=j$. Apply the simple-order and automorphism bounds of [YCLGroups](../references.md#references::ref::YCLGroups) in the other cases, including $A_5$ and $A_6$. The automorphism bound also follows from two-generation once the order is bounded.
+
+Use the effective letter construction in [YCLGroups](../references.md#references::ref::YCLGroups). On an element domain enumerate by the generators and evaluate maps on the list. On natural letters every automorphism of $A_j$ comes from $S_j$ and the centralizer on these letters is trivial. To implement a given isomorphism try the images of one letter and propagate using the paired generators. The unique successful bijection is independent of the propagation order. Uniqueness proves compatibility with composition, while for element domains this follows directly by evaluation. $\blacksquare$

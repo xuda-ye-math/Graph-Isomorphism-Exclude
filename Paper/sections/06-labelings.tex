@@ -1,0 +1,144 @@
+\section{Comparing the labelings that occur}\label{sec:labelings}
+
+For this section forget the graphs from which the rows arose. On each of two $b$-point sets $U,U'$ we are given a multiset of rows as in Definition~\ref{def:row}. There may be more rows than points, with different groups on the labels. We seek all bijections $U\to U'$ carrying the first multiset to the second. One could introduce a permutation of the rows and search for it together with the map on points. We will see exactly where the number of rows enters the time bound for this approach.
+
+\subsection{Rows with the same group on labels}\label{sec:batches}
+
+The group on labels can be read from the row itself. If $C=\Theta x$, then
+\begin{equation*}
+                         \{uv^{-1}:u,v\in C\}=\Theta.
+\end{equation*}
+Composing every map in $C$ on the right by the same bijection leaves all these products unchanged. Thus equality of the actual subgroups on $[b]$ is necessary. Knowing the conjugacy class alone would forget which labels can be permuted.
+
+% PP Pseudo-Proofs/3_labels/1_rows.md#3_labels/1_rows::lem::batches
+\begin{lemma}\label{lem:batches}
+It suffices to compare sets of distinct rows with one color and one group $\Theta$ on labels. Apart from these comparisons the cost for a complete answer is $(\mathfrak q_b N)^{O(1)}$ bit operations.
+\end{lemma}
+\begin{proof}
+Group the rows on both sides by color and subgroup. Test equality of subgroups by membership of the generators in both directions. For the same subgroup, $\Theta x=\Theta y$ if and only if $xy^{-1}\in\Theta$. Combine equal rows by adding their multiplicities in binary, discard zero totals and include the remaining totals as fixed colors. Rows of one resulting color and group form a batch.
+
+The argument above shows that every solution must pair the corresponding batches. A missing batch or different cardinalities reject the comparison. Conversely, a map carrying every batch onto its counterpart preserves all rows with the prescribed multiplicities. Identify the point sets with $[b]$ using any two fixed coordinates. Intersect the complete answers to the batch problems inside $S_b$ by Proposition~\ref{prop:explicit} with $t=\max(5,b)$, and restore the point coordinates. All preparations are polynomial in the written input and there are at most as many intersections as rows. If both lists are empty every bijection is allowed. For $b\Le1$ use the unique bijection directly.
+\end{proof}
+
+\subsection{Two preliminary estimates}\label{sec:preliminary}
+
+Inverting the maps of a batch gives a collection of labeling cosets $x^{-1}\Theta$, all with the same group on labels. This is the setting of the canonization algorithm of \citet[Problem~3.19, Definition~5.10 and Theorem~5.11(2)]{WiebkingDiss}. Here a canonical labeling coset consists of one labeling preceded by all automorphisms of the object, and the coset is equivariant under isomorphisms.
+
+\Needspace{9\baselineskip}
+% PP Pseudo-Proofs/3_labels/1_rows.md#3_labels/1_rows::prop::baseline
+% PP Pseudo-Proofs/3_labels/1_rows.md#3_labels/1_rows::prop::few
+\begin{proposition}\label{prop:baseline}
+Let $k_0$ be the largest orbit size of any one of the groups on the labels and $m$ the largest number of distinct rows in a batch. Take both numbers to be zero for empty lists. The bit complexity of complete transport of the two multisets is
+\begin{equation}\label{eq:baseline}
+             2^{O(\log^2(b+2)+\min\{k_0,\log^2(m+2)\})}N^{O(1)},
+\end{equation}
+in particular at most $2^{O(b+1)}N^{O(1)}$.
+\end{proposition}
+\begin{proof}
+Apply the cited algorithm on the inverted rows of one batch on each side. Its orbit parameter is measured in $\Theta$, so the two calls cost $2^{O(k_0)}N^{O(1)}$. Let $\lambda:U\to[b]$ and $\lambda':U'\to[b]$ belong to the returned cosets. Compare the two labeled objects by membership as in Lemma~\ref{lem:batches}. Isomorphic batches have equal labeled objects by the invariance of the canonical labeling coset. Equality in turn gives the witness $\lambda(\lambda')^{-1}$, and the group in the first coset gives the full automorphism group on $U$.
+
+For the other bound use common coordinates on both point sets. In a batch of size $s$ denote the representatives by $x_i$ and $y_j$. Let $S_b\times S_s$ act on $[s]$ through the second factor. The entry for $i,j$ is
+\begin{equation}\label{eq:row-table}
+              \{(f,\sigma): f\in x_i^{-1}\Theta y_j,\ i^\sigma=j\}.
+\end{equation}
+The first condition is precisely $\Theta x_i f=\Theta y_j$. Its solutions form a coset of $x_i^{-1}\Theta x_i$. In the rectangle condition the two intermediate representatives cancel, since
+\begin{equation*}
+         (x_i^{-1}\Theta y_j)(x_{i'}^{-1}\Theta y_j)^{-1}
+                    (x_{i'}^{-1}\Theta y_{j'})=x_i^{-1}\Theta y_{j'}.
+\end{equation*}
+The second condition is a point transporter and satisfies the same rule. A solution of the table consists of one point map and a permutation pairing the rows under it. Project the complete answer to the first factor. By Lemma~\ref{lem:sections} and Proposition~\ref{prop:explicit} the parameter can be taken to be $\max(5,b,s)$. The cost is at most $(\mathfrak q_b\mathfrak q_m N)^{O(1)}$.
+
+Choose between the two algorithms by comparing $k_0$ with $\lceil\log(m+2)\rceil^2$. Intersect the results for all batches by Lemma~\ref{lem:batches}. This proves \eqref{eq:baseline}, since $k_0\Le b$.
+\end{proof}
+
+The second method would suffice if every batch had size polynomial in $b+2$. In \eqref{eq:row-table} the large symmetric group comes from allowing any permutation of the rows at the outset. Our next construction makes the action on the successive names of rows a consequence of the action on $U$.
+
+\subsection{Occupied cosets}\label{sec:parents}
+
+Work in one nonempty batch of equal size on the two sides. Replace $\Theta$ temporarily by a group $R$ with $\Theta\Le R\Le S_b$. Each row $\Theta x$ now has a coarser name $C=Rx$, called its \emph{parent}. Keep only the parents which occur, with multiplicities counting the original rows over them. At $R=S_b$ there is just one parent on each side and all bijections of the points match the two lists. At $R=\Theta$ they are the original lists. At intermediate stages we keep the exact answer $\Pi f$ for the two multisets of parents. The group $R$ acts on the labels. The group $\Pi$ acts on the source points and maps the occupied parents among themselves.
+
+For example, take the point set $\{u,v,w,z\}$, four labels and $\Theta=\langle(1\,2)\rangle$. Take $R$ to be the full setwise stabilizer of $\{1,2\}$ in $S_4$. A parent specifies the unordered pair of points bearing labels one and two. Within a parent, the image of label three determines the row. In Figure~\ref{fig:parents} there are two choices for this image over $\{u,v\}$, and just one over $\{v,w\}$. Although label three could have been assigned to $u$ over $\{v,w\}$, that row is absent from the list.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/occupied}
+  \caption{Occupied parents on two four-point sets. A rectangle gives the images of labels one and two as a set. Each adjacent circle gives the image of label three in one row. Arrows show the images of the rows under the displayed bijection.}
+  \label{fig:parents}
+\end{figure}
+
+In this example we can refine the parent by marking one letter. For a general group we may need more than one refinement. It suffices at each stage to distinguish some of the cosets within a parent without separating two representatives of the same row.
+
+% PP Pseudo-Proofs/3_labels/2_parents.md#3_labels/2_parents::def::mark
+\begin{definition}\label{def:mark}
+For $\Theta<R$ a \emph{mark} is a subset of an explicit $R$-set $\Omega$, or a set of ordered tuples in $\Omega$, such that
+\begin{equation}\label{eq:mark}
+                    \Theta\Le J=\Stab_R(Z)<R,
+\end{equation}
+where $Z$ denotes the marked subset or tuple set. We require the domain, the action of the generators and the total written length of $Z$ to be bounded by $(\mathfrak q_b N)^{O(1)}$ in terms of the original input. A subset can be read as a set of one-letter tuples.
+\end{definition}
+
+The mark in the example is $\{3\}$ in the natural action of $R$ on the labels. Its stabilizer is already $\Theta$. We could have used $\{4\}$ instead. What matters for \eqref{eq:mark} is the partition of the maps it induces, with the same choice used for the two inputs.
+
+\subsection{Coordinates within a parent}\label{sec:coordinates}
+
+Choose a representative $\rho_C\in C$ independently for each occupied parent on each side. It maps the label set onto the point set. If a current map $g$ carries $C$ to $C^g$, the permutation of the labels seen in these coordinates is
+\begin{equation}\label{eq:local}
+                          k_C(g)=\rho_C g\rho_{C^g}^{-1}\in R.
+\end{equation}
+Indeed $R\rho_Cg=R\rho_{C^g}$. This holds for $g\in \Pi$ and for the representative $f$ between the point sets.
+
+% PP Pseudo-Proofs/3_labels/2_parents.md#3_labels/2_parents::lem::local
+\begin{lemma}\label{lem:coordinates}
+Within a parent $C=Rx$ the finer cosets have the injective encoding
+\begin{equation}\label{eq:encode}
+                        Jx\longmapsto \bigl(C,Z^{x\rho_C^{-1}}\bigr).
+\end{equation}
+A map $g$ transports this record by moving the parent name to $C^g$ and acting on its mark by $k_C(g)$.
+\end{lemma}
+\begin{proof}
+For $x,y\in C$ the two local permutations lie in $R$ and
+\begin{equation*}
+             (x\rho_C^{-1})(y\rho_C^{-1})^{-1}=xy^{-1}.
+\end{equation*}
+Thus equality of the marks is equivalent to $xy^{-1}\in J$, or $Jx=Jy$. Replacing $x$ by $\theta x$ with $\theta\in\Theta$ leaves the record unchanged. Distinct parents have different first coordinates. For successive maps $g,u$ the intermediate choice of coordinates cancels in \eqref{eq:local}, giving
+\begin{equation}\label{eq:composition}
+                 k_C(gu)=k_C(g)k_{C^g}(u),\qquad
+                 \bigl(Z^{x\rho_C^{-1}}\bigr)^{k_C(g)}
+                          =Z^{xg\rho_{C^g}^{-1}}.
+\end{equation}
+These identities show that the test on point maps is independent of the representatives.
+\end{proof}
+
+% PP Pseudo-Proofs/3_labels/2_parents.md#3_labels/2_parents::prop::step
+\begin{proposition}\label{prop:step}
+Given a mark and the exact transporter for the multisets of $R$-parents, one can compute $J$ and the exact transporter for the multisets of $J$-parents in $(\mathfrak q_b N)^{O(1)}$ bit operations.
+\end{proposition}
+\begin{proof}
+Compute the stabilizer $J$ of $Z$ in $R$ by Proposition~\ref{prop:explicit} for a subset or by Lemma~\ref{lem:records} for a set of tuples with a single fixed marker. The group $R$ is given on $b$ labels, so the parameter $\max(5,b)$ suffices regardless of $|\Omega|$. An empty answer at $R$ is final. Any match at $J$ gives a match at $R$ by replacing each finer coset by its unique parent and adding multiplicities. Henceforth let $\Pi f$ be the nonempty answer at $R$.
+
+Make a disjoint copy of $\Omega$ for each occupied parent and give the parent a separate marker. For every generator of $\Pi$ and for $f$, find the image of each parent by membership in $R$. Evaluate \eqref{eq:local} on the corresponding copies using constructive membership in $R$. The first identity of \eqref{eq:composition} gives a group action on the source copies and the required map to the target copies. The markers move by the parent bijection.
+
+For every original row write the record \eqref{eq:encode} in the copy over its parent. Compare the two multisets of records in $\Pi f$ by Lemma~\ref{lem:records}. The second identity of \eqref{eq:composition} and injectivity give equivalence with the comparison at $J$. This comparison retains the answer on the $b$ original points, including any kernel of the action on the copies. There are at most as many copies and records as original rows, and all evaluations take polynomial time in the explicit data. In particular we have not listed the cosets of $J$ in $R$.
+\end{proof}
+
+\subsection{The first chief factor that suffices}\label{sec:supplement}
+
+A point stabilizer can give \eqref{eq:mark} if $\Theta$ fixes a point moved by $R$. For a transitive $\Theta$ we must look elsewhere. A chief series locates a section of $R$ in which there is a prescribed proper subgroup supplemented by a minimal normal subgroup.
+
+% PP Pseudo-Proofs/3_labels/5_abelian.md#3_labels/5_abelian::def::quotient
+Take a chief series $1=R_0<\cdots<R_c=R$ normal in $R$, and choose the least $i$ with $\Theta R_i=R$. As $\Theta<R$, we have $i\Ge1$. Put
+\begin{equation}\label{eq:layer}
+ K=R/R_{i-1},\qquad M=R_i/R_{i-1},\qquad
+ P_0=\Theta R_{i-1}/R_{i-1},\qquad L_0=M\cap P_0.
+\end{equation}
+Thus $M$ is minimal normal in $K$, $P_0<K$ and $K=P_0M$. In particular $L_0<M$, since otherwise $P_0$ would contain all of $K$. The subgroup $P_0$ normalizes $L_0$. We call $P_0$ the supplement.
+
+% PP Pseudo-Proofs/3_labels/5_abelian.md#3_labels/5_abelian::lem::supplement
+\begin{lemma}\label{lem:supplement}
+The groups in \eqref{eq:layer} and their quotient maps can be computed in polynomial time in the written permutation data. A mark of the required size in a $K$-action which is fixed by $P_0$ and moved by some element of $M$ gives \eqref{eq:mark}.
+\end{lemma}
+\begin{proof}
+Compute the series by Section~\ref{sec:permutation}. For each term compare the order of the group generated by $\Theta$ and $R_i$ with $|R|$. To obtain $L_0$ restrict the quotient map $R\to R/R_i$ to $\Theta R_{i-1}$. Its kernel modulo $R_{i-1}$ is $L_0$. Thus this intersection requires only a kernel calculation. Pull back the action along the quotient map $\pi:R\to K$. Then $J=\pi^{-1}(\Stab_K(Z))$ contains $\Theta$ and misses every lift of an element moving $Z$.
+\end{proof}
+
+A minimal normal subgroup of a finite group is a direct product of isomorphic simple groups \citep[Lemma~4.2]{YCL}. When $M$ is elementary abelian the supplement fixes an origin in an affine space. We first show how to specify that origin economically. When $M$ is a product of nonabelian simple groups we shall use the projections of $L_0$ onto the individual factors.

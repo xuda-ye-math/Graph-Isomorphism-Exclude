@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+  space/.style={draw=Accent!60,fill=Accent!5,rounded corners=2pt,align=center,
+    minimum width=3.15cm,minimum height=1.14cm,inner sep=4pt},
+  test/.style={space,draw=Copper!60,fill=Copper!5},
+  op/.style={font=\footnotesize,text=Ink,fill=white,inner sep=1pt,align=center}]
+  \node[space] (base) at (0,0) {$u_{A,s}\in U_s$\\[-1pt]$\dim U_s\Le r$};
+  \node[space] (sq) at (5.15,0) {$u_{A,s}^{\otimes2}\in U_s^{\otimes2}$\\[-1pt]$\dim U_s^{\otimes2}\Le r^2$};
+  \node[space] (span) at (10.3,0) {$U_{2s}\subseteq U_s^{\otimes2}$\\[-1pt]$\dim U_{2s}\Le r$};
+  \node[test] (four) at (5.15,-2.15) {$u_{A,s}^{\otimes4}\in U_s^{\otimes4}$\\[-1pt]$\dim U_s^{\otimes4}\Le r^4$};
+  \node[test] (sum) at (10.3,-2.15) {$X_s\in U_s^{\otimes4}$\\[-1pt]one vector};
+  \draw[gi arrow] (base) -- node[op] {square} (sq);
+  \draw[gi arrow] (sq) -- node[op] {span} (span);
+  \draw[gi arrow,draw=Copper] (sq) -- node[op,left=2pt] {square} (four);
+  \draw[gi arrow,draw=Copper] (four) -- node[op] {sum} (sum);
+  \draw[gi arrow,dashed] (sum) -- node[op,right=2pt] {recover\\span} (span);
+\end{tikzpicture}

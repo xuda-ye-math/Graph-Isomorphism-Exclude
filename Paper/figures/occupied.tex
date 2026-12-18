@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  parent/.style={rounded corners=3pt,minimum width=1.85cm,minimum height=.78cm,
+           fill=Accent!8,draw=Accent!80,text=Ink,font=\small},
+  child/.style={circle,draw=Ink,line width=.6pt,fill=white,
+           text=Ink,minimum size=.6cm,inner sep=1pt,font=\small}]
+  \foreach \x/\bp/\cp/\first/\second/\third in
+    {0/{u,v}/{v,w}/w/z/z,9.7/{v',w'}/{u',w'}/z'/u'/z'}{
+    \pgfmathsetmacro{\d}{\x==0?1:-1}
+    \begin{scope}[shift={(\x,0)}]
+      \node[parent] (p) at (0,0) {$\{\bp\}$};
+      \node[parent] (q) at (0,-1.95) {$\{\cp\}$};
+      \node[child] (i) at (2.55*\d,.57) {$\first$};
+      \node[child] (j) at (2.55*\d,-.57) {$\second$};
+      \node[child] (k) at (2.55*\d,-1.95) {$\third$};
+      \draw[gi edge] (p)--(i) (p)--(j) (q)--(k);
+    \end{scope}
+  }
+  \draw[gi arrow] (2.88,.53)--(6.81,-.53);
+  \draw[gi arrow,preaction={draw=white,line width=3.5pt,-}] (2.88,-.53)--(6.81,.53);
+  \draw[gi arrow] (2.9,-1.95)--(6.79,-1.95);
+  \node[gi label] at (4.85,1.11) {$u\mapsto v',\quad v\mapsto w',\quad w\mapsto u',\quad z\mapsto z'$};
+\end{tikzpicture}

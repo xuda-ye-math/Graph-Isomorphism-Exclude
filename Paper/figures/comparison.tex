@@ -1,0 +1,36 @@
+\begingroup
+\small
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.36}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Prior bounds} & \textbf{Source} & \textbf{Theorem~\ref{thm:main}}\\
+\midrule
+\multirow{2}{*}{Maximum degree $d$}
+ & $n^{O(\log d)}$ & \citet{HJ26} & \multirow{2}{*}{$d^{O(\log d)}n^{O(1)}$}\\
+ & $d^{O(\log d)}n^{O(1)}$ & \citet{YCL} & \\
+\midrule
+\multirow{2}{*}{Treewidth $w$}
+ & $2^{w\polylog(w)}n^{O(1)}$ & \citet{GNSW18} & \multirow{2}{*}{$w^{O(\log w)}n^{O(1)}$}\\
+ & $n^{\polylog(w)}$ & \citet{Wiebking20} & \\
+\midrule
+\multirow{2}{*}{Euler genus $g$}
+ & $2^{O(g^4\log g)}n^{O(1)}$ & \citet{Neuen24genus} & \multirow{2}{*}{$g^{O(\log g)}n^{O(1)}$}\\
+ & $n^{\polylog(g)}$ & \citet{Neuen} & \\
+\midrule
+\multirow{2}{*}{Excluded $K_{3,s}$ minor}
+ & $2^{O(s^4\log s)}n^{O(1)}$ & \citet{Neuen24genus} & \multirow{2}{*}{$s^{O(\log s)}n^{O(1)}$}\\
+ & $n^{\polylog(s)}$ & \citet{Neuen} & \\
+\midrule
+\multirow{2}{*}{Planar deletion number $k$}
+ & $n^{\polylog(k)}$ & \citet{GNW23} & \multirow{2}{*}{$k^{O(\log k)}n^{O(1)}$}\\
+ & $f(K_{k+5})n^{O(1)}$ & \citet{LPPS22} & \\
+\midrule
+\multirow{2}{*}{Excluded $K_h$ minor}
+ & $n^{\polylog(h)}$ & \citet{GNW23} & \multirow{2}{*}{$h^{O(\log h)}n^{O(1)}$}\\
+ & $f(K_h)n^{O(1)}$ & \citet{LPPS22} & \\
+\midrule
+Excluded $K_h$ subdivision & $n^{\polylog(h)}$ & \citet{Neuen24topo} & $h^{O(\log h)}n^{O(1)}$\\
+\bottomrule
+\end{tabular*}
+\endgroup

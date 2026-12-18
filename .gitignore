@@ -1,0 +1,39 @@
+# Local drafts, generated workspaces and archives
+.work/
+*.zip
+*.tar.gz
+/Paper/PLAN*.md
+
+# Local editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*~
+*.swp
+*.swo
+__pycache__/
+*.py[cod]
+
+# TeX intermediates, including builds of individual figures
+/Paper/**/*.aux
+/Paper/**/*.bbl
+/Paper/**/*.blg
+/Paper/**/*.fdb_latexmk
+/Paper/**/*.fls
+/Paper/**/*.log
+/Paper/**/*.out
+/Paper/**/*.synctex*
+/Paper/**/*.thm
+/Paper/**/*.toc
+/Paper/**/*.lof
+/Paper/**/*.lot
+/Paper/**/*.nav
+/Paper/**/*.snm
+/Paper/**/*.xdv
+/Paper/**/*.dvi
+/Paper/**/*.run.xml
+/Paper/**/*.bcf
+/Paper/build/
+/Paper/_minted*/
+# Keep Paper/main.pdf, .nojekyll and the offline proof reader.

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \filldraw[rounded corners=6pt,fill=Accent!7,draw=Accent!60]
+    (-.7,-.62) rectangle (10.25,.46);
+  \node[gi label,anchor=west] at (10.46,0) {$D$};
+  \coordinate (s) at (0,0);
+  \coordinate (a) at (1.95,0);
+  \coordinate (b) at (5.9,0);
+  \coordinate (c) at (9.5,0);
+  \draw[gi edge] (s)--(a)--(b)--(c);
+  \foreach \x/\y/\name/\lo/\hi in {3.92/1.42/1/a/b,3.92/-1.42/2/a/b,7.70/1.42/3/b/c}{
+    \node[ellipse,draw=Ink,fill=white,minimum width=1.7cm,
+      minimum height=.77cm,line width=.7pt,text=Ink] (z\name) at (\x,\y) {$Z_{\name}$};
+    \draw[gi edge] (\lo)--(z\name) (z\name)--(\hi);
+  }
+  \node[gi root] at (s) {};
+  \node[gi label,below=2pt] at (s) {$S$};
+  \foreach \pt/\name in {a/u,b/v,c/w}{
+    \node[gi point] at (\pt) {};
+    \node[gi label,below=4.25pt,fill=Accent!7,inner sep=1pt] at (\pt) {$\name$};
+  }
+  \node[gi label,align=left] at (8.22,-1.38)
+    {$U_{Z_1}=U_{Z_2}=\{u,v\}$\\[2pt]$U_{Z_3}=\{v,w\}$};
+\end{tikzpicture}
