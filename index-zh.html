@@ -112,7 +112,7 @@ window.MathJax = {
 <main>
 <section class="thm" aria-labelledby="statement">
   <h2 class="label" id="statement">主定理 <span><a href="Paper/main.pdf#page=3">定理 1 · 第 3 页</a><a href="Paper/main.pdf#page=42">证明 · 第 42 页</a></span></h2>
-  <p>设简单无向图 $G,H$ 各有至多 $n$ 个顶点，且都不含完全图 $K_h$ 的细分作为子图。论文给出的确定性算法判定两图是否同构，并在任何情形下都输出<strong>两个完整自同构群的生成集</strong>。若两图同构，算法还给出一个同构映射。对 $h\ge 3$、$n\ge 2$，最坏情形下的比特操作次数满足</p>
+  <p>设两个简单无向图各有至多 $n$ 个顶点，且都不含完全图 $K_h$ 的细分作为子图。论文给出的确定性算法判定两图是否同构，并在任何情形下都输出<strong>两个完整自同构群的生成集</strong>。若两图同构，算法还给出一个同构映射。对 $h\ge 3$、$n\ge 2$，最坏情形下的比特操作次数满足</p>
   <p class="eq">\[T(n,h)\le h^{O(\log h)}\,n^{O(1)}.\]</p>
   <p>只需输入两个图，无需给出 $h$。其中 $n$ 的指数与 $h$ 无关。只要 $h\le 2^{O(\sqrt{\log n})}$，算法就能在<a href="Paper/main.pdf#page=6">多项式时间</a>内完成计算。</p>
 </section>
