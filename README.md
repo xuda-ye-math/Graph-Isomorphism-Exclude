@@ -12,15 +12,19 @@
 
 ## English
 
-Let $G,H$ be simple undirected graphs on at most $n$ vertices each. Suppose neither contains a subdivision of the complete graph $K_h$. For $h\ge 3$ and $n\ge 2$, [Theorem 1](Paper/main.pdf#page=3) gives a deterministic isomorphism algorithm with worst-case bit complexity
+For graphs excluding $K_h$ as a topological minor, graph isomorphism is **fixed-parameter tractable in $h$**.
+
+[**Theorem 1**](Paper/main.pdf#page=3). Suppose two simple undirected graphs each have at most $n$ vertices and neither contains a subdivision of $K_h$. Our deterministic algorithm decides whether the graphs are isomorphic and returns one isomorphism if they are. In either case, it returns **a generating set for each graph’s full automorphism group**.
+
+For $n\ge 2$ and $h\ge 3$, the worst-case number of bit operations satisfies
 
 $$
-T(n,h) \le h^{O(\log h)}n^{O(1)}.
+T(n,h) \le h^{O(\log h)}\,n^{O(1)}.
 $$
 
-**The only inputs are the two graphs.** The algorithm returns generators of both full automorphism groups, even on a negative instance. If the graphs are isomorphic, it also returns an isomorphism $\sigma$. With maps composed from left to right, all matches form the coset $\mathrm{Aut}(G)\sigma$.
+The two graphs are the only inputs. The exponent of $n$ is independent of $h$, so $h\le 2^{O(\sqrt{\log n})}$ suffices for [polynomial time](Paper/main.pdf#page=6). [Table 2](Paper/main.pdf#page=6) gives choices of $h$ from maximum degree, treewidth, Euler genus and deletion parameters. For example, maximum degree at most $d$ allows $h=d+2$. A graph may also exclude a subdivision of $K_4$ while having arbitrarily high degree.
 
-The exponent of $n$ is independent of $h$. The algorithm runs in polynomial time whenever $h\le 2^{O(\sqrt{\log n})}$. [Table 2](Paper/main.pdf#page=6) gives choices of $h$ from maximum degree, treewidth, Euler genus and deletion parameters. For example, maximum degree at most $d$ allows $h=d+2$. A graph may also exclude a subdivision of $K_4$ while having arbitrarily high degree.
+If $\sigma$ is an isomorphism from $G$ to $H$, all such isomorphisms form the coset $\mathrm{Aut}(G)\sigma$ when maps are composed from left to right.
 
 ### Why a small boundary matters
 
@@ -47,15 +51,19 @@ Open [index.html](index.html) locally to use the English homepage and [offline r
 
 ## 中文
 
-给定两个各有至多 $n$ 个顶点的简单无向图 $G,H$。如果两图都不含完全图 $K_h$ 的细分作为子图，那么对 $h\ge 3$、$n\ge 2$，[定理 1](Paper/main.pdf#page=3) 给出的确定性同构算法满足以下最坏情形比特复杂度上界
+若两图均不以 $K_h$ 为拓扑子式，则以 $h$ 为参数的图同构问题是**固定参数可解的（FPT）**。
+
+[**定理 1**](Paper/main.pdf#page=3)　设两个简单无向图各有至多 $n$ 个顶点，且都不含完全图 $K_h$ 的细分作为子图。本文的确定性算法判定两图是否同构，并在同构时给出一个同构映射。无论结果如何，算法都为每个图输出**完整自同构群的一个生成集**。
+
+当 $n\ge 2$ 且 $h\ge 3$ 时，最坏情形下的比特操作次数满足
 
 $$
-T(n,h) \le h^{O(\log h)}n^{O(1)}.
+T(n,h) \le h^{O(\log h)}\,n^{O(1)}.
 $$
 
-**算法只需输入两个图，无需给出 $h$。** 无论两图是否同构，算法都输出两个完整自同构群的生成集。若两图同构，算法还输出一个同构映射 $\sigma$。按从左到右复合映射的约定，全部同构映射恰好组成陪集 $\mathrm{Aut}(G)\sigma$。
+只需输入两个图，无需给出 $h$。$n$ 的指数与 $h$ 无关。只要 $h\le 2^{O(\sqrt{\log n})}$，算法就能在[多项式时间](Paper/main.pdf#page=6)内完成。[表 2](Paper/main.pdf#page=6) 给出了如何利用最大度、树宽、欧拉亏格或删除参数选取 $h$。例如，最大度不超过 $d$ 时可取 $h=d+2$。反过来，即使图中不含 $K_4$ 的细分，最大度仍可任意大。
 
-其中 $n$ 的指数与 $h$ 无关。只要 $h\le 2^{O(\sqrt{\log n})}$，算法就在多项式时间内完成。[表 2](Paper/main.pdf#page=6) 给出了如何利用最大度、树宽、欧拉亏格或删除参数选取 $h$。例如，最大度不超过 $d$ 时可取 $h=d+2$。反过来，即使图中不含 $K_4$ 的细分，最大度仍可任意大。
+若 $\sigma$ 是从 $G$ 到 $H$ 的一个同构映射，则按从左到右复合映射的约定，从 $G$ 到 $H$ 的所有同构映射恰好组成陪集 $\mathrm{Aut}(G)\sigma$。
 
 ### 小边界上的匹配问题
 

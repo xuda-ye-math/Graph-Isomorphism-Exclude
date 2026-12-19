@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>排除拓扑子式的图同构问题</title>
-<meta name="description" content="对于不含给定完全图细分的图，确定性算法判定同构并计算两个自同构群。时间界关于完全图的阶为拟多项式，关于输入图的阶为固定次多项式。">
+<meta name="description" content="对于不含给定完全图细分的图，确定性图同构算法的运行时间关于完全图的阶数为拟多项式，关于顶点数为固定次多项式。无论两图是否同构，算法都为每个图输出完整自同构群的一个生成集。">
 <meta name="theme-color" content="#104940">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="icon" sizes="32x32" href="assets/icon-32.png">
@@ -25,7 +25,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="排除拓扑子式的图同构问题">
-<meta property="og:description" content="对于不含给定完全图细分的图，确定性算法判定同构并计算两个自同构群。时间界关于完全图的阶为拟多项式，关于输入图的阶为固定次多项式。">
+<meta property="og:description" content="对于不含给定完全图细分的图，确定性图同构算法的运行时间关于完全图的阶数为拟多项式，关于顶点数为固定次多项式。无论两图是否同构，算法都为每个图输出完整自同构群的一个生成集。">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -112,9 +112,9 @@ window.MathJax = {
 <main>
 <section class="thm" aria-labelledby="statement">
   <h2 class="label" id="statement">主定理 <span><a href="Paper/main.pdf#page=3">定理 1 · 第 3 页</a><a href="Paper/main.pdf#page=42">证明 · 第 42 页</a></span></h2>
-  <p>设两个简单无向图各有至多 $n$ 个顶点，且都不含完全图 $K_h$ 的细分作为子图。论文给出的确定性算法判定两图是否同构，并在任何情形下都输出<strong>两个完整自同构群的生成集</strong>。若两图同构，算法还给出一个同构映射。对 $h\ge 3$、$n\ge 2$，最坏情形下的比特操作次数满足</p>
-  <p class="eq">\[T(n,h)\le h^{O(\log h)}\,n^{O(1)}.\]</p>
-  <p>只需输入两个图，无需给出 $h$。其中 $n$ 的指数与 $h$ 无关。只要 $h\le 2^{O(\sqrt{\log n})}$，算法就能在<a href="Paper/main.pdf#page=6">多项式时间</a>内完成计算。</p>
+  <p>设两个简单无向图各有至多 $n$ 个顶点，且都不含完全图 $K_h$ 的细分作为子图。本文的确定性算法判定两图是否同构，并在同构时给出一个同构映射。无论结果如何，算法都为每个图输出<strong>完整自同构群的一个生成集</strong>。当 $n\ge 2$ 且 $h\ge 3$ 时，最坏情形下的比特操作次数满足</p>
+  <p class="eq">\[T(n,h) \le h^{O(\log h)}\,n^{O(1)}.\]</p>
+  <p>只需输入两个图，无需给出 $h$。$n$ 的指数与 $h$ 无关。只要 $h\le 2^{O(\sqrt{\log n})}$，算法就能在<a href="Paper/main.pdf#page=6">多项式时间</a>内完成。</p>
 </section>
 <h2 id="guide">同一个边界上的许多分支</h2>
 <p>从<a href="Paper/main.pdf#page=2">图 1</a> 的任意一个图中删去两个菱形顶点，都会剩下四条一模一样的路径。只看一条路径时，只要允许交换两个菱形顶点，就能把它匹配到另一幅图中的任意一条路径。同一种端点对应能同时匹配四条路径吗？</p>
