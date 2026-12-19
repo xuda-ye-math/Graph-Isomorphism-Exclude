@@ -18,6 +18,8 @@ The [labeling-coset theorem](3_labels/7_descent.md#3_labels/7_descent::thm::desc
 
 The [transport of subset families](1_groups/5_moments.md#1_groups/5_moments::prop::subsets) is proved for a supplied permutation group in $\widehat\Gamma_t$ in $2^{O(\log^2(t+2))}N^{O(1)}$ bit operations. Applied directly to [hypergraph incidence rows](5_graphs/3_consequences.md#5_graphs/3_consequences::cor::incidence), it gives $(n+2)^{O(\log(n+2))}(m+1)^{O(1)}$ bit operations for $n$ vertices and $m$ explicitly listed edge occurrences.
 
+Fix an integer $r\ge2$. Suppose that in each graph the minimum degree is $\Omega(n^{1/r})$ and the number of simple paths of length exactly $r$ between any two distinct vertices is $O(1)$. Then [small seed sets](5_graphs/5_paths.md#5_graphs/5_paths::thm::seeds) of size $O(\log\log(n+4))$ suffice for full closure. The [combined algorithm](5_graphs/5_paths.md#5_graphs/5_paths::cor::paths) takes $(n+2)^{O(\log\log(n+4))}$ bit operations on these inputs and retains the excluded-order guarantee on every pair.
+
 ## Proof at a glance
 
 1. [Cores and boundaries](5_graphs/2_exclusion.md#5_graphs/2_exclusion::lem::uniform). Two results of [Neuen](references.md#references::ref::Neuen) provide different guarantees. At the guaranteed threshold, ordinary closure bounds each boundary by $h-1$ and pair-colored closure supplies new seeds using one individualized vertex. An invariant rule fixes the pieces before any maps are tried.
@@ -66,6 +68,7 @@ Four examples illustrate the method. [Paths on one boundary](4_pieces/2_pasting.
 2. For the sharper bound add that estimate and 3·2–3·7. In 3·3–3·4 the characteristic of the given section may divide the group order. In 1·4–1·5 we choose the prime ourselves.
 3. For hypergraphs alone, go from [binary rows in 1·6](1_groups/6_records.md#1_groups/6_records::cor::lists) directly to the [corollary in 5·3](5_graphs/3_consequences.md#5_graphs/3_consequences::cor::incidence). All its prerequisites are in Chapter 1.
 4. For the complete proof in dependency order, start with [References](references.md) and follow the numbered modules below. Module 5·3 treats [structural parameters](5_graphs/3_consequences.md#5_graphs/3_consequences::cor::structural) and the [polynomial range](5_graphs/3_consequences.md#5_graphs/3_consequences::cor::window). Module 5·4 studies [measured local costs](5_graphs/4_parameters.md#5_graphs/4_parameters::thm::adaptive). Taking $h=\max(3,n+1)$ alone gives the usual $(n+2)^{O(\log(n+2))}$ scale for unrestricted graphs.
+5. For the seed theorem in 5·5, read [ordinary closure](2_closure/1_refinement.md#2_closure/1_refinement::def::closure) and [the tuple bound](2_closure/2_action.md#2_closure/2_action::cor::anchors). The final algorithm also runs 5·2 to retain its guarantee.
 
 ## File overview
 
@@ -94,13 +97,14 @@ Four examples illustrate the method. [Paths on one boundary](4_pieces/2_pasting.
 | 5·2 | [5_graphs/2_exclusion](5_graphs/2_exclusion.md) | Find a common threshold by doubling and derive both bounds without an input parameter. | [`def::exclusion`](5_graphs/2_exclusion.md#5_graphs/2_exclusion::def::exclusion) · [`prop::structure`](5_graphs/2_exclusion.md#5_graphs/2_exclusion::prop::structure) · [`lem::uniform`](5_graphs/2_exclusion.md#5_graphs/2_exclusion::lem::uniform) · [`thm::exclusion`](5_graphs/2_exclusion.md#5_graphs/2_exclusion::thm::exclusion) |
 | 5·3 | [5_graphs/3_consequences](5_graphs/3_consequences.md) | Count boundary comparisons and derive excluded orders and polynomial ranges. | [`lem::unknown`](5_graphs/3_consequences.md#5_graphs/3_consequences::lem::unknown) · [`cor::structural`](5_graphs/3_consequences.md#5_graphs/3_consequences::cor::structural) · [`cor::window`](5_graphs/3_consequences.md#5_graphs/3_consequences::cor::window) · [`cor::incidence`](5_graphs/3_consequences.md#5_graphs/3_consequences::cor::incidence) |
 | 5·4 | [5_graphs/4_parameters](5_graphs/4_parameters.md) | Derive running times from the local tests passed by the actual input. | [`def::success`](5_graphs/4_parameters.md#5_graphs/4_parameters::def::success) · [`thm::adaptive`](5_graphs/4_parameters.md#5_graphs/4_parameters::thm::adaptive) · [`cor::race`](5_graphs/4_parameters.md#5_graphs/4_parameters::cor::race) · [`cor::saving`](5_graphs/4_parameters.md#5_graphs/4_parameters::cor::saving) · [`rem::obstruction`](5_graphs/4_parameters.md#5_graphs/4_parameters::rem::obstruction) |
+| 5·5 | [5_graphs/5_paths](5_graphs/5_paths.md) | Obtain full closure from a small seed set using bounded path counts. | [`lem::exposure`](5_graphs/5_paths.md#5_graphs/5_paths::lem::exposure) · [`thm::seeds`](5_graphs/5_paths.md#5_graphs/5_paths::thm::seeds) · [`cor::paths`](5_graphs/5_paths.md#5_graphs/5_paths::cor::paths) |
 
 ## Dependencies
 
 Arrows run from each input to the result that uses it. An arrow is omitted when a longer path already gives the same dependency. The preliminary bound in 5·2 uses 3·1. Only the sharper bound needs the full descent in 3·7.
 
 ```mermaid
-flowchart BT
+flowchart TD
     Ref["References"]
     M11["1·1 Actions"]
     M12["1·2 Group algorithms"]
@@ -124,6 +128,7 @@ flowchart BT
     M52["5·2 Subdivisions"]
     M53["5·3 Consequences"]
     M54["5·4 Local parameters"]
+    M55["5·5 Short paths"]
 
     Ref --> M12
     M11 --> M12
@@ -153,6 +158,7 @@ flowchart BT
     M37 --> M52
     M51 --> M52
     M52 --> M53
+    M52 --> M55
     M37 --> M54
     M51 --> M54
 

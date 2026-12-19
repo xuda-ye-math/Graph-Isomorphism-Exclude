@@ -1,0 +1,87 @@
+\section{Small seed sets from bounded path multiplicity}\label{sec:pathseeds}
+
+We apply Corollary~\ref{cor:roots} using ordinary closure (Definition~\ref{def:closure}).
+
+% PP Pseudo-Proofs/5_graphs/5_paths.md#5_graphs/5_paths::thm::seeds
+% PP Pseudo-Proofs/5_graphs/5_paths.md#5_graphs/5_paths::cor::paths
+\begin{theorem}\label{thm:pathseeds}
+Fix integers $r\Ge2$ and $\mu\Ge1$ and a constant $c>0$. Suppose an $n$-vertex graph $G$ has minimum degree at least $cn^{1/r}$ and at most $\mu$ simple paths of length $r$ between any two distinct vertices. For some constant $t\Ge5$ there is a set $A$ with
+\[
+             |A|=O(\log\log(n+4)),\qquad \cl_t(G,A)=V(G).
+\]
+On two such graphs of order at most $n$, a deterministic algorithm gives the full answer of Theorem~\ref{thm:main} in $(n+2)^{O(\log\log(n+4))}$ bit operations. The constants may depend on $r,c,\mu$. The algorithm retains the bound of Theorem~\ref{thm:main} on all inputs.
+\end{theorem}
+
+% PP Pseudo-Proofs/5_graphs/5_paths.md#5_graphs/5_paths::rem::affine
+For example, take the incidence graph of points in $\F_q^2$ and lines $y=ax+b$. It is $q$-regular, and distinct vertices have at most one common neighbor. Thus $r=2$ applies. No line contains three of the $q$ points $(x,x^2)$. Their distinct joining lines give a subdivision of $K_q$. The least excluded order is $q+1$ or $q+2$ by the degree bound, so Theorem~\ref{thm:main} alone gives an exponent $O(\log n)$ on $n$.
+
+\begin{proof}
+We start with no seeds and add a few at a time. Call a vertex exposed if it lies in the current closure. By Lemma~\ref{lem:stable} it then stays exposed. In the stable partition, every ball about an exposed vertex is a union of classes, by induction on the radius. The same holds for spheres and their intersections. If such an intersection has size at most $t$, all its vertices are exposed.
+
+Take $t\Ge\max(5,\mu)$. We choose its final value below. We may assume $n$ large since a fixed threshold suffices to split every class at bounded orders.
+
+% PP Pseudo-Proofs/5_graphs/5_paths.md#5_graphs/5_paths::lem::spheres
+Put $\nu=n^{1/r}$ and $D=\nu^{r-1}$. Counting simple paths of length $r$ from $v$ gives
+\[
+                  \deg(v)(c\nu-r)^{r-1}\Le\mu n.
+\]
+Thus $\Delta(G)=O(\nu)$. The same count shows that every nonempty subgraph of minimum degree $\Omega(\nu)$ has $\Omega(n)$ vertices. The path bound also holds at every shorter positive length. Otherwise we could extend $\mu+1$ paths by the same tail, avoiding their union after the common endpoint. Only a bounded number of vertices must be avoided.
+
+Write $B(x)$ for the vertices at distance $r-1$ from $x$. There are $\Omega(D)$ distinct ends of simple paths of length $r-1$ from $x$, of which at most $O(D/\nu)$ are closer. Hence $|B(x)|=\Theta(D)$.
+
+For distinct $x,y$, their distance-$j$ spheres intersect in $O(\nu^{j-1})$ vertices for $1\Le j<r$. For $j=1$ count paths of length two. For a common end $z$ choose shortest paths from both points and let $w$ precede $z$ on the path from $y$. If $w$ is off the path from $x$, append $zw$ to get one of at most $\mu$ paths per $w$, with $O(\nu^{j-1})$ choices of $w$. Otherwise $w$ is in the two distance-$(j-1)$ spheres or within distance $j-2$ of $x$, giving $O(\nu^{j-2})$ choices by induction, each with $O(\nu)$ neighbors. In particular $|B(x)\cap B(y)|=O(D/\nu)$.
+
+Let $Q_{xy}=1/D$ for $y\in B(x)$ and zero otherwise. This symmetric matrix has row sums $\Theta(1)$. By the intersection bound, $Q^2$ has diagonal entries $O(1/D)$ and all other entries $O(1/n)$. Multiplying once more gives entries $O(1/n+1/D^2)=O(1/n)$. The same bound holds for every fixed power from the third onwards.
+
+At the start of each stage let $W$ be the set still unexposed. Each vertex in $W$ has at most one exposed neighbor, since two such neighbors have at most $\mu$ common neighbors. If $W$ is nonempty, $G[W]$ has minimum degree $\Omega(\nu)$ and hence $\Omega(n)$ vertices.
+
+Take two copies of $W$, joining vertices across them when they are adjacent in $G$. We will find sets $J_0,J_1$, one on each side, with minimum degree $\Omega(\nu)$ between them and
+\[
+          (Q^{16})_{xu}=\Omega(1/n)\qquad(x,u\in J_i,\ i=0,1).
+\]
+All distances and matrix powers refer to the original graph.
+
+% PP Pseudo-Proofs/5_graphs/5_paths.md#5_graphs/5_paths::lem::selection
+To choose these sets, let $U_x=\{z:(Q^4)_{xz}\Ge \alpha/n\}$ for a small constant $\alpha>0$. All these sets have size $\Omega(n)$ by the row sums and the entry bound. Independently on each side choose a uniform $z$ from the whole graph and retain each $x\in W$ with $z\in U_x$. The expected cross edge count is at least $\beta n\nu$ for some fixed $\beta>0$.
+
+Call a pair on the same side bad if $|U_x\cap U_y|<\eta n$. Each bad pair survives with probability at most $\eta$. Delete vertices with more than $\lambda n$ surviving bad partners. The expected number of surviving bad pairs is $O(\eta n^2)$. Hence the expected edge loss is $O(\eta n\nu/\lambda)$. Choose $\lambda$ small compared with $\beta$ and the maximum degree constant, then $\eta$ small compared with $\lambda\beta$. Some outcome keeps at least $\beta n\nu/2$ edges. Each side then has more than $3\lambda n$ vertices, so any two survivors on it have at least $\lambda n$ common good partners. Good pairs have $Q^8$ entry at least $\eta\alpha^2/n$ by symmetry. Summing through the common partners proves the asserted $Q^{16}$ bound. Pruning below cross degree $\beta\nu/8$ costs at most $2n\cdot\beta\nu/8$ edges, leaving two sets $J_i$ of size $\Omega(n)$.
+
+% PP Pseudo-Proofs/5_graphs/5_paths.md#5_graphs/5_paths::lem::exposure
+Keep $J_0,J_1$ fixed as the closure grows. Take $S$ of size $1\Le s\Le\epsilon\nu$ among the vertices now exposed in $J_i$, for small fixed $\epsilon>0$. Let $v$ be exposed on the opposite side and $u\in J_i$ an unexposed neighbor of $v$. We claim that a common random choice of $15(r-1)$ additional seeds exposes $u$ with probability $\Omega(s/\nu)$. The same draws work in the estimate for each pair.
+
+Consider walks from $x_0\in S$ to $x_{16}=u$ with $x_j\in B(x_{j-1})$ at each step. Require that $x_1$ satisfy $|B(x_1)\cap S|=1$ and that $\operatorname{dist}_G(x_{15},v)\Ge r-1$. There are $\Theta(sD^{16}/n)$ such walks. Before the restrictions this follows from the bounds on $Q^{16}$. For each start at most $O(sD/\nu)$ first neighbors fail by the sphere intersection bound. At most $O(D/\nu)$ last neighbors fail by the ball bound. For each forbidden step and fixed start, at most $O(D^{15}/n)$ walks use it by the bound on $Q^{15}$. The fraction lost is $O((s+1)/\nu)$, which is below half for small $\epsilon$ and large $n$.
+
+For each $1\Le j\Le15$ draw $r-1$ uniform seeds. All draws are independent, with repeated vertices named once. Let $M_j$ be the intersection of their distance-$(r-1)$ spheres. For any $z$ and $z'\ne z$, symmetry and the sphere bounds give
+\[
+ \Pr(z\in M_j)=(|B(z)|/n)^{r-1}=\Theta(1/D),\qquad
+ \Pr(z,z'\in M_j)=(|B(z)\cap B(z')|/n)^{r-1}=O(1/D^2).
+\]
+A walk passes if at each internal step
+\[
+                x_j\in M_j,\qquad |M_j\cap B(x_{j-1})|\Le t .
+\]
+Given $x_j\in M_j$, the expected size of the intersection is $O(1)$, since each other vertex belongs to $M_j$ with conditional probability $O(1/D)$. Choose $t$ so that the size bound then holds with probability at least $1/2$. By independence a walk passes with probability $\Theta(D^{-15})$.
+
+Each passing walk exposes its internal vertices in order. To expose $u$, use $N_G(v)\cap B(x_{15})$. For each vertex in this intersection, take a shortest path to it from $x_{15}$ and append the edge to $v$. The distance restriction keeps $v$ off the shortest path, so these are distinct simple paths of length $r$. The intersection therefore has at most $\mu$ vertices.
+
+Let $Z$ count the passing walks for $u,v$. Then $\mathbb E Z=\Theta(s/\nu)$. Condition on one fixed walk passing. The draws at different positions remain independent since each test uses only the draws at its position. This holds even for repeated vertices. At position $j$ any vertex other than $x_j$ belongs to $M_j$ with conditional probability $O(1/D)$, by dividing the joint bound $O(1/D^2)$ by the probability $\Omega(1/D)$ of passing that step.
+
+Group all walks by the internal positions where they agree with the fixed walk. There are at most $2^{15}$ groups. At each differing position we have a factor $O(1/D)$. After including these factors we can count all walks through the prescribed agreements.
+
+With no agreements the contribution is $O(sD/n)=O(1)$. If the first agreement is at $y$ in position $j$, the prefix contributes at most a constant times
+\[
+              D\sum_{x\in S}(Q^j)_{xy}.
+\]
+For $j=1$ this equals one by the restriction on $x_1$. For $j=2$ it is $O(1+s/\nu)$, including at most one diagonal term. For $j\Ge3$ it is $O(s/\nu)$. Each remaining segment of length $l$ with fixed ends $a,b$, including the last one to $u$, contributes $O(D(Q^l)_{ab})=O(1)$. Summing over fixed walks $P$ gives
+\[
+  \mathbb E Z^2=\sum_P\Pr(P\text{ passes})\,\mathbb E[Z\mid P\text{ passes}]=O(\mathbb E Z).
+\]
+Cauchy--Schwarz gives $\Pr(Z>0)=\Omega(s/\nu)$ as claimed.
+
+% PP Pseudo-Proofs/5_graphs/5_paths.md#5_graphs/5_paths::lem::growth
+We now use this estimate to enlarge the closure. Choose a large constant number of seeds on each side and compute the closure again after each round. Write $a\Le b$ for the current exposed counts in the two sets, counting occurrences on the two copies. Let $\rho \nu$ be the lower bound on their cross degrees. If at least half the exposed vertices on the larger side have fewer than $\rho \nu/2$ unexposed neighbors on the smaller side, there are $\Omega(b\nu)$ edges between the two exposed sets. Project these edges to the original graph. At least $\rho b\nu/8$ distinct edges remain on at most $2b$ vertices. Pruning below degree $\rho\nu/32$ costs at most $\rho b\nu/16$ edges. Counting paths again gives $\Omega(n)$ distinct vertices. This finishes the stage.
+
+Otherwise there are $\Omega(b\nu)$ eligible pairs $v,u$, all with distinct $u$ because each unexposed vertex has at most one exposed neighbor. Use $s=\min(a,\lfloor\epsilon \nu\rfloor)$ on the smaller side. By linearity of expectation some choice of the $15(r-1)$ seeds adds at least $\gamma b\min(a,\nu)$ exposed vertices to that side for a fixed $\gamma>0$. Choose the initial counts above $2/\gamma$. The new larger count is at least $\gamma b\min(a,\nu)$. In the next growth round the smaller side gains at least twice that new larger count. Thus after two growth rounds the smaller count is at least $\gamma a\min(a,\nu)$. Until $a$ reaches $\nu$, this at least squares $\gamma a$ every two rounds, so $O(\log\log(n+4))$ rounds suffice. Thereafter $O_r(1)$ further rounds suffice since $n=\nu^r$. Each completed stage exposes $\Omega(n)$ new vertices of $G$, so only constantly many stages occur. This proves the seed bound. Randomness is used only for existence.
+
+Interleave Theorem~\ref{thm:main} with trials for $5\Le t\Le\max(5,n)$ and $0\Le\kappa\Le n$, including the searches. Each trial seeks full closure on both graphs by enumerating tuples of at most $\kappa$ seeds. On success use Corollary~\ref{cor:roots} with each source tuple's actual length. Unequal orders rule out a cross map. Always compute both self groups. Return the first complete answer. For the graphs in the statement, constant $t$ and $\kappa=O(\log\log(n+4))$ suffice. The largest tried threshold splits every class. The polynomial number of trials preserves both bounds.
+\end{proof}

@@ -26,6 +26,12 @@ The two graphs are the only inputs. The exponent of $n$ is independent of $h$, s
 
 If $\sigma$ is an isomorphism from $G$ to $H$, all such isomorphisms form the coset $\mathrm{Aut}(G)\sigma$ when maps are composed from left to right.
 
+### A bound from path counts
+
+Fix an integer $r\ge2$. By [Theorem C.1](Paper/main.pdf#page=56), the same algorithm takes $n^{O(\log\log n)}$ time if, in each graph, the minimum degree is $\Omega(n^{1/r})$ and the number of simple paths of length exactly $r$ between any two distinct vertices is $O(1)$.
+
+For $r=2$, this means that the minimum degree is $\Omega(\sqrt n)$ and any two distinct vertices have at most a constant number of common neighbors.
+
 ### Why a small boundary matters
 
 [<img src="assets/boundary.svg" alt="The same four paths have leaves split three to one in the first graph and two to two in the second." width="440">](Paper/main.pdf#page=2)
@@ -42,12 +48,13 @@ In general, a component contributes a coset of possible boundary labelings. Ther
 | Which maps on the core extend to the whole graph? | [Section 5](Paper/main.pdf#page=20) | [Boundary records](Pseudo-Proofs/4_pieces/1_boundaries.md#4_pieces/1_boundaries::lem::extension) |
 | How does the factor improve from $2^{O(h)}$ to $h^{O(\log h)}$? | [Sections 6–8](Paper/main.pdf#page=25) and [Section 9.3](Paper/main.pdf#page=43) | [Strict descent](Pseudo-Proofs/3_labels/7_descent.md#3_labels/7_descent::thm::descent) |
 | How are long incidence rows compared? | [Appendix B](Paper/main.pdf#page=47) | [Incidence moments](Pseudo-Proofs/1_groups/5_moments.md#1_groups/5_moments::def::moments) |
+| Why do $O(\log\log n)$ seeds suffice for full closure under the path conditions? | [Appendix C](Paper/main.pdf#page=56) | [Small seed sets](Pseudo-Proofs/5_graphs/5_paths.md#5_graphs/5_paths::thm::seeds) |
 
 The [hypergraph corollary](Paper/main.pdf#page=9) handles $n$ vertices and $m$ explicitly listed edge occurrences in $n^{O(\log n)}(m+1)^{O(1)}$ bit operations. Repeated edges are allowed.
 
 The proof uses Neuen’s [structural results](Pseudo-Proofs/references.md#references::ref::Neuen) and the explicit-action algorithms of [Ye, Chu and Lin](https://xuda-ye-math.github.io/Graph-Isomorphism/). See the [references](Pseudo-Proofs/references.md) for the precise inputs from earlier work.
 
-Open [index.html](index.html) locally to use the English homepage and [offline reader](Pseudo-Proofs/dependencies.html). Keep the directories together. The reader links 102 mathematical entries across 22 modules and 9 bibliography entries to the paper. Search for a tag, a page or a result such as **Proposition B.6**.
+Open [index.html](index.html) locally to use the English homepage and [offline reader](Pseudo-Proofs/dependencies.html). Keep the directories together. The reader links 110 mathematical entries across 23 modules and 9 bibliography entries to the paper. Search for a tag, a page or a result such as **Proposition B.6**.
 
 ## 中文
 
@@ -65,6 +72,12 @@ $$
 
 若 $\sigma$ 是从 $G$ 到 $H$ 的一个同构映射，则按从左到右复合映射的约定，从 $G$ 到 $H$ 的所有同构映射恰好组成陪集 $\mathrm{Aut}(G)\sigma$。
 
+### 由定长路径数得到的时间界
+
+固定整数 $r\ge2$。根据[定理 C.1](Paper/main.pdf#page=56)，若两个图的最小度均为 $\Omega(n^{1/r})$，且在每个图中，任意两个不同顶点之间长度恰为 $r$ 的简单路径条数为 $O(1)$，则同一算法的时间复杂度为 $n^{O(\log\log n)}$。
+
+当 $r=2$ 时，这两个条件就是最小度为 $\Omega(\sqrt n)$，且任意两个不同顶点的共同邻居数有常数上界。
+
 ### 小边界上的匹配问题
 
 在上面的[图 1](Paper/main.pdf#page=2) 中，删去两端的菱形顶点后，每个图都剩下四条相同的路径。只看一条路径时，总能选取一种端点对应使它与另一个图中的任意一条路径匹配。但是，所有路径必须共用同一种端点对应。交换两端只能把叶子的分布从三比一变成一比三，无法得到二比二。
@@ -79,11 +92,12 @@ $$
 | 哪些核心映射可以延拓到全图？ | [第 5 节](Paper/main.pdf#page=20) | [边界记录](Pseudo-Proofs/4_pieces/1_boundaries.md#4_pieces/1_boundaries::lem::extension) |
 | 如何把参数因子从 $2^{O(h)}$ 降至 $h^{O(\log h)}$？ | [第 6–8 节](Paper/main.pdf#page=25) 和[第 9.3 节](Paper/main.pdf#page=43) | [陪集的逐层细化](Pseudo-Proofs/3_labels/7_descent.md#3_labels/7_descent::thm::descent) |
 | 如何比较子集族的关联矩阵？ | [附录 B](Paper/main.pdf#page=47) | [关联矩](Pseudo-Proofs/1_groups/5_moments.md#1_groups/5_moments::def::moments) |
+| 在定理 C.1 的条件下，为什么只需 $O(\log\log n)$ 个种子顶点就能使闭包覆盖全图？ | [附录 C](Paper/main.pdf#page=56) | [小种子集合](Pseudo-Proofs/5_graphs/5_paths.md#5_graphs/5_paths::thm::seeds) |
 
 [超图同构推论](Paper/main.pdf#page=9) 适用于至多有 $n$ 个顶点、显式列出至多 $m$ 条超边的输入，允许重边。比特复杂度为 $n^{O(\log n)}(m+1)^{O(1)}$。
 
 证明使用了 [Neuen 的结构定理](Pseudo-Proofs/references.md#references::ref::Neuen) 和 [Ye、Chu、Lin 的有界度图同构论文](https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html) 中的显式群作用算法。具体引用见[参考文献](Pseudo-Proofs/references.md)。
 
-在本地打开 [index-zh.html](index-zh.html) 即可浏览中文主页。保持目录结构不变，[离线阅读器](Pseudo-Proofs/dependencies.html) 可查阅 22 个模块的 102 个数学条目及 9 条文献条目，支持按照命题编号、标签或页码搜索。
+在本地打开 [index-zh.html](index-zh.html) 即可浏览中文主页。保持目录结构不变，[离线阅读器](Pseudo-Proofs/dependencies.html) 可查阅 23 个模块的 110 个数学条目及 9 条文献条目，支持按照命题编号、标签或页码搜索。
 
 Questions and corrections · 问题与建议请联系 [Xuda Ye](mailto:ye481@purdue.edu)。

@@ -80,7 +80,7 @@ If both closures are full, the complete transporter of genuine maps has the same
 
 **Proof.**
 
-The coset from [closure](#2_closure/2_action::thm::closure) acts on all vertices and already respects the seed family. Impose the original vertex colors on vertices and adjacency with arc colors on ordered pairs, using a separate code for nonedges. Include any supplied pair coloring. These are string constraints handled by [explicit](../1_groups/2_algorithms.md#1_groups/2_algorithms::prop::explicit). Every surviving bijection is genuine, and every genuine one survived. If only one closure is full, equivariance rules out any genuine map. $\blacksquare$
+The coset from [closure](#2_closure/2_action::thm::closure) acts on all vertices and already respects the seed family. Impose the original vertex colors on vertices and adjacency with arc colors on ordered pairs, using a separate code for nonedges. Include any supplied pair coloring. These are string constraints handled by [explicit](../1_groups/2_algorithms.md#1_groups/2_algorithms::prop::explicit). Every surviving bijection is genuine, and every genuine one survived. If only one closure is full, equivariance rules out all isomorphisms respecting the prescribed seed family. $\blacksquare$
 
 ---
 

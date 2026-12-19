@@ -58,7 +58,7 @@
     }
   ],
   "inLanguage": "en",
-  "dateModified": "2026-12-18",
+  "dateModified": "2026-12-19",
   "url": "https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/",
   "encoding": {
     "@type": "MediaObject",
@@ -85,7 +85,7 @@ window.MathJax = {
 <body>
 <header>
   <div class="top">
-    <span>论文手稿 · 2026 年 12 月 18 日</span>
+    <span>论文手稿 · 2026 年 12 月 19 日</span>
     <a href="index.html" lang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>English</a>
   </div>
   <div class="intro">
@@ -101,7 +101,7 @@ window.MathJax = {
     </a>
   </div>
   <nav class="links" aria-label="项目资源">
-    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>论文 <small>PDF · 57 页</small></a>
+    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>论文 <small>PDF · 60 页</small></a>
     <a class="secondary" href="Pseudo-Proofs/dependencies.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>交互式证明</a>
     <a class="secondary" href="#guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4q5-2 10 1 5-3 10-1v16q-5-2-10 1-5-3-10-1zM12 5v16"/></svg>阅读路线</a>
     <a class="secondary" href="#cite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6v6q0 5-6 6l3-6H4zM14 6h6v6q0 5-6 6l3-6h-3z"/></svg>引用</a>
@@ -115,6 +115,11 @@ window.MathJax = {
   <p>设两个简单无向图各有至多 $n$ 个顶点，且都不含完全图 $K_h$ 的细分作为子图。本文的确定性算法判定两图是否同构，并在同构时给出一个同构映射。无论结果如何，算法都为每个图输出<strong>完整自同构群的一个生成集</strong>。当 $n\ge 2$ 且 $h\ge 3$ 时，最坏情形下的比特操作次数满足</p>
   <p class="eq">\[T(n,h) \le h^{O(\log h)}\,n^{O(1)}.\]</p>
   <p>只需输入两个图，无需给出 $h$。$n$ 的指数与 $h$ 无关。只要 $h\le 2^{O(\sqrt{\log n})}$，算法就能在<a href="Paper/main.pdf#page=6">多项式时间</a>内完成。</p>
+</section>
+<section class="thm" aria-labelledby="paths">
+  <h2 class="label" id="paths">由定长路径数得到的时间界 <span><a href="Paper/main.pdf#page=56">定理 C.1 · 第 56 页</a><a href="Pseudo-Proofs/dependencies.html#5_graphs/5_paths::thm::seeds">查看证明</a></span></h2>
+  <p>固定整数 $r\ge2$。若两个图的最小度均为 $\Omega(n^{1/r})$，且在每个图中，任意两个不同顶点之间长度恰为 $r$ 的简单路径条数为 $O(1)$，则同一算法的时间复杂度为 $n^{O(\log\log n)}$。</p>
+  <p>当 $r=2$ 时，这两个条件就是最小度为 $\Omega(\sqrt n)$，且任意两个不同顶点的共同邻居数有常数上界。</p>
 </section>
 <h2 id="guide">同一个边界上的许多分支</h2>
 <p>从<a href="Paper/main.pdf#page=2">图 1</a> 的任意一个图中删去两个菱形顶点，都会剩下四条一模一样的路径。只看一条路径时，只要允许交换两个菱形顶点，就能把它匹配到另一幅图中的任意一条路径。同一种端点对应能同时匹配四条路径吗？</p>
@@ -135,12 +140,13 @@ window.MathJax = {
   <a href="Paper/main.pdf#page=42"><span class="part">第 9–10 节</span><span><strong>合并复杂度估计</strong>在未知 $h$ 时逐步增大边界上界，恢复所有自同构，包括相同分支之间的置换。</span><span class="pages">第 42–44 页</span></a>
   <a href="Paper/main.pdf#page=45"><span class="part">附录 A</span><span><strong>由输入确定的局部参数</strong>利用在两个输入图上均通过检验的参数组合估计运行时间。</span><span class="pages">第 45–46 页</span></a>
   <a href="Paper/main.pdf#page=47"><span class="part">附录 B</span><span><strong>子集族与关联矩</strong>在矩的阶数翻倍前压缩关联矩阵的行。命题 B.6 处理域的特征与群阶互素时的向量匹配。</span><span class="pages">第 47–55 页</span></a>
+  <a href="Paper/main.pdf#page=56"><span class="part">附录 C</span><span><strong>由定长路径数控制种子数</strong>在定理 C.1 的条件下，从 $O(\log\log n)$ 个种子顶点出发，经过颜色细化和小类拆分，闭包就能覆盖全图。</span><span class="pages">第 56–58 页</span></a>
 </nav>
 <section class="proof" aria-labelledby="proof-title">
   <a href="Pseudo-Proofs/dependencies.html"><img src="assets/proof-graph.webp" width="1040" height="720" alt="打开证明依赖图" loading="lazy"></a>
   <div>
     <h2 id="proof-title">探索证明依赖</h2>
-    <p>离线阅读器将 22 个模块中的 102 个数学条目与 9 条文献条目串联起来。选中一个结论，即可追溯它的前提、阅读证明或打开对应的论文页。</p>
+    <p>离线阅读器将 23 个模块中的 110 个数学条目与 9 条文献条目串联起来。选中一个结论，即可追溯它的前提、阅读证明或打开对应的论文页。</p>
     <nav aria-label="重要结论">
       <a href="Pseudo-Proofs/dependencies.html#5_graphs/2_exclusion::thm::exclusion">主定理 ↗</a>
       <a href="Pseudo-Proofs/dependencies.html#3_labels/4_orbits::thm::orbit">对偶空间的短轨道 ↗</a>
@@ -155,7 +161,7 @@ window.MathJax = {
   author = {Ye, Xuda and Chu, Deming and Zhang, Zhihan},
   title  = {Graph Isomorphism with an Excluded Topological Minor},
   year   = {2026},
-  note   = {Manuscript, 18 December 2026}
+  note   = {Manuscript, 19 December 2026}
 }</pre>
 <p>如有问题或修正建议，欢迎联系 <a href="mailto:ye481@purdue.edu">ye481@purdue.edu</a> (Xuda Ye)。</p>
 </main>

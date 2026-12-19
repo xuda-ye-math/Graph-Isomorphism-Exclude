@@ -46,9 +46,9 @@ With full projections we compare actions of different factors. For example, the 
 If $L_i=T_i$ for every $i$, a set of ordered pairs of letters in $\Omega$ gives a mark satisfying \eqref{eq:mark} after pullback.
 \end{lemma}
 \begin{proof}
-Let $\pi_i:L_0\to T_i$ be the projection and put $N_i=\ker\pi_i$. Call distinct indices $i,j$ \emph{linked} if $N_i=N_j$. In that case the two projections identify the same quotient, so their joint image is the graph of the isomorphism $\phi_{ij}:T_i\to T_j$ given by $\phi_{ij}(\pi_i(x))=\pi_j(x)$. Otherwise $\pi_i(N_j)=T_i$, since $N_i,N_j$ are distinct maximal normal subgroups and $T_i$ is simple. The joint image is then the full product.
+Let $\pi_i:L_0\to T_i$ be the projection and put $N_i=\ker\pi_i$. Call distinct indices $i,j$ \emph{linked} if $N_i=N_j$. Then both projections identify the same quotient, so their joint image is the graph of the isomorphism $\phi_{ij}:T_i\to T_j$ given by $\phi_{ij}(\pi_i(x))=\pi_j(x)$. Otherwise $\pi_i(N_j)=T_i$, since $N_i,N_j$ are distinct maximal normal subgroups and $T_i$ is simple. The joint image is then the full product.
 
-Why must a link occur? Suppose there were none. Fix $i$. Intersect the $N_j$ for $j\ne i$, starting with $L_0$. At each step the current intersection $U$ and $N_j$ are normal in $L_0$ and both project onto $T_i$. Hence
+Suppose no link occurs. Fix $i$ and intersect the $N_j$ for $j\ne i$, starting with $L_0$. At each step the current intersection $U$ and $N_j$ are normal in $L_0$ and both project onto $T_i$. Hence
 \begin{equation*}
           \pi_i(U\cap N_j)\supseteq\pi_i([U,N_j])=[T_i,T_i]=T_i.
 \end{equation*}

@@ -1,5 +1,1 @@
-For $h\Ge3$ and $n\Ge2$, we give a deterministic isomorphism test for two graphs on at most $n$ vertices each, neither containing a subdivision of $K_h$, with bit complexity
-\begin{equation*}
-                         h^{O(\log h)}n^{O(1)}.
-\end{equation*}
-The algorithm takes only the two graphs as input and returns generators of both automorphism groups together with an isomorphism when one exists. At a common boundary we compare the sets of labelings induced by the attached components, with a polynomial dependence on the length of the list.
+For two graphs on at most $n$ vertices excluding a subdivision of $K_h$, we give a deterministic isomorphism test with bit complexity $h^{O(\log h)}n^{O(1)}$. Given only the graphs, it returns generators of both automorphism groups and an isomorphism if one exists. At a common boundary we compare lists of labeling cosets in time polynomial in the list length for fixed boundary size. For each fixed integer $r\Ge2$, we also obtain an $n^{O(\log\log n)}$ bound when the minimum degree is $\Omega(n^{1/r})$ and the number of simple paths of length exactly $r$ between any two distinct vertices is $O(1)$.
