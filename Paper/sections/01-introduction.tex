@@ -22,7 +22,7 @@ A subdivision of $K_h$ needs $h$ vertices of degree at least $h-1$. Thus maximum
 
 \subsection{The main theorem}\label{sec:main}
 
-We consider finite simple undirected graphs, with vertices numbered consecutively from one and with each neighbor list given in arbitrary order. An isomorphism from $G$ to $H$ is a bijection $\sigma:V(G)\to V(H)$ such that $\{u,v\}\in E(G)$ if and only if $\{\sigma(u),\sigma(v)\}\in E(H)$. Write $\Iso(G,H)$ for the set of all such maps and $\Aut(G)$ for the group $\Iso(G,G)$. We allow disconnected graphs and graphs of different orders. Logarithms have base two. We count bit operations, including the costs of reading the input and writing the permutations. For an algorithm let $T(n,h)$ be its worst cost over pairs of graphs on at most $n$ vertices each, both excluding a subdivision of $K_h$.
+We consider finite simple undirected graphs. A graph of order $v$ has vertex set $[v]=\{0,\ldots,v-1\}$, with $[0]=\varnothing$. Each neighbor list may be given in any order. An isomorphism from $G$ to $H$ is a bijection $\sigma:V(G)\to V(H)$ such that $\{u,v\}\in E(G)$ if and only if $\{\sigma(u),\sigma(v)\}\in E(H)$. Write $\Iso(G,H)$ for the set of all such maps and $\Aut(G)$ for the group $\Iso(G,G)$. We allow disconnected graphs and graphs of different orders. Logarithms have base two. We count bit operations, including the costs of reading the input and writing the permutations. For an algorithm let $T(n,h)$ be its worst cost over pairs of graphs on at most $n$ vertices each, both excluding a subdivision of $K_h$.
 
 % PP Pseudo-Proofs/5_graphs/2_exclusion.md#5_graphs/2_exclusion::thm::exclusion
 % PP Pseudo-Proofs/5_graphs/3_consequences.md#5_graphs/3_consequences::lem::unknown

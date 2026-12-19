@@ -27,16 +27,16 @@ Every eigenvalue on $V$ over $\overline{\mathbb F}_p$ has multiplicative order a
 
 1. **A lift preserving a Sylow subgroup.** Choose $U\in\operatorname{Syl}_p(A)$. The index $[A:UB]$ divides $[A:U]$ and is a power of $p$, so $UB=A$. By Sylow conjugacy choose $a\in A$ with $U^a=U^{g^{-1}}$. Then $s=ag$ normalizes $U$. Inner conjugation by $A$ acts trivially on the abelian quotient, so $s$ and $g$ agree on $V$.
 
-2. **Layers in a matrix algebra.** Regard permutations as matrices on $W=\mathbb F_p^b$. In the algebra spanned by $U$ let $I$ be the span of the differences $u-1$ for $u\in U$. It is an ideal stable under conjugation by $s$. A $p$-group acting on a nonzero finite vector space in characteristic $p$ has a nonzero fixed vector. Indeed the fixed vectors have cardinality divisible by $p$ by orbit counting, and include zero. Iterating on quotients gives a common unitriangular basis. Thus $I^b=0$.
+2. **Layers in a matrix algebra.** Regard permutations as matrices on $W=\mathbb F_p^b$. In the algebra spanned by $U$ let $I$ be the span of the differences $w-1$ for $w\in U$. It is an ideal stable under conjugation by $s$. A $p$-group acting on a nonzero finite vector space in characteristic $p$ has a nonzero fixed vector. Indeed the fixed vectors have cardinality divisible by $p$ by orbit counting, and include zero. Iterating on quotients gives a common unitriangular basis. Thus $I^b=0$.
 
-   Put $U_i=U\cap(1+I^i)$ for $i\ge1$. These are subgroups, since multiplication preserves $1+I^i$ and inverses are given by a finite geometric sum. We have $U_1=U$, $U_b=1$. The map
+   Put $U_j=U\cap(1+I^j)$ for $j\ge1$. These are subgroups, since multiplication preserves $1+I^j$ and inverses are given by a finite geometric sum. We have $U_1=U$, $U_b=1$. The map
    $$
-              U_i\longrightarrow I^i/I^{i+1},
-              \qquad u\longmapsto u-1+I^{i+1}
+              U_j\longrightarrow I^j/I^{j+1},
+              \qquad w\longmapsto w-1+I^{j+1}
    $$
-   is additive on products because $(u-1)(v-1)\in I^{2i}\subseteq I^{i+1}$. Its kernel is $U_{i+1}$ and it is equivariant for $s$.
+   is additive on products because $(w-1)(v-1)\in I^{2j}\subseteq I^{j+1}$. Its kernel is $U_{j+1}$ and it is equivariant for $s$.
 
-3. **Passing to the quotient.** The images $U_iB/B$ filter $V$. Each successive factor is a quotient of $U_i/U_{i+1}$ and hence a subquotient of the conjugation action on $\operatorname{End}(W)$. Indeed the injection in the previous paragraph is into an elementary abelian group, where additive subgroups are $\mathbb F_p$-subspaces. Characteristic polynomials multiply along an invariant filtration. Every eigenvalue on $V$ therefore occurs on the matrix space.
+3. **Passing to the quotient.** The images $U_jB/B$ filter $V$. Each successive factor is a quotient of $U_j/U_{j+1}$ and hence a subquotient of the conjugation action on $\operatorname{End}(W)$. Indeed the injection in the previous paragraph is into an elementary abelian group, where additive subgroups are $\mathbb F_p$-subspaces. Characteristic polynomials multiply along an invariant filtration. Every eigenvalue on $V$ therefore occurs on the matrix space.
 
 4. **Using the two matrix indices.** On the matrix space conjugation is a tensor product of the permutation action and its dual. Triangularize over the algebraic closure. Its diagonal entries are ratios of eigenvalues of $s$ on $W$, even if $s$ is not semisimple. An eigenvalue contributed by a cycle of length $l$ satisfies $\alpha^l=1$. Each ratio has order dividing the least common multiple of two lengths and hence at most $b^2$. Inverting the eigenvalues or extending scalars does not increase their orders. $\blacksquare$
 

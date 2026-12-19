@@ -16,11 +16,11 @@ A piece isomorphism carries cores to cores by invariance. Hence it matches the c
 Conversely, two children meet only in the core, where the prescribed restrictions agree. The child maps send their disjoint interiors bijectively onto the disjoint target interiors. Their union with $f$ is a bijection. Each edge either lies in the core or has an end in a unique interior and lies in the corresponding child. This proves preservation of edges and their colors. The same reasoning for the inverse gives preservation of nonedges. All the old boundary marks were checked on the core.
 \end{proof}
 
-Assume for the moment that complete comparisons are available among the children, including comparisons of each child with itself. We want to extract exactly what these answers say on the boundaries. For a particular boundary of size $s$ it is convenient to start a map at the labels $[s]$ and end it at the actual vertices. Relabeling acts on the left and vertex maps on the right.
+Assume for the moment that complete comparisons are available among the children, including comparisons of each child with itself. We want to extract exactly what these answers say on the boundaries. For a particular boundary of size $s$ it is convenient to start a map at the labels $\{1,\ldots,s\}$ and end it at the actual vertices. Relabeling acts on the left and vertex maps on the right.
 
 % PP Pseudo-Proofs/3_labels/1_rows.md#3_labels/1_rows::def::row
 \begin{definition}\label{def:row}
-A \emph{row} on $U$ consists of a color, a group $\Theta\Le S_s$ given by generators, and a bijection $x:[s]\to U$. Its value is the color together with the set of maps
+A \emph{row} on $U$ consists of a color, a group $\Theta\Le S_s$ given by generators, and a bijection $x:\{1,\ldots,s\}\to U$. Its value is the color together with the set of maps
 \begin{equation}\label{eq:row}
                      \Theta x=\{\theta x:\theta\in\Theta\}.
 \end{equation}
@@ -28,7 +28,7 @@ For a bijection $f:U\to U'$ the transported row has the same color and set of ma
 \end{definition}
 
 % PP Pseudo-Proofs/4_pieces/1_boundaries.md#4_pieces/1_boundaries::def::type
-A child's row is colored by its \emph{type}, the isomorphism class of the marked child among all children compared. Use one reference child $C_*$ for each type $\tau$, common to both graphs. Write $U_*$ for its boundary, choose $\delta:[s]\to U_*$ and let $B_*$ be the group induced on $U_*$ by $\Aut(C_*)$. For each child $C$ of this type choose a stored isomorphism $a_C:C_*\to C$ with boundary map $\bar a_C$. Put
+A child's row is colored by its \emph{type}, the isomorphism class of the marked child among all children compared. Use one reference child $C_*$ for each type $\tau$, common to both graphs. Write $U_*$ for its boundary, choose $\delta:\{1,\ldots,s\}\to U_*$ and let $B_*$ be the group induced on $U_*$ by $\Aut(C_*)$. For each child $C$ of this type choose a stored isomorphism $a_C:C_*\to C$ with boundary map $\bar a_C$. Put
 \begin{equation}\label{eq:coordinates}
               \Theta_\tau=\delta B_*\delta^{-1},\qquad
               x_C=\delta\bar a_C,\qquad
@@ -166,4 +166,4 @@ Apply Proposition~\ref{prop:trials} and Lemma~\ref{lem:align}, and solve \eqref{
 It remains to match the connected components. Equal multiplicities of the root types give a witness by pairing components and using the stored maps. On each graph separately take generators within the components and exchanges of isomorphic components, extending these permutations by the identity elsewhere. The exchanges can be obtained from one isomorphism and its inverse as in Proposition~\ref{prop:recover}. They realize all permutations of components of the same type, and the component groups generate the kernel. Compress the generators on each graph separately to at most $(n+1)^2$ permutations, as in Section~\ref{sec:permutation}. This gives both automorphism groups whether or not the multiplicities agree. In particular unequal input orders cause no loss of either answer. With no components take the trivial group and use the empty map when both inputs are empty.
 \end{proof}
 
-The sum in \eqref{eq:assembly} reflects the fact that the same boundary answers serve every trial. The number of children over a boundary still enters the size of a list. We turn to the question of keeping it out of the parameter factor $F(b)$.
+The same boundary answers serve every trial. Thus if the number of trials and their construction cost both increase by a factor $2^{O(\alpha)}$, only the second term in \eqref{eq:assembly} acquires that factor. The number of children over a boundary still enters the size of a list. We turn to the question of keeping it out of the parameter factor $F(b)$.

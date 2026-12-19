@@ -8,7 +8,7 @@ The group on labels can be read from the row itself. If $C=\Theta x$, then
 \begin{equation*}
                          \{uv^{-1}:u,v\in C\}=\Theta.
 \end{equation*}
-Composing every map in $C$ on the right by the same bijection leaves all these products unchanged. Thus equality of the actual subgroups on $[b]$ is necessary. Knowing the conjugacy class alone would forget which labels can be permuted.
+Composing every map in $C$ on the right by the same bijection leaves all these products unchanged. Thus equality of the actual subgroups on $\{1,\ldots,b\}$ is necessary. Knowing the conjugacy class alone would forget which labels can be permuted.
 
 % PP Pseudo-Proofs/3_labels/1_rows.md#3_labels/1_rows::lem::batches
 \begin{lemma}\label{lem:batches}
@@ -17,7 +17,7 @@ It suffices to compare sets of distinct rows with one color and one group $\Thet
 \begin{proof}
 Group the rows on both sides by color and subgroup. Test equality of subgroups by membership of the generators in both directions. For the same subgroup, $\Theta x=\Theta y$ if and only if $xy^{-1}\in\Theta$. Combine equal rows by adding their multiplicities in binary, discard zero totals and include the remaining totals as fixed colors. Rows of one resulting color and group form a batch.
 
-The argument above shows that every solution must pair the corresponding batches. A missing batch or different cardinalities reject the comparison. Conversely, a map carrying every batch onto its counterpart preserves all rows with the prescribed multiplicities. Identify the point sets with $[b]$ using any two fixed coordinates. Intersect the complete answers to the batch problems inside $S_b$ by Proposition~\ref{prop:explicit} with $t=\max(5,b)$, and restore the point coordinates. All preparations are polynomial in the written input and there are at most as many intersections as rows. If both lists are empty every bijection is allowed. For $b\Le1$ use the unique bijection directly.
+The argument above shows that every solution must pair the corresponding batches. A missing batch or different cardinalities reject the comparison. Conversely, a map carrying every batch onto its counterpart preserves all rows with the prescribed multiplicities. Identify the point sets with $\{1,\ldots,b\}$ using any two fixed coordinates. Intersect the complete answers to the batch problems inside $S_b$ by Proposition~\ref{prop:explicit} with $t=\max(5,b)$, and restore the point coordinates. All preparations are polynomial in the written input and there are at most as many intersections as rows. If both lists are empty every bijection is allowed. For $b\Le1$ use the unique bijection directly.
 \end{proof}
 
 \subsection{Two preliminary estimates}\label{sec:preliminary}
@@ -35,11 +35,11 @@ Let $k_0$ be the largest orbit size of any one of the groups on the labels and $
 in particular at most $2^{O(b+1)}N^{O(1)}$.
 \end{proposition}
 \begin{proof}
-Apply the cited algorithm on the inverted rows of one batch on each side. Its orbit parameter is measured in $\Theta$, so the two calls cost $2^{O(k_0)}N^{O(1)}$. Let $\lambda:U\to[b]$ and $\lambda':U'\to[b]$ belong to the returned cosets. Compare the two labeled objects by membership as in Lemma~\ref{lem:batches}. Isomorphic batches have equal labeled objects by the invariance of the canonical labeling coset. Equality in turn gives the witness $\lambda(\lambda')^{-1}$, and the group in the first coset gives the full automorphism group on $U$.
+Apply the cited algorithm on the inverted rows of one batch on each side. Its orbit parameter is measured in $\Theta$, so the two calls cost $2^{O(k_0)}N^{O(1)}$. Let $\lambda:U\to\{1,\ldots,b\}$ and $\lambda':U'\to\{1,\ldots,b\}$ belong to the returned cosets. Compare the two labeled objects by membership as in Lemma~\ref{lem:batches}. Isomorphic batches have equal labeled objects by the invariance of the canonical labeling coset. Equality in turn gives the witness $\lambda(\lambda')^{-1}$, and the group in the first coset gives the full automorphism group on $U$.
 
-For the other bound use common coordinates on both point sets. In a batch of size $s$ denote the representatives by $x_i$ and $y_j$. Let $S_b\times S_s$ act on $[s]$ through the second factor. The entry for $i,j$ is
+For the other bound use common coordinates on both point sets. In a batch of size $s$ denote the representatives by $x_i$ and $y_j$. Let $S_b\times S_s$ act on $\{1,\ldots,s\}$ through the second factor. The entry for $i,j$ is
 \begin{equation}\label{eq:row-table}
-              \{(f,\sigma): f\in x_i^{-1}\Theta y_j,\ i^\sigma=j\}.
+              T_{ij}=\{(f,\sigma): f\in x_i^{-1}\Theta y_j,\ i^\sigma=j\}.
 \end{equation}
 The first condition is precisely $\Theta x_i f=\Theta y_j$. Its solutions form a coset of $x_i^{-1}\Theta x_i$. In the rectangle condition the two intermediate representatives cancel, since
 \begin{equation*}

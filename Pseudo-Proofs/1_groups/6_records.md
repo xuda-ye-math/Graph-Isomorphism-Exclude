@@ -40,7 +40,7 @@ If $\Pi\le S_v$ belongs to $\widehat\Gamma_t$, the complete transporter of two s
 
 **Proof.**
 
-Let $L$ be the maximum written length on either side, or zero for two empty sets. In the domain $[L]\times\Omega$ encode $(x_1,\ldots,x_j)$ by $\{(i,x_i):1\le i\le j\}$. The action fixes positions and moves letters. This code is injective and equivariant, including the empty tuple. Apply [lists](#1_groups/6_records::cor::lists) to the indicator rows. The number of coordinates is $L|\Omega|$ and no domain of all tuples is formed. $\blacksquare$
+Let $L$ be the maximum written length on either side, or zero for two empty sets. In the domain $\{1,\ldots,L\}\times\Omega$ encode $(x_1,\ldots,x_j)$ by $\{(i,x_i):1\le i\le j\}$. The action fixes positions and moves letters. This code is injective and equivariant, including the empty tuple. Apply [lists](#1_groups/6_records::cor::lists) to the indicator rows. The number of coordinates is $L|\Omega|$ and no domain of all tuples is formed. $\blacksquare$
 
 ---
 

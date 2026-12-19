@@ -49,11 +49,11 @@ Here the second argument of $\mathcal A$ is an actual target boundary. The candi
 
 1. **Construction.** By [calculus](../1_groups/2_algorithms.md#1_groups/2_algorithms::prop::calculus) the first condition gives an empty answer or $\Pi_U s$, where $\Pi_U$ stabilizes $U$ as a set and $U^s=V$. In the latter case the induced family on $U$ consists of the restrictions of $\Pi_U$ followed by $(sf)|_U$. Impose the second condition by [restriction](../1_groups/2_algorithms.md#1_groups/2_algorithms::lem::restriction) and remove the final $f$ to obtain the entry in $\Pi$. This gives a coset or the empty set and retains every element of $\Pi_U$ fixing $U$ pointwise in the entry subgroup when nonempty.
 
-2. **Compatibility.** Suppose $g\in T_{UV}$, $h\in T_{WV}$ and $k\in T_{WY}$. The three restricted arrows for $gf,hf,kf$ take the lists over $U,W,W$ to the lists over $V^f,V^f,Y^f$, respectively. The middle one can be inverted. Thus the restriction of
+2. **Compatibility.** Suppose $g\in T_{UV}$, $h_1\in T_{WV}$ and $k\in T_{WY}$. The three restricted arrows for $gf,h_1f,kf$ take the lists over $U,W,W$ to the lists over $V^f,V^f,Y^f$, respectively. The middle one can be inverted. Thus the restriction of
    $$
-                       (gf)(hf)^{-1}(kf)=gh^{-1}kf
+                       (gf)(h_1f)^{-1}(kf)=gh_1^{-1}kf
    $$
-   transports $\mathcal B_U$ to $\mathcal B_{Y^f}$. Also $U^{gh^{-1}k}=Y$. Hence $gh^{-1}k\in T_{UY}$. This proves the rectangle law even when some boundaries overlap.
+   transports $\mathcal B_U$ to $\mathcal B_{Y^f}$. Also $U^{gh_1^{-1}k}=Y$. Hence $gh_1^{-1}k\in T_{UY}$. This proves the rectangle law even when some boundaries overlap.
 
 3. **Equivalence.** Solve by [explicit](../1_groups/2_algorithms.md#1_groups/2_algorithms::prop::explicit) in the group $\Pi$ of this trial. A solution gives one $gf$ passing every boundary test. Distinct source boundaries have distinct target boundaries. The child matchings of [lists](1_boundaries.md#4_pieces/1_boundaries::prop::lists) thus combine, and [separate](1_boundaries.md#4_pieces/1_boundaries::lem::separate) gives an extension. Conversely an extension necessarily carries each child collection to the corresponding one and satisfies every row. The number of boundary names and entries is polynomial in the explicit data. This proves the cost by [accounting](../1_groups/2_algorithms.md#1_groups/2_algorithms::lem::accounting). $\blacksquare$
 

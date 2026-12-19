@@ -92,17 +92,17 @@ If both closures contain all vertices, we can obtain the exact answer by checkin
 
 % PP Pseudo-Proofs/2_closure/2_action.md#2_closure/2_action::cor::anchors
 \begin{corollary}\label{cor:roots}
-For $t\Ge5$ suppose $G$ admits a tuple of $k$ distinct vertices whose ordinary $t$-closure is the entire graph. The set $\Iso(G,H)$ can be computed with bit complexity
+For $t\Ge5$ suppose $G$ admits a tuple of $\kappa$ distinct vertices whose ordinary $t$-closure is the entire graph. The set $\Iso(G,H)$ can be computed with bit complexity
 \begin{equation*}
-                   2^{O(\log^2(t+2)+k\log(n+2))}(n+2)^{O(1)}.
+                   2^{O(\log^2(t+2)+\kappa\log(n+2))}(n+2)^{O(1)}.
 \end{equation*}
 If both graphs admit such tuples, both automorphism groups can be returned within this bound even on a negative instance.
 \end{corollary}
 \begin{proof}
-Find one such tuple in $G$ by exhaustive search. Try every ordered image tuple of distinct vertices in $H$. Give Proposition~\ref{prop:closure} the unique map from the first tuple to the second. Discard a failed trial or an incomplete target closure. Otherwise test the original relations on all vertices, as above. Every isomorphism sends the fixed tuple to one of the tuples tried. Thus the union is exact, and \eqref{eq:merge} gives a single answer when the union is nonempty. The two tuple searches each require at most $(n+1)^k$ trials. Self-comparisons give the last assertion.
+Find one such tuple in $G$ by exhaustive search. Try every ordered image tuple of distinct vertices in $H$. Give Proposition~\ref{prop:closure} the unique map from the first tuple to the second. Discard a failed trial or an incomplete target closure. Otherwise test the original relations on all vertices, as above. Every isomorphism sends the fixed tuple to one of the tuples tried. Thus the union is exact, and \eqref{eq:merge} gives a single answer when the union is nonempty. The two tuple searches each require at most $(n+1)^\kappa$ trials. Self-comparisons give the last assertion.
 \end{proof}
 
-In a star with $s>t$ leaves, even after individualizing the center and $k<s-t$ leaves, the remaining leaves form a single class too large to split. Here a single vertex, the center, suffices as a core. For a general proper closure even a genuine isomorphism of the induced graphs can fail to extend across a component outside them. We next explain how to keep the boundaries of those components small.
+In a star with $s>t$ leaves, even after individualizing the center and $\kappa<s-t$ leaves, the remaining leaves form a single class too large to split. Here a single vertex, the center, suffices as a core. For a general proper closure even a genuine isomorphism of the induced graphs can fail to extend across a component outside them. We next explain how to keep the boundaries of those components small.
 
 \subsection{Two consequences of excluding a subdivision}\label{sec:structural}
 

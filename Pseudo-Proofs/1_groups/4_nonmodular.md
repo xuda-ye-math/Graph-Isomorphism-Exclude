@@ -44,9 +44,9 @@ The other classical groups and the exceptional Lie families have bounded rank. A
 
 **Lemma (Total cost of the original simple factors).**
 
-For a homogeneous leaf $X$ over $E$ reached from a simple summand in coprime characteristic, with $m=\dim_E X$, one has
+For a homogeneous leaf $X$ over $E$ reached from a simple summand in coprime characteristic, with $\delta=\dim_E X$, one has
 $$
-                         \Sigma=\sum_\nu\log\mu(T_\nu)\le 2C\log m.
+                         \Sigma=\sum_\nu\log\mu(T_\nu)\le 2C\log \delta.
 $$
 Here $\nu$ counts every original simple factor once, before taking the fourth tensor power, and $C$ is the constant in [index](#1_groups/4_nonmodular::lem::index).
 
@@ -62,7 +62,7 @@ All these dimensions survive reduction and extension of the residue field to $\o
 
 Each $T_\nu$ is a section of a subgroup of $\Gamma$, so its order is prime to $p$. By [tensor](3_slots.md#1_groups/3_slots::prop::tensor) its projective action on the factor of dimension $e_\nu$ is faithful. Conjugation $B\mapsto A^{-1}BA$ by any matrix lift $A$ is independent of scalars and faithful on the full endomorphism algebra. After extending scalars it has a nontrivial simple constituent, so $D_0(T_\nu)\le e_\nu^2$. Now [index](#1_groups/4_nonmodular::lem::index) gives
 $$
-               \Sigma\le 2C\sum_\nu\log e_\nu\le 2C\log m.
+               \Sigma\le 2C\sum_\nu\log e_\nu\le 2C\log \delta.
 $$
 Only dimensions were used. No change-of-characteristic calculation is required by the algorithm. $\blacksquare$
 
@@ -76,7 +76,7 @@ Consider a homogeneous leaf reached by splitting a simple summand of [linear](#1
 $$
          \pi_\alpha:(F\otimes_E X)^{\otimes4}\longrightarrow W_\alpha
 $$
-with zero intersection of the kernels. The group acts on the labels, of which there are $(m+2)^{O(1)}$, with genuine transitions $D_{\alpha,g}:W_\alpha\to W_{\alpha^g}$ satisfying
+with zero intersection of the kernels. The group acts on the labels, of which there are $(\delta+2)^{O(1)}$, with genuine transitions $D_{\alpha,g}:W_\alpha\to W_{\alpha^g}$ satisfying
 $$
       \pi_\alpha D_{\alpha,g}=\rho(g)^{\otimes4}\pi_{\alpha^g},\qquad
       D_{\alpha,g}D_{\alpha^g,h}=D_{\alpha,gh}.
@@ -89,21 +89,21 @@ The leaf is absolutely simple. Every simple section of $Y$ embeds in $S_t$ by [s
 
 For each simple slot its stabilizer induces a group between the inner and full automorphisms. Indeed conjugation by its own factor supplies the inner group. An element centralizing the projective factor changes the lifts by a character, trivial on a perfect group. Its slot matrix then centralizes their span and is scalar.
 
-Use the fourth-power projections and their refinement in [YCLCoordinates](../references.md#references::ref::YCLCoordinates). On each active elementary factor of exponent $r$ use the permuted joint eigenlines of the commuting tensor operators. They are defined over an extension of degree $r$, which divides $d_i$ for the layer. The common extension of degree the least common multiple of these exponents therefore has degree at most $m$ over $E$.
+Use the fourth-power projections and their refinement in [YCLCoordinates](../references.md#references::ref::YCLCoordinates). On each active elementary factor of exponent $r$ use the permuted joint eigenlines of the commuting tensor operators. They are defined over an extension of degree $r$, which divides $d_\ell$ for the layer. The common extension of degree the least common multiple of these exponents therefore has degree at most $\delta$ over $E$.
 
 For $T_\nu\simeq A_j$ with $j\ge7$ we need to count the possible distinguished sets of letters. Among the successful sizes in the dual line construction of [YCLSlots](../references.md#references::ref::YCLSlots), choose $s_\nu$ minimizing $2^s\binom{j}{s}$. The full bound there gives
 $$
        2^{s_\nu}\binom{j}{s_\nu}\le e_\nu^{32},\qquad
        \binom{j}{s_\nu}^{4}\le e_\nu^{128}.
 $$
-Use the same family of subsets on all four copies, transporting it to like factors by the chosen identifications. The second bound counts the ordered quadruples of subsets. Since the product of the alternating factor dimensions is at most $m$, their combined contribution is at most $m^{128}$. The elementary abelian layers contribute at most $\prod_i d_i^4\le m^4$ labels. Using the identity on all remaining factors gives at most $m^{132}$ labels in total.
+Use the same family of subsets on all four copies, transporting it to like factors by the chosen identifications. The second bound counts the ordered quadruples of subsets. Since the product of the alternating factor dimensions is at most $\delta$, their combined contribution is at most $\delta^{128}$. The elementary abelian layers contribute at most $\prod_\ell d_\ell^4\le \delta^4$ labels. Using the identity on all remaining factors gives at most $\delta^{132}$ labels in total.
 
 On each remaining type the refinement either keeps the fourth power or replaces it by a separating family of one-dimensional quotients. For an absolute constant $C'$ the extra factor in the label count is at most
 $$
        \prod_{\nu\ \mathrm{refined}}(e_\nu+2)^{C'}
-       \le \prod_{\nu\ \mathrm{refined}}e_\nu^{2C'}\le m^{2C'},
+       \le \prod_{\nu\ \mathrm{refined}}e_\nu^{2C'}\le \delta^{2C'},
 $$
-since $e_\nu\ge2$. Each target has dimension at most $m^4$, so the total dimension and the number of ordered label pairs are polynomial in $m$.
+since $e_\nu\ge2$. Each target has dimension at most $\delta^4$, so the total dimension and the number of ordered label pairs are polynomial in $\delta$.
 
 Keep even the labels whose output is zero. The kernels move equivariantly. Each local injection into a direct sum has a retraction. Tensoring the retractions and distributing over the sums proves joint injectivity. For a section $s_\alpha$ of $\pi_\alpha$ put
 $$
@@ -118,32 +118,32 @@ $$
 $$
 Use the given generator maps to these permutation presentations. For $a,b\in A_\alpha$ the right cosets $A_\alpha^1 a,A_\alpha^1 b$ agree exactly when $ab^{-1}\in P_\alpha^1$. The cover supplies this membership test, so orbit traversal in the actual image gives all representatives and Schreier generators of $A_\alpha^1$. Lift those generators and include the full kernel of $\theta$. This does not require an arbitrary subgroup intersection in the ambient group.
 
-The preimage retains all relations imposed by the actual group. The local data have length $(\mathfrak q_t N)^{O(1)}$ and the construction takes $2^{O(\log(m+2)+\Sigma)}(\mathfrak q_t N)^{O(1)}$ bit operations.
+The preimage retains all relations imposed by the actual group. The local data have length $(\mathfrak q_t N)^{O(1)}$ and the construction takes $2^{O(\log(\delta+2)+\Sigma)}(\mathfrak q_t N)^{O(1)}$ bit operations.
 
 Every original simple factor $T_\nu$ is a section of $\Gamma$. Its order is prime to $p$. A large classical group in defining characteristic $p$ contains the nontrivial elementary abelian $p$-subgroup in the proof of [index](#1_groups/4_nonmodular::lem::index). Hence the large classical case in characteristic $p$ cannot occur in the refinement of [YCLCoordinates](../references.md#references::ref::YCLCoordinates).
 
 Use the following cutoff for the number of positions and the corresponding threshold for a light position,
 $$
-         u_\star=129\lceil\log(m+2)\rceil,\qquad
+         u_\star=129\lceil\log(\delta+2)\rceil,\qquad
          \lambda_\star=\lceil\log(u_\star+2)\rceil.
 $$
 Let $c_\nu$ count the letters in the union of the four distinguished sets at an alternating factor. Then
 $$
-          \sum_\nu c_\nu\le4\sum_\nu s_\nu\le128\log m,
+          \sum_\nu c_\nu\le4\sum_\nu s_\nu\le128\log \delta,
 $$
-where both sums run over these factors. The cover fixes individually the names of the $l$ factors with $c_\nu+2\ge\lambda_\star$. Since $l\le\log m$, for $l>0$ this costs at most
+where both sums run over these factors. The cover fixes individually the names of the $l$ factors with $c_\nu+2\ge\lambda_\star$. Since $l\le\log \delta$, for $l>0$ this costs at most
 $$
       \log(l!)\le l\log l\le l\lambda_\star
-         \le128\log m+2l
+         \le128\log \delta+2l
 $$
 in log index. For $l=0$ there is no cost. At each fixed factor the further restriction has bounded index by [YCLCoordinates](../references.md#references::ref::YCLCoordinates) and the retained letters have weight one. Each other alternating factor with $j\ge7$ contributes one position of weight $c_\nu+2<\lambda_\star$.
 
-Every other simple factor retained with its whole fourth power now satisfies $\log|T_\nu|=O(\log\mu(T_\nu))$. The cover restricts its local group to the identity at index at most $|\operatorname{Aut}(T_\nu)|\le |T_\nu|^2$. A position of weight one still records permutations of like factors. There are at most $128\log m$ individual letters and at most $\log m$ other positions. Thus at most $u_\star$ positions occur, all light.
+Every other simple factor retained with its whole fourth power now satisfies $\log|T_\nu|=O(\log\mu(T_\nu))$. The cover restricts its local group to the identity at index at most $|\operatorname{Aut}(T_\nu)|\le |T_\nu|^2$. A position of weight one still records permutations of like factors. There are at most $128\log \delta$ individual letters and at most $\log \delta$ other positions. Thus at most $u_\star$ positions occur, all light.
 
 The bounds of [YCLCoordinates](../references.md#references::ref::YCLCoordinates) for their total weight $W$ and the index give
 $$
            \log[A_\alpha:A_\alpha^1]+W+u_\star
-           =O(\log(m+2)+\Sigma)=O(\log(m+2)).
+           =O(\log(\delta+2)+\Sigma)=O(\log(\delta+2)).
 $$
 The last equality uses [weight](#1_groups/4_nonmodular::lem::weight) on the original factors with multiplicity before taking the fourth power. It includes factors projected onto lines.
 
@@ -152,9 +152,9 @@ For a coset $A_\alpha^1 a$ move the target line back by $a^{-1}$. Apply the ligh
 The total cost of the comparisons is bounded by
 $$
         [A_\alpha:A_\alpha^1]\,2^{O(W+u_\star)}(\mathfrak q_t N)^{O(1)}
-        =(m+2)^{O(1)}(\mathfrak q_t N)^{O(1)}.
+        =(\delta+2)^{O(1)}(\mathfrak q_t N)^{O(1)}.
 $$
-Since $m\le N$, this and the construction cost give the claim without assuming a permutation source for the module. $\blacksquare$
+Since $\delta\le N$, this and the construction cost give the claim without assuming a permutation source for the module. $\blacksquare$
 
 ---
 
@@ -172,9 +172,9 @@ $$
 $$
 The second rule is a homomorphism. The elements taking $w$ to $w'$ are exactly the fiber $\chi^{-1}(\lambda)$ followed by $f$. This is the scalar preimage problem of [YCLSlots](../references.md#references::ref::YCLSlots).
 
-Let $\Lambda=\operatorname{lcm}(1,\ldots,v)$, with empty value one. All permutations on $v$ points have order dividing $\Lambda$. Reject if $\lambda^\Lambda\ne1$.
+Let $\Lambda_v=\operatorname{lcm}(1,\ldots,v)$, with empty value one. All permutations on $v$ points have order dividing $\Lambda_v$. Reject if $\lambda^{\Lambda_v}\ne1$.
 
-For every exact prime power $q^a$ in $\Lambda$, raise both sides of $\chi(l)=\lambda$ to $\Lambda/q^a$. The image now acts by multiplication on an orbit of $1$ of size at most $q^a\le v$. Compute the complete answer for each such equation on this orbit, rejecting a target outside the orbit, and impose them successively. The exponents together with $\Lambda$ have greatest common divisor one, so the combined test is exact, including $\Lambda=1$. All powers have polynomial bit length and the field need not be enumerated.
+For every exact prime power $q^a$ in $\Lambda_v$, raise both sides of $\chi(l)=\lambda$ to $\Lambda_v/q^a$. The image now acts by multiplication on an orbit of $1$ of size at most $q^a\le v$. Compute the complete answer for each such equation on this orbit, rejecting a target outside the orbit, and impose them successively. The exponents together with $\Lambda_v$ have greatest common divisor one, so the combined test is exact, including $\Lambda_v=1$. All powers have polynomial bit length and the field need not be enumerated.
 
 Handle two zero vectors by returning the entire group and a single zero by rejection. For nonzero $x,y$ use [coordinate](#1_groups/4_nonmodular::lem::coordinate). Put $a_\alpha=x^{\otimes4}\pi_\alpha$ and $b_\alpha=y^{\otimes4}\pi_\alpha$. For a label pair $\alpha,\beta$ choose $h$ carrying $\alpha$ to $\beta$ by [calculus](2_algorithms.md#1_groups/2_algorithms::prop::calculus), or leave the entry empty. Seek $g=lh$ with $l\in Y_\alpha$ satisfying
 $$
@@ -184,7 +184,7 @@ For two zeros the full entry is $Y_\alpha h$ and exactly one zero gives an empty
 
 Each nonempty entry is a coset since it is the stabilizer of a label and its vector followed by one match. A product of a forward, a reverse and a forward match on successive labels carries the first vector to the last by the transition law. This proves the rectangle condition. Apply [explicit](2_algorithms.md#1_groups/2_algorithms::prop::explicit) in $Y$. Joint injectivity shows that the solutions are exactly the elements with $(x\rho(g))^{\otimes4}=y^{\otimes4}$.
 
-Choose a linear functional $\ell$ with $\ell(y)=1$. Contract the last three factors to obtain $w\ell(w)^3=y$ for $w=x\rho(g)$. Thus all solutions carry the original line to the required line. Apply the scalar test a second time in the original action to the entire table answer. This removes any residual fourth root of unity and keeps precisely the required elements. The number of entries is polynomial in $m+2$ and [accounting](2_algorithms.md#1_groups/2_algorithms::lem::accounting) gives the bound. $\blacksquare$
+Choose a linear functional $\ell$ with $\ell(y)=1$. Contract the last three factors to obtain $w\ell(w)^3=y$ for $w=x\rho(g)$. Thus all solutions carry the original line to the required line. Apply the scalar test a second time in the original action to the entire table answer. This removes any residual fourth root of unity and keeps precisely the required elements. The number of entries is polynomial in $\delta+2$ and [accounting](2_algorithms.md#1_groups/2_algorithms::lem::accounting) gives the bound. $\blacksquare$
 
 ---
 
@@ -219,7 +219,7 @@ For storage we count dimensions over the prime field. At a split $e=[E':E]$ divi
 $$
           (a/z)[E':\mathbb F_p]=(e/z)\,a[E:\mathbb F_p]\le a[E:\mathbb F_p]\le u.
 $$
-At a leaf the common field of [coordinate](#1_groups/4_nonmodular::lem::coordinate) thus satisfies $[F:\mathbb F_p]\le m[E:\mathbb F_p]\le u$. We store arithmetic in a prime-field basis. A generator matrix before the fourth power uses $a^2[E:\mathbb F_p]\le u^2$ prime-field entries.
+At a leaf the common field of [coordinate](#1_groups/4_nonmodular::lem::coordinate) thus satisfies $[F:\mathbb F_p]\le \delta[E:\mathbb F_p]\le u$. We store arithmetic in a prime-field basis. A generator matrix before the fourth power uses $a^2[E:\mathbb F_p]\le u^2$ prime-field entries.
 
 All current groups are subgroups of $\Gamma$, so their orders remain prime to $p$ and [sections](2_algorithms.md#1_groups/2_algorithms::lem::sections) preserves the parameter $t$. Compress generators on the original $v$ points, evaluate their straight-line programs on the current matrices and store the restrictions in the new basis. Only compressed cosets pass back to the parent. Thus each table has at most $u^2$ entries of polynomial length in the original $N$.
 

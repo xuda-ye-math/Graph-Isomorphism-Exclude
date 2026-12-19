@@ -13,7 +13,7 @@ A component of a graph may have many maps to a reference copy. On its boundary o
 
 **Definition (A row of labelings).**
 
-Let $U$ have $b$ points. A row has a fixed color, a group $\Theta\le S_b$ on the labels, given by generators, and a bijection $x:[b]\to U$. It represents the following set of maps from labels to points
+Let $U$ have $b$ points. A row has a fixed color, a group $\Theta\le S_b$ on the labels, given by generators, and a bijection $x:\{1,\ldots,b\}\to U$. It represents the following set of maps from labels to points
 $$
                  \Theta x=\{\theta x:\theta\in\Theta\}.
 $$
@@ -35,7 +35,7 @@ $$
 $$
 Transport on the right cancels from this expression. Hence equal transported rows have the same subgroup on the actual labels, even when the input uses different generating sets. Group by color and equality of this subgroup. Test subgroup equality by membership in both directions. Within a group, $\Theta x=\Theta y$ exactly when $xy^{-1}\in\Theta$. Coalesce equal rows by adding their multiplicities and discard zero totals. Treat the total as a further fixed color.
 
-Any solution must carry each resulting set onto the corresponding set. Conversely a map doing so carries the original lists onto each other. For missing batches or different cardinalities reject. For no rows every bijection is allowed. Otherwise identify both ground sets with $[b]$ by arbitrary fixed coordinates and intersect the complete answers inside $S_b$ by [explicit](../1_groups/2_algorithms.md#1_groups/2_algorithms::prop::explicit) with parameter $\max(5,b)$. This use of the symmetric group is on the $b$ points only. Restore the coordinates. The number of batches and all membership work by [calculus](../1_groups/2_algorithms.md#1_groups/2_algorithms::prop::calculus) are polynomial in the explicit input. $\blacksquare$
+Any solution must carry each resulting set onto the corresponding set. Conversely a map doing so carries the original lists onto each other. For missing batches or different cardinalities reject. For no rows every bijection is allowed. Otherwise identify both ground sets with $\{1,\ldots,b\}$ by arbitrary fixed coordinates and intersect the complete answers inside $S_b$ by [explicit](../1_groups/2_algorithms.md#1_groups/2_algorithms::prop::explicit) with parameter $\max(5,b)$. This use of the symmetric group is on the $b$ points only. Restore the coordinates. The number of batches and all membership work by [calculus](../1_groups/2_algorithms.md#1_groups/2_algorithms::prop::calculus) are polynomial in the explicit input. $\blacksquare$
 
 ---
 
@@ -52,7 +52,7 @@ $$
 
 For each batch of [batches](#3_labels/1_rows::lem::batches), invert the row maps. The set of labeling cosets $x^{-1}\Theta$ now has one common group on labels in the sense of [Wiebking](../references.md#references::ref::Wiebking). Apply the canonical labeling algorithm there to each side. The orbit parameter in that theorem is bounded by $k_0$. Its output is a canonical labeling coset. The group on the source of such a coset is exactly the automorphism group of the batch.
 
-Choose labeling representatives $\lambda:U\to[b]$ and $\lambda':U'\to[b]$. Compare the two labeled objects, by the equality test in [batches](#3_labels/1_rows::lem::batches). Isomorphic inputs have identical labeled objects by invariance of the canonical labeling coset. Equality conversely gives $\lambda(\lambda')^{-1}$ as a witness, with the full source group just obtained. This proves the assertion by intersection. No canonization algorithm for a list with varying label groups is required. $\blacksquare$
+Choose labeling representatives $\lambda:U\to\{1,\ldots,b\}$ and $\lambda':U'\to\{1,\ldots,b\}$. Compare the two labeled objects, by the equality test in [batches](#3_labels/1_rows::lem::batches). Isomorphic inputs have identical labeled objects by invariance of the canonical labeling coset. Equality conversely gives $\lambda(\lambda')^{-1}$ as a witness, with the full source group just obtained. This proves the assertion by intersection. No canonization algorithm for a list with varying label groups is required. $\blacksquare$
 
 ---
 

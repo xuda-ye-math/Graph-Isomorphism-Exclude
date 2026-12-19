@@ -2,13 +2,13 @@
 
 Return to the groups in \eqref{eq:layer}. Suppose now that the minimal normal subgroup is a product of nonabelian simple groups,
 \begin{equation}\label{eq:product}
-                        M=\prod_{i\in I}T_i,\qquad I=[r].
+                        M=\prod_{i\in I}T_i,\qquad I=\{1,\ldots,r\}.
 \end{equation}
 The intersection $L_0=M\cap P_0$ can be proper for two quite different reasons. A coordinate may take only a few values. Even when every value is possible in every coordinate, two of the values may have to determine one another. We shall record such a dependence by a relation on letters.
 
 \subsection{Actions on letters}\label{sec:letters}
 
-For each factor $T_i$ in \eqref{eq:product} choose the domain $\Omega_i$ of Lemma~\ref{lem:letters}. Conjugation by $K$ permutes the factors by isomorphisms. Use the induced letter bijections on the disjoint union
+For each factor $T_i$ in \eqref{eq:product} choose the domain $\Omega_i=\Delta(T_i)$ of Lemma~\ref{lem:letters}. Conjugation by $K$ permutes the factors by isomorphisms. Use the induced letter bijections on the disjoint union
 \begin{equation*}
                             \Omega=\coprod_{i\in I}\Omega_i.
 \end{equation*}
@@ -46,16 +46,20 @@ With full projections we compare actions of different factors. For example, the 
 If $L_i=T_i$ for every $i$, a set of ordered pairs of letters in $\Omega$ gives a mark satisfying \eqref{eq:mark} after pullback.
 \end{lemma}
 \begin{proof}
-We first prove that $L_0$ is a product of diagonal subgroups on disjoint parts of $I$, with an isomorphism between the factors in each part. Order the indices and argue by induction on the number retained in the projection. For one index this is surjectivity. Suppose we have the asserted product on the first $a$ factors and adjoin the next factor $T$. The kernel of projecting back to the first $a$ is a subgroup of $T$ normal in $T$ by surjectivity onto $T$. If it is all of $T$, the new factor is independent and gives a new part. Otherwise the kernel is trivial. The new coordinate is therefore given by a surjective homomorphism from the preceding product of diagonal groups to $T$.
+Let $\pi_i:L_0\to T_i$ be the projection and put $N_i=\ker\pi_i$. Call distinct indices $i,j$ \emph{linked} if $N_i=N_j$. In that case the two projections identify the same quotient, so their joint image is the graph of the isomorphism $\phi_{ij}:T_i\to T_j$ given by $\phi_{ij}(\pi_i(x))=\pi_j(x)$. Otherwise $\pi_i(N_j)=T_i$, since $N_i,N_j$ are distinct maximal normal subgroups and $T_i$ is simple. The joint image is then the full product.
 
-Images of these diagonal groups are normal in $T$ and pairwise commute. At least one is nontrivial, and two nontrivial images would both be $T$, contrary to noncommutativity. Thus exactly one diagonal group maps onto $T$, and maps isomorphically by simplicity. The new coordinate joins its part. This proves the description.
+Why must a link occur? Suppose there were none. Fix $i$. Intersect the $N_j$ for $j\ne i$, starting with $L_0$. At each step the current intersection $U$ and $N_j$ are normal in $L_0$ and both project onto $T_i$. Hence
+\begin{equation*}
+          \pi_i(U\cap N_j)\supseteq\pi_i([U,N_j])=[T_i,T_i]=T_i.
+\end{equation*}
+The final intersection is supported only at $i$, so $L_0$ contains the entire factor $T_i$. This holds for every $i$, contradicting $L_0<M$.
 
-Call distinct indices $i,j$ \emph{linked} when they belong to the same part. At least one pair is linked since $L_0<M$. For every ordered linked pair the two-factor projection is the graph of an isomorphism $\phi_{ij}:T_i\to T_j$. Let $\bar\phi_{ij}:\Omega_i\to\Omega_j$ be the corresponding letter bijection and mark the union
+For each linked pair $i,j$ take the induced bijection $\bar\phi_{ij}:\Omega_i\to\Omega_j$. Mark the union in both orders
 \begin{equation}\label{eq:link}
        Z=\bigcup_{i,j\ \mathrm{linked}}
                     \{(x,x^{\bar\phi_{ij}}):x\in\Omega_i\}.
 \end{equation}
-The union uses both orders. Conjugation by an element of $P_0$ sends each two-factor projection to that on the new indices, intertwining the corresponding isomorphisms. By compatibility of the letter maps it carries the graph in \eqref{eq:link} to the graph for the new pair. Thus $P_0$ fixes $Z$.
+Conjugation by an element of $P_0$ sends each two-factor projection to that on the new indices, intertwining the corresponding isomorphisms. By compatibility of the letter maps it carries the graph in \eqref{eq:link} to the graph for the new pair. Thus $P_0$ fixes $Z$.
 
 For one linked pair $i,j$ a nonidentity element of $T_j$ alone fixes the first coordinate and moves some value of the second. It changes the graph in the block $\Omega_i\times\Omega_j$. The other blocks are disjoint and their names are fixed by $M$, so the mark moves.
 
@@ -114,11 +118,11 @@ The groups of the rows can differ and multiplicities can be given in binary. The
 \begin{proof}
 Apply Lemma~\ref{lem:batches}, which covers empty lists and $b\Le1$. In a nonempty batch of equal size start with $R=S_b$ and all bijections. Given the exact answer for the $R$-parents with $\Theta<R$, form \eqref{eq:layer} and use Corollary~\ref{cor:abelian} or~\ref{cor:nonabelian}. Proposition~\ref{prop:step} gives $J$ and the exact answer for the $J$-parents. An empty answer rules out any match. Otherwise replace $R$ by $J$. Since $\Theta\Le J<R$, at most $\lfloor\log(b!)\rfloor$ steps bring us to $\Theta$ and the original batch.
 
-Let $m$ count the input rows before batching. Adding binary multiplicities increases their bit length by at most $\lceil\log(m+1)\rceil$. Retain only the new overgroup and the answer, both compressed on $b$ points. Rebuild the parents from the original rows of the batch. There are at most $m$ records and at most $m$ copies of the mark domain, one per occupied parent.
+Let $m_0$ count the input rows before batching. Adding binary multiplicities increases their bit length by at most $\lceil\log(m_0+1)\rceil$. Retain only the new overgroup and the answer, both compressed on $b$ points. Rebuild the parents from the original rows of the batch. There are at most $m_0$ records and at most $m_0$ copies of the mark domain, one per occupied parent.
 
-Each copy and its action have length $(\mathfrak q_b N)^{O(1)}$ in the original $N$. A subgroup of $S_b$ acts on the copies, so the parameter stays $\max(5,b)$ regardless of their number or the tuple lengths. By the accounting after Lemma~\ref{lem:records}, one absolute exponent $C$ suffices for every step and every batch intersection. With at most $m$ batches the total cost is bounded by
+Each copy and its action have length $(\mathfrak q_b N)^{O(1)}$ in the original $N$. A subgroup of $S_b$ acts on the copies, so the parameter stays $\max(5,b)$ regardless of their number or the tuple lengths. By the accounting after Lemma~\ref{lem:records}, one absolute exponent $C$ suffices for every step and every batch intersection. With at most $m_0$ batches the total cost is bounded by
 \begin{equation*}
-        (m+1)(1+\log(b!))(\mathfrak q_b N)^C
+        (m_0+1)(1+\log(b!))(\mathfrak q_b N)^C
         =2^{O(\log^2(b+2))}N^{O(1)}.
 \end{equation*}
 Intersect the answers in $S_b$ as in Lemma~\ref{lem:batches}. Two self-comparisons give both automorphism groups even if no match exists.

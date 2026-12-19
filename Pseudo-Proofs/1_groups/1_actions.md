@@ -11,11 +11,11 @@ An isomorphism of a graph induces maps on the color classes of a refinement, on 
 
 **Definition (Explicit input and parameter scales).**
 
-All sets are finite, logarithms are to base two and $[b]=\{1,\ldots,b\}$, including $[0]=\varnothing$. For an integer $s\ge0$ put
+All sets are finite, logarithms are to base two and $[v]=\{0,\ldots,v-1\}$, including $[0]=\varnothing$. For an integer $s\ge0$ put
 $$
        r_s=\lceil\log(s+2)\rceil,\qquad \mathfrak q_s=2^{r_s^2}.
 $$
-We count deterministic bit operations. Let $B$ be the total bit length of the explicit input, including generators, their images, objects and multiplicities. Let $v$ be the degree of the permutation cover including fixed points and $a$ the largest auxiliary domain size or matrix dimension. Use zero for an absent domain or dimension. Let $t\ge5$ bound the composition factors as below. In a field calculation use the characteristic $p$ by value and otherwise set $p=1$. Put
+Write $S_v=\operatorname{Sym}(\{1,\ldots,v\})$. On the vertex set $[v]$ identify vertex $i$ with letter $i+1$. We count deterministic bit operations. Let $B$ be the total bit length of the explicit input, including generators, their images, objects and multiplicities. Let $v$ be the degree of the permutation cover including fixed points and $a$ the largest auxiliary domain size or matrix dimension. Use zero for an absent domain or dimension. Let $t\ge5$ bound the composition factors as below. In a field calculation use the characteristic $p$ by value and otherwise set $p=1$. Put
 $$
                     N=\max\{16,B,v,a,t,p\}.
 $$
@@ -34,9 +34,9 @@ In graph bounds the input consists of ordinary simple undirected graphs on at mo
 
 **Definition (Groups and actions).**
 
-Write $\Gamma\in\widehat\Gamma_t$ when every composition factor of $\Gamma$, including each cyclic factor of prime order, embeds in $S_t$. A presentation is a permutation group $L\le\operatorname{Sym}(\Omega)$ and $D\trianglelefteq L$, both given by generators, with $\pi:L\to \Gamma=L/D$. The promise concerns $\Gamma$. Unless a quotient is specified, the original group is given faithfully by permutations.
+Write $\Gamma\in\widehat\Gamma_t$ when every composition factor of $\Gamma$, including each cyclic factor of prime order, embeds in $S_t$. A presentation is a permutation group $L\le\operatorname{Sym}(\Omega)$ and $K\trianglelefteq L$, both given by generators, with $\pi:L\to \Gamma=L/K$. The promise concerns $\Gamma$. Unless a quotient is specified, the original group is given faithfully by permutations.
 
-Products act from left to right. For maps $f:X\to Y$ and $g:Y\to Z$, the composite $fg$ has $x^{fg}=(x^f)^g$. Linear maps act on row vectors. An action given by images of generators respects all relations and kills the denominator. An action can have a kernel even when $D=1$. In a permutation action on $I$, a string $a$ is carried to $b$ by $g$ if $a_i=b_{i^g}$ at each position. Color names stay fixed unless an action on their names is explicitly supplied.
+Products act from left to right. For maps $f:X\to Y$ and $g:Y\to Z$, the composite $fg$ has $x^{fg}=(x^f)^g$. Linear maps act on row vectors. An action given by images of generators respects all relations and kills the denominator. An action can have a kernel even when $K=1$. In a permutation action on $\Lambda$, a string $c$ is carried to $c'$ by $g$ if $c_i=c'_{i^g}$ at each position. Color names stay fixed unless an action on their names is explicitly supplied.
 
 ---
 
@@ -46,9 +46,9 @@ Products act from left to right. For maps $f:X\to Y$ and $g:Y\to Z$, the composi
 
 For objects $x,y$ in a right action of $\Gamma$, let $\Gamma_x$ be the stabilizer of $x$. If $x^z=y$, then
 $$
-       \operatorname{Trans}_\Gamma(x,y)=\{g\in \Gamma:x^g=y\}=\Gamma_x z.
+       \{g\in \Gamma:x^g=y\}=\Gamma_x z.
 $$
-A complete answer is an empty flag or a representative lift of $z$ and compressed generators for $\pi^{-1}(\Gamma_x)$ on the input cover. For a general nonempty coset $Kz$ the same rule uses $\pi^{-1}(K)$. In degree $v$ we use at most $(v+1)^2$ generators. On two different ground sets a candidate family $\Pi z$ consists of maps $hz$ with $\Pi$ acting on the source and $z$ one specified bijection to the target. All induced maps on the relevant data must be given or computable. In the absence of a prescribed bijection one may choose initial coordinates on both sets.
+A complete answer is an empty flag or a representative lift of $z$ and compressed generators for $\pi^{-1}(\Gamma_x)$ on the input cover. For a general nonempty coset $Ju$ we return a lift of $u$ and compressed generators of $\pi^{-1}(J)$. In degree $v$ we use at most $(v+1)^2$ generators. On two different ground sets a candidate family $\Pi z$ consists of maps $hz$ with $\Pi$ acting on the source and $z$ one specified bijection to the target. All induced maps on the relevant data must be given or computable. In the absence of a prescribed bijection one may choose initial coordinates on both sets.
 
 ---
 
@@ -56,12 +56,12 @@ A complete answer is an empty flag or a representative lift of $z$ and compresse
 
 **Definition (Compatible constraints).**
 
-Let $\Gamma$ act on $I$. A table has an entry $T_{ij}$ for each ordered pair. An entry is empty or a right coset in $\Gamma$ satisfying
+Let $\Gamma$ act on $\Lambda$. A table has an entry $T_{ij}$ for each ordered pair. An entry is empty or a right coset in $\Gamma$ satisfying
 $$
      g\in T_{ij}\ \Longrightarrow\ i^g=j,\qquad
      T_{ij}T_{i'j}^{-1}T_{i'j'}\subseteq T_{ij'}.
 $$
-A solution is one $g$ with $g\in T_{i,i^g}$ for all $i$. An empty set of rows imposes no conditions. For two sets of row names first pull the target back along the representative of the candidate family. An internal coset intersection is the computation of $Au\cap Bv$ inside the given $\Gamma$.
+A solution is one $g$ with $g\in T_{i,i^g}$ for all $i\in\Lambda$. An empty set of rows imposes no conditions. For two sets of row names first pull the target back along the representative of the candidate family. An internal coset intersection is the computation of $Au\cap Bv$ inside the given $\Gamma$.
 
 ---
 

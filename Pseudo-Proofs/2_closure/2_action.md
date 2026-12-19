@@ -88,9 +88,9 @@ The coset from [closure](#2_closure/2_action::thm::closure) acts on all vertices
 
 **Corollary (A measured bound from roots).**
 
-Suppose a graph on at most $n$ vertices admits $k$ distinct roots giving full $t$-closure. Against another graph we can decide isomorphism and, on success, compute the complete coset in
+Suppose a graph on at most $n$ vertices admits $\kappa$ distinct roots giving full $t$-closure. Against another graph we can decide isomorphism and, on success, compute the complete coset in
 $$
-                  2^{O(r_t^2+k\log(n+2))}(n+2)^{O(1)}
+                  2^{O(r_t^2+\kappa\log(n+2))}(n+2)^{O(1)}
 $$
 bit operations. A fixed isomorphism-invariant polynomial-time coloring may be supplied.
 

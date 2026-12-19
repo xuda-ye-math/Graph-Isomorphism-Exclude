@@ -50,7 +50,7 @@ For graphs satisfying the exclusion promise the following assertions hold.
 
 **Lemma (A common successful threshold).**
 
-Use $k=1$ in [rule](1_cores.md#5_graphs/1_cores::def::rule). For every input pair a polynomial-time search returns a common successful choice of $b,t$ without receiving any excluded order. For each common excluded order $h\ge3$ the choice satisfies
+Use $\kappa=1$ in [rule](1_cores.md#5_graphs/1_cores::def::rule). For every input pair a polynomial-time search returns a common successful choice of $b,t$ without receiving any excluded order. For each common excluded order $h\ge3$ the choice satisfies
 $$
                b=O(h),\qquad t=b^5=O(h^5),\qquad t\le32(n+1).
 $$
@@ -96,8 +96,8 @@ The exponents of $n+2$ are absolute. Original vertex and arc colors may be retai
 
 **Proof.**
 
-1. **The preliminary bound.** Use [uniform](#5_graphs/2_exclusion::lem::uniform) and the preliminary choice of $\ell$ in [pasting](../4_pieces/3_trees.md#4_pieces/3_trees::thm::pasting). We have $b=O(h)$, $r_t=O(r_h)$ and $\min\{b,r_m^2\}\le b$. Hence the parameter exponent is $O(h+1)$. This argument can use [baseline](../3_labels/1_rows.md#3_labels/1_rows::prop::baseline) for every boundary, so it makes no use of the short dual orbit or strict descent.
-2. **The square of the logarithm.** Keep the same decomposition. By [descent](../3_labels/7_descent.md#3_labels/7_descent::thm::descent) each boundary has local exponent at most $O(r_b^2)$ regardless of $m$. Take $\ell=r_b^2$ in [pasting](../4_pieces/3_trees.md#4_pieces/3_trees::thm::pasting). Now $r_b^2+r_t^2=O(r_h^2)$. Absorbing the fixed work and absolute polynomial exponents into $C,a,c$ gives the stated inequality. For $h\ge3$ we have $r_h=O(\log h)$. For $n\ge2$ fixed factors and the shift in $n+2$ can be absorbed into $n^{O(1)}$. The entire saving is in the calculation of the boundary constraints. The number of children over a single boundary is unrestricted.
+1. **The preliminary bound.** Use [uniform](#5_graphs/2_exclusion::lem::uniform) and the preliminary choice of $F(b)$ in [pasting](../4_pieces/3_trees.md#4_pieces/3_trees::thm::pasting). We have $b=O(h)$, $r_t=O(r_h)$ and $\min\{b,r_m^2\}\le b$. Hence the parameter exponent is $O(h+1)$. This argument can use [baseline](../3_labels/1_rows.md#3_labels/1_rows::prop::baseline) for every boundary, so it makes no use of the short dual orbit or strict descent.
+2. **The square of the logarithm.** Keep the same decomposition. By [descent](../3_labels/7_descent.md#3_labels/7_descent::thm::descent) each boundary has local exponent at most $O(r_b^2)$ regardless of $m$. Take $F(b)=\mathfrak q_b^{O(1)}$ in [pasting](../4_pieces/3_trees.md#4_pieces/3_trees::thm::pasting). Now $r_b^2+r_t^2=O(r_h^2)$. Absorbing the fixed work and absolute polynomial exponents into $C,a,c$ gives the stated inequality. For $h\ge3$ we have $r_h=O(\log h)$. For $n\ge2$ fixed factors and the shift in $n+2$ can be absorbed into $n^{O(1)}$. The entire saving is in the calculation of the boundary constraints. The number of children over a single boundary is unrestricted.
 
 For graphs of different orders we still perform both self-comparisons. A graph with no vertices has the trivial group, and two such graphs have the unique empty isomorphism. The construction ignores optional colors when selecting the cores. Every genuine colored isomorphism still preserves the selection, and the actual color constraints are imposed by [align](../4_pieces/2_pasting.md#4_pieces/2_pasting::lem::align) in all pieces. The promise is used for the cost estimate. A failed structural test discards only the current pair of trees. $\blacksquare$
 

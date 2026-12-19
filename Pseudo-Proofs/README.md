@@ -44,12 +44,20 @@ Four examples illustrate the method. [Paths on one boundary](4_pieces/2_pasting.
 | Symbol | Meaning |
 |:--|:--|
 | $G,H,\sigma$ | The two graphs and an isomorphism $\sigma:V(G)\to V(H)$ when one exists. |
-| $n,h,b,t$ | Graph order bound, excluded clique order, boundary size bound and group parameter. |
+| $n,h,T(n,h)$ | Order bound per graph, excluded clique order and worst bit cost. A graph of order $v$ uses $[v]=\{0,\ldots,v-1\}$. |
+| $b,t,\kappa$ | Boundary size bound, group parameter and maximum seed tuple length. |
+| $L/K,\pi$ | Permutation quotient and projection. The letters of $S_v$ run from $1$ to $v$, with vertex $i$ corresponding to letter $i+1$. |
+| $\Lambda,T_{ij}$ | Index set and entries of a compatible table. |
 | $N,r_s,\mathfrak q_s$ | [Explicit size](1_groups/1_actions.md#1_groups/1_actions::def::size), $\lceil\log(s+2)\rceil$, $2^{r_s^2}$. Logarithms are binary. |
 | $\Gamma,\widehat\Gamma_t$ | An acting group and its [composition-factor class](1_groups/1_actions.md#1_groups/1_actions::def::action), including cyclic factors. |
 | $\Pi z,\Pi f$ | [Candidate maps](1_groups/1_actions.md#1_groups/1_actions::def::answer) with $\Pi$ acting on the source. Products act from left to right. |
 | $\Theta x,Rx$ | A [row](3_labels/1_rows.md#3_labels/1_rows::def::row) from the labels to the points and its [parent](3_labels/2_parents.md#3_labels/2_parents::def::parent) for $\Theta\le R$. |
 | $P_0,L_0$ | The [supplement](3_labels/5_abelian.md#3_labels/5_abelian::def::quotient) in $K$ and its intersection with the chief factor $M$. |
+| $\mu(T),\Delta(T)$ | Minimum proper subgroup index and letter domain of a nonabelian simple group $T$. |
+| $F(b)$ | Parameter factor for comparing two boundary lists on at most $b$ points. |
+| $V,u,X,\delta$ | Simple module of dimension $u$ over $\mathbb F_p$ and a homogeneous leaf of dimension $\delta$ over $E$. |
+| $M_\ell,T_\nu,\Sigma$ | Chief layer, individual nonabelian simple factor and sum $\sum_\nu\log\mu(T_\nu)$, counting occurrences. |
+| $\mathcal L,\lambda$ | Orbit of nonzero linear forms and a member of that orbit. |
 | $(G,S),D,U_Z$ | A [piece](4_pieces/1_boundaries.md#4_pieces/1_boundaries::def::piece) with its old boundary, its core and the attachment of a component outside the core. |
 
 ## Reading order

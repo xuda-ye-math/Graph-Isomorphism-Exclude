@@ -35,7 +35,7 @@ A diagonal class is a nonempty set of all $v$ with the same $\chi_W(v,v)$. Their
 
 **Definition (A checked rule for growing cores).**
 
-Take $1\le b\le t$, $t\ge5$, and a positive integer $k$. Use the same selection rule for both input trees. It must choose a diagonal class $X$ invariantly in each remainder $W$ where called, or report failure. It must exhibit a tuple $\mathbf a$ of at most $k$ distinct vertices of $W$ such that
+Take $1\le b\le t$, $t\ge5$, and a positive integer $\kappa$. Use the same selection rule for both input trees. It must choose a diagonal class $X$ invariantly in each remainder $W$ where called, or report failure. It must exhibit a tuple $\mathbf a$ of at most $\kappa$ distinct vertices of $W$ such that
 $$
                   X\subseteq\operatorname{cl}_t(W,\chi_W,\{\mathbf a\}),
 $$
@@ -67,7 +67,7 @@ If the initial $D$ is empty, the piece is nonempty and connected, so the loop mu
 
 **Proposition (Only the last tuple needs images).**
 
-On successful trees, given the expansion records, there is a covering list of at most $(n+2)^k$ trials for each pair. It can be computed in $2^{O(r_t^2+k\log(n+2))}(n+2)^{O(1)}$ bit operations. If no expansion occurred, at most one trial is needed.
+On successful trees, given the expansion records, there is a covering list of at most $(n+2)^\kappa$ trials for each pair. It can be computed in $2^{O(r_t^2+\kappa\log(n+2))}(n+2)^{O(1)}$ bit operations. If no expansion occurred, at most one trial is needed.
 
 **Proof.**
 

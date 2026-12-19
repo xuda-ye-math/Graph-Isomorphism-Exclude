@@ -42,7 +42,7 @@ Conversely the child maps agree wherever they overlap because all overlaps lie i
 
 **Definition (Type and boundary row).**
 
-Suppose complete comparisons of all the children under consideration, including self comparisons, are available. Type means marked isomorphism class in this collection. For a type $\tau$ choose one reference child $C_*$ with boundary $U_*$, size $s=|U_*|$, a bijection $\delta:[s]\to U_*$ and the image $B_*$ of $\operatorname{Aut}(C_*)$ on $U_*$. Define
+Suppose complete comparisons of all the children under consideration, including self comparisons, are available. Type means marked isomorphism class in this collection. For a type $\tau$ choose one reference child $C_*$ with boundary $U_*$, size $s=|U_*|$, a bijection $\delta:\{1,\ldots,s\}\to U_*$ and the image $B_*$ of $\operatorname{Aut}(C_*)$ on $U_*$. Define
 $$
                \Theta_\tau=\delta B_* \delta^{-1}\le S_s .
 $$

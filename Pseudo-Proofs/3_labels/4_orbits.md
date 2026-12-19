@@ -25,29 +25,29 @@ Also $p\le b$ and $u\le\log(b!)$, since $p^u$ divides $|R|$.
 
 **Lemma (One tensor line).**
 
-Follow one path of [split](../1_groups/3_slots.md#1_groups/3_slots::lem::split) from $V$ to a homogeneous leaf $X$ of dimension $m$ over $E$ for $Y\le R$. In $(\mathfrak q_b N)^{O(1)}$ time one can find an $E$-line in $X^*$ whose $Y$-orbit has size $\mathfrak q_b^{O(1)}$.
+Follow one path of [split](../1_groups/3_slots.md#1_groups/3_slots::lem::split) from $V$ to a homogeneous leaf $X$ of dimension $\delta$ over $E$ for $Y\le R$. In $(\mathfrak q_b N)^{O(1)}$ time one can find an $E$-line in $X^*$ whose $Y$-orbit has size $\mathfrak q_b^{O(1)}$.
 
 **Proof.**
 
-If $m=1$ take the whole dual. Otherwise use [tensor](../1_groups/3_slots.md#1_groups/3_slots::prop::tensor) and fix all the nonabelian slot names. The cost in index is at most $\lfloor\log m\rfloor!$ since each slot has dimension at least two. The resulting subgroup acts projectively on the separate factors. Each choice of one line in each dual factor gives a line of pure tensors. We bound the number of possible images of the separate choices.
+If $\delta=1$ take the whole dual. Otherwise use [tensor](../1_groups/3_slots.md#1_groups/3_slots::prop::tensor) and fix all the nonabelian slot names. The cost in index is at most $\lfloor\log \delta\rfloor!$ since each slot has dimension at least two. The resulting subgroup acts projectively on the separate factors. Each choice of one line in each dual factor gives a line of pure tensors. We bound the number of possible images of the separate choices.
 
 1. **An elementary abelian layer.** Its projective image has order at most
    $$
-                   |\operatorname{Aut}(M_i)|\,|M_i| .
+                   |\operatorname{Aut}(M_\ell)|\,|M_\ell| .
    $$
-   In fact the kernel of the conjugation action on $M_i$ scales each basis matrix $B_x$ by a scalar $c_x$. The relation $B_xB_y\in E^\times B_{xy}$ gives $c_xc_y=c_{xy}$. There are at most $|M_i|$ such characters, and a trivial character centralizes the entire matrix algebra, leaving only a scalar matrix. Now $|M_i|=d_i^2$ and a basis of $M_i$ has at most $\log |M_i|$ members. The logarithm of the displayed bound is $O(\log^2 d_i)$. Choose any dual line.
+   In fact the kernel of the conjugation action on $M_\ell$ scales each basis matrix $b_x$ by a scalar $c_x$. The relation $b_xb_y\in E^\times b_{xy}$ gives $c_xc_y=c_{xy}$. There are at most $|M_\ell|$ such characters, and a trivial character centralizes the entire matrix algebra, leaving only a scalar matrix. Now $|M_\ell|=d_\ell^2$ and a basis of $M_\ell$ has at most $\log |M_\ell|$ members. The logarithm of the displayed bound is $O(\log^2 d_\ell)$. Choose any dual line.
 
-2. **A simple slot.** Its projective normalizer injects into $\operatorname{Aut}(T_v)$. Indeed a centralizing projective element gives a character on the lifts by the calculation above. Perfectness makes the character trivial, and the lifts span the full matrix algebra. Outside $T_v\simeq A_j$ with $j\ge7$, [letters](../1_groups/3_slots.md#1_groups/3_slots::lem::letters) bounds the logarithm of the orbit of any dual line by $O(\log^2\mu(T_v))$.
+2. **A simple slot.** Its projective normalizer injects into $\operatorname{Aut}(T_\nu)$. Indeed a centralizing projective element gives a character on the lifts by the calculation above. Perfectness makes the character trivial, and the lifts span the full matrix algebra. Outside $T_\nu\simeq A_j$ with $j\ge7$, [letters](../1_groups/3_slots.md#1_groups/3_slots::lem::letters) bounds the logarithm of the orbit of any dual line by $O(\log^2\mu(T_\nu))$.
 
-3. **A large alternating slot.** For $T_v\simeq A_j$, $j\ge7$, use the constructive alternating-line proposition of [YCLSlots](../references.md#references::ref::YCLSlots). Choose a dual line fixed by the alternating group off a set of $s_v\le32\log e_v$ letters. Among the sizes $s$ for which the complement is empty or has at least five letters and such a line exists, minimize $2^s\binom{j}{s}$. The cited proposition bounds the minimum by $e_v^{32}$.
+3. **A large alternating slot.** For $T_\nu\simeq A_j$, $j\ge7$, use the constructive alternating-line proposition of [YCLSlots](../references.md#references::ref::YCLSlots). Choose a dual line fixed by the alternating group off a set of $s_\nu\le32\log e_\nu$ letters. Among the sizes $s$ for which the complement is empty or has at least five letters and such a line exists, minimize $2^s\binom{j}{s}$. The cited proposition bounds the minimum by $e_\nu^{32}$.
 
-   Its orbit under the inner alternating action has size at most $j^{s_v}$. The projective normalizer injects into $S_j$ and contains this inner action, so the orbit under the normalizer has size at most $2j^{s_v}$. The current slot image need only be a subgroup of the normalizer. This argument does not assume that the whole inner action occurs in that subgroup.
+   Its orbit under the inner alternating action has size at most $j^{s_\nu}$. The projective normalizer injects into $S_j$ and contains this inner action, so the orbit under the normalizer has size at most $2j^{s_\nu}$. The current slot image need only be a subgroup of the normalizer. This argument does not assume that the whole inner action occurs in that subgroup.
 
-A subgroup fixing all the selected lines fixes their tensor line. Hence the index for the slot names times the product of the orbit bounds suffices. The tensor dimensions multiply to $m$, and $j\le b$ by [letters](../1_groups/3_slots.md#1_groups/3_slots::lem::letters). The logarithm of the resulting bound is at most
+A subgroup fixing all the selected lines fixes their tensor line. Hence the index for the slot names times the product of the orbit bounds suffices. The tensor dimensions multiply to $\delta$, and $j\le b$ by [letters](../1_groups/3_slots.md#1_groups/3_slots::lem::letters). The logarithm of the resulting bound is at most
 $$
-             O\big((\log m)^2+\Sigma^2+\log(b+2)\log m\big).
+             O\big((\log \delta)^2+\Sigma^2+\log(b+2)\log \delta\big).
 $$
-Here [sourced](../1_groups/3_slots.md#1_groups/3_slots::prop::sourced) gives $\Sigma=O(\log(b+2))$ on the original leaf, and $m\le u$. This proves the claim. The construction uses the given permutation source $A/B$ and applies in modular characteristic. Only a single path of explicit matrix computations and the stated alternating-line constructions are needed. $\blacksquare$
+Here [sourced](../1_groups/3_slots.md#1_groups/3_slots::prop::sourced) gives $\Sigma=O(\log(b+2))$ on the original leaf, and $\delta\le u$. This proves the claim. The construction uses the given permutation source $A/B$ and applies in modular characteristic. Only a single path of explicit matrix computations and the stated alternating-line constructions are needed. $\blacksquare$
 
 ---
 

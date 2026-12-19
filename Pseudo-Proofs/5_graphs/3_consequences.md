@@ -38,7 +38,7 @@ The search of [uniform](2_exclusion.md#5_graphs/2_exclusion::lem::uniform) depen
 
 Use the order of [count](../4_pieces/3_trees.md#4_pieces/3_trees::lem::count). There are at most $2n^2$ pieces over both inputs, counting roots as the first level. There are at most as many lists at occurring boundaries, since each list uses a child and each child occurs in just one such list. Compare each ordered pair of lists at most once, giving at most $4n^4$ comparisons.
 
-An entry of a boundary table corresponds to an ordered pair of lists. The representative maps the second boundary name bijectively to a target name, so for a fixed trial different entries use different pairs. By [trials](1_cores.md#5_graphs/1_cores::prop::trials) each piece pair has at most $n+2$ trials for $k=1$. Thus all boundary tables together have at most $4n^4(n+2)$ entries.
+An entry of a boundary table corresponds to an ordered pair of lists. The representative maps the second boundary name bijectively to a target name, so for a fixed trial different entries use different pairs. By [trials](1_cores.md#5_graphs/1_cores::prop::trials) each piece pair has at most $n+2$ trials for $\kappa=1$. Thus all boundary tables together have at most $4n^4(n+2)$ entries.
 
 In [pasting](../4_pieces/3_trees.md#4_pieces/3_trees::thm::pasting) we have $r_t=O(r_h)$ and $r_b=O(r_h)$. The preliminary list comparison has parameter exponent $O(b+1)$ and strict descent has exponent $O(r_b^2)$. This proves the two bounds for a single search schedule. $\blacksquare$
 
@@ -109,7 +109,7 @@ Subpolynomial growth alone does not suffice for this substitution, as $h=\lceil 
 
 **Corollary (Hypergraph isomorphism by incidence rows).**
 
-Let each input have at most $n$ vertices numbered consecutively from one and at most $m$ explicitly listed hyperedge occurrences, each given as a subset of the vertices. Empty and repeated edges are allowed. A vertex bijection must carry the edge multiset onto the other one. Under unrestricted vertex bijections we can return both vertex automorphism groups by generators and a witness or an empty answer in
+Let each input have at most $n$ vertices numbered consecutively from zero and at most $m$ explicitly listed hyperedge occurrences, each given as a subset of the vertices. Empty and repeated edges are allowed. A vertex bijection must carry the edge multiset onto the other one. Under unrestricted vertex bijections we can return both vertex automorphism groups by generators and a witness or an empty answer in
 $$
                    (n+2)^{O(\log(n+2))}(m+1)^{O(1)}
 $$
@@ -117,11 +117,11 @@ bit operations.
 
 **Proof.**
 
-For an input on $v$ vertices take $J=S_v$ and $t=\max(5,v)$. Then $J\in\widehat\Gamma_t$ by [sections](../1_groups/2_algorithms.md#1_groups/2_algorithms::lem::sections). Write one incidence row for each distinct edge $E$ and let $c(E)$ be its positive multiplicity. With a common binary width on the two sides, encode the row as
+For an input with vertex set $[v]$ take $J=S_v$ and $t=\max(5,v)$. Then $J\in\widehat\Gamma_t$ by [sections](../1_groups/2_algorithms.md#1_groups/2_algorithms::lem::sections). Write one incidence row for each distinct edge $E$ and let $c(E)$ be its positive multiplicity. With a common binary width on the two sides, encode the row as
 $$
                    E\ \cup\ \{v+i:\text{bit } i\text{ of }c(E)\text{ is one}\},
 $$
-where the least significant bit has index one. The group moves the first $v$ positions and fixes all the others. Equality of the transported sets of rows is therefore equivalent to equality of the edge multisets. An empty edge has a nonempty multiplicity code, while an empty list gives no rows.
+where the least significant bit has index zero. The group moves the first $v$ positions and fixes all the others. Equality of the transported sets of rows is therefore equivalent to equality of the edge multisets. An empty edge has a nonempty multiplicity code, while an empty list gives no rows.
 
 Use [lists](../1_groups/6_records.md#1_groups/6_records::cor::lists) to compare each input with itself and obtain both vertex automorphism groups. If the vertex counts differ, report nonisomorphism. Otherwise compare the two inputs on the common vertex set, returning a witness from the resulting coset or reporting that it is empty. This includes $v=0$.
 

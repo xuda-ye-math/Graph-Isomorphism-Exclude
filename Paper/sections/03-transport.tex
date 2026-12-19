@@ -4,7 +4,7 @@ An automorphism of a graph permutes its connected components. Its effect on the 
 
 \subsection{Families of maps}\label{sec:maps}
 
-Write $[v]=\{1,\ldots,v\}$, with $[0]=\varnothing$, and put $S_v=\Sym([v])$. Permutation groups are given by generators, each written as the list of images of the points. For two copies of a set we may specify a bijection $z$ from the source to the target. For a permutation group $\Pi$ on the source, the candidate maps form the right coset $\Pi z=\{gz:g\in\Pi\}$. When the points have auxiliary data, the actions of the generators and the effect of $z$ on the auxiliary domains will be given or computed.
+Write $S_v=\Sym(\{1,\ldots,v\})$. On graph vertices we use the equivalent action on $[v]$ by identifying vertex $i$ with letter $i+1$. Permutation groups are given by generators, each written as the list of images of the points. For two copies of a set we may specify a bijection $z$ from the source to the target. For a permutation group $\Pi$ on the source, the candidate maps form the right coset $\Pi z=\{gz:g\in\Pi\}$. When the points have auxiliary data, the actions of the generators and the effect of $z$ on the auxiliary domains will be given or computed.
 
 % PP Pseudo-Proofs/1_groups/1_actions.md#1_groups/1_actions::def::answer
 \begin{definition}\label{def:answer}
@@ -13,7 +13,7 @@ The \emph{transporter} of $x$ to $y$ in $\Pi z$ consists of the maps $f\in \Pi z
 
 Indeed, any two solutions differ on the source by an element fixing $x$, as in \eqref{eq:iso}. For a second condition we can work in the group just obtained. If $f$ is the representative, to impose $u^{kf}=v$ on $k\in \Pi_x$ we transport $u$ to $v^{f^{-1}}$ in $\Pi_x$. If this gives $Jw$, the answer on the two conditions is $Jwf$. We shall use this order when we index the boundaries of both graphs by sets on the first.
 
-An acting group may itself be given as a quotient $\Gamma=L/D$, with $D\trianglelefteq L\Le S_v$. The \emph{permutation cover} is $L$ with its quotient map $\pi$ to $\Gamma$. For an answer $Ku$ in $\Gamma$ we require a lift of $u$ and generators of $\pi^{-1}(K)$. In particular the denominator $D$ survives. An auxiliary action of $\Gamma$ may have a further kernel. All of this kernel survives an ordinary transport condition in that action.
+An acting group may itself be given as a quotient $\Gamma=L/K$, with $K\trianglelefteq L\Le S_v$. The \emph{permutation cover} is $L$ with its quotient map $\pi$ to $\Gamma$. For an answer $Ju$ in $\Gamma$ we require a lift of $u$ and generators of $\pi^{-1}(J)$. In particular the denominator $K$ survives. An auxiliary action of $\Gamma$ may have a further kernel. All of this kernel survives an ordinary transport condition in that action.
 
 % PP Pseudo-Proofs/1_groups/1_actions.md#1_groups/1_actions::lem::merge
 \begin{lemma}\label{lem:merge}
@@ -32,7 +32,7 @@ We shall apply the lemma to restrictions of genuine isomorphisms. A collection o
 
 % PP Pseudo-Proofs/1_groups/1_actions.md#1_groups/1_actions::def::action
 \begin{definition}\label{def:composition}
-For $t\Ge5$ write $\Gamma\in\widehat\Gamma_t$ if every composition factor of $\Gamma$ embeds in $S_t$. This includes factors of prime order. For $\Gamma=L/D$ we check the factors of $\Gamma$, allowing arbitrary composition factors in $D$.
+For $t\Ge5$ write $\Gamma\in\widehat\Gamma_t$ if every composition factor of $\Gamma$ embeds in $S_t$. This includes factors of prime order. For $\Gamma=L/K$ we check the factors of $\Gamma$, allowing arbitrary composition factors in $K$.
 \end{definition}
 
 A composition series is a subnormal series with simple factors, and a section is a quotient of a subgroup. At each comparison we pass to a stabilizer and use the following property.
@@ -48,12 +48,12 @@ Intersect a composition series of $\Gamma$ with a subgroup. Each resulting facto
 \end{proof}
 
 % PP Pseudo-Proofs/1_groups/1_actions.md#1_groups/1_actions::def::size
-In a group calculation let $B$ be the total bit length of its explicit input. This includes the generator lists, their specified images, all objects to be matched and their multiplicities. Let $v$ be the degree of the cover, including fixed points, and let $a$ be the largest auxiliary domain size or matrix dimension. In field calculations use the characteristic $p$ by value, and otherwise put $p=1$. Our size and time conventions are
+In a group calculation let $B$ be the total bit length of its explicit input. This includes the generator lists, their specified images, all objects to be matched and their multiplicities. Let $v$ be the degree of the cover, including fixed points, and let $a$ be the largest auxiliary domain size or matrix dimension. In field calculations use the characteristic $p$ by value, and otherwise put $p=1$. For $s\Ge0$ put
 \begin{equation}\label{eq:size}
-             N=\max\{16,B,v,a,t,p\},\qquad
-             \mathfrak q_t=2^{\lceil\log(t+2)\rceil^2}.
+             N=\max\{16,B,v,a,t,p\},\quad r_s=\lceil\log(s+2)\rceil,\quad
+             \mathfrak q_s=2^{r_s^2}.
 \end{equation}
-We also use the same expression for $\mathfrak q_b$ for smaller nonnegative integers $b$. Extension fields are specified by a basis and arithmetic over the prime field. The bounds count deterministic bit operations as in \citet[Lemma~2.8]{YCL}. All polynomial exponents are absolute.
+We use $\mathfrak q_t$ for the group parameter and $\mathfrak q_b$ for a boundary of size $b$. Extension fields are specified by a basis and arithmetic over the prime field. The bounds count deterministic bit operations as in \citet[Lemma~2.8]{YCL}. All polynomial exponents are absolute.
 
 \subsection{Permutation calculations}\label{sec:permutation}
 
@@ -65,7 +65,7 @@ We also use \citet[Proposition~4.17]{YCL} for a chief series, Sylow subgroups an
 
 \subsection{Conditions on a common group element}\label{sec:tables}
 
-Suppose $\Gamma$ acts on a finite index set $I$. Matching a string $a$ with a string $b$ requires $a_i=b_{i^g}$ for every $i\in I$. Often sending $i$ to $j$ is possible only if the map within the object at $i$ obeys a further condition. The following table can retain this information even for elements having exactly the same action on $I$.
+Suppose $\Gamma$ acts on a finite index set $\Lambda$. Matching a string $c$ with a string $c'$ requires $c_i=c'_{i^g}$ for every $i\in\Lambda$. Often sending $i$ to $j$ is possible only if the map within the object at $i$ obeys a further condition. The following table can retain this information even for elements having exactly the same action on $\Lambda$.
 
 % PP Pseudo-Proofs/1_groups/1_actions.md#1_groups/1_actions::def::table
 \begin{definition}\label{def:table}
@@ -74,14 +74,14 @@ A \emph{compatible table} in $\Gamma$ has entries $T_{ij}$, each empty or a cose
      g\in T_{ij}\ \Longrightarrow\ i^g=j,\qquad
      T_{ij}T_{i'j}^{-1}T_{i'j'}\subseteq T_{ij'}.
 \end{equation}
-A solution is a $g\in \Gamma$ with $g\in T_{i,i^g}$ for all $i\in I$. The empty table admits all of $\Gamma$.
+A solution is a $g\in \Gamma$ with $g\in T_{i,i^g}$ for all $i\in\Lambda$. The empty table admits all of $\Gamma$.
 \end{definition}
 
-If $g,h,k$ solve the table, fix $i$ and put $j=i^g$, $i'=j^{h^{-1}}$ and $j'=(i')^k$. Reading the three entries in \eqref{eq:rectangle} shows that $gh^{-1}k$ satisfies the condition at $i$. Hence a nonempty solution set is a coset. For strings we keep all maps sending $i$ to $j$ if the colors agree and none otherwise. Equality of colors gives the second condition in \eqref{eq:rectangle}. Other tables may distinguish elements in the kernel of the action on $I$.
+If $g,h,k$ solve the table, fix $i$ and put $j=i^g$, $i'=j^{h^{-1}}$ and $j'=(i')^k$. Reading the three entries in \eqref{eq:rectangle} shows that $gh^{-1}k$ satisfies the condition at $i$. Hence a nonempty solution set is a coset. For strings we keep all maps sending $i$ to $j$ if the colors agree and none otherwise. Equality of colors gives the second condition in \eqref{eq:rectangle}. Other tables may distinguish elements in the kernel of the action on $\Lambda$.
 
 % PP Pseudo-Proofs/1_groups/2_algorithms.md#1_groups/2_algorithms::prop::explicit
 \begin{proposition}\label{prop:explicit}
-Let $\Gamma=L/D$ lie in $\widehat\Gamma_t$. Intersecting two subgroup cosets in $\Gamma$, solving a compatible table in $\Gamma$ and transporting strings in an explicit action of $\Gamma$ each have bit complexity
+Let $\Gamma=L/K$ lie in $\widehat\Gamma_t$. Intersecting two subgroup cosets in $\Gamma$, solving a compatible table in $\Gamma$ and transporting strings in an explicit action of $\Gamma$ each have bit complexity
 \begin{equation}\label{eq:explicit}
                 (\mathfrak q_t N)^{O(1)}=2^{O(\log^2(t+2))}N^{O(1)}.
 \end{equation}
@@ -124,9 +124,9 @@ Suppose now that a group $\Pi\Le S_v$ in $\widehat\Gamma_t$ acts on $I$, possibl
 \begin{proof}[Proof of Corollary~\ref{cor:hypergraphs}]
 On each input with $v$ vertices take $J=S_v$ and $t=\max(5,v)$. By Lemma~\ref{lem:sections} this group belongs to $\widehat\Gamma_t$. For each distinct edge $E$ with multiplicity $c(E)>0$, use the single subset
 \begin{equation*}
-              E\ \cup\ \{v+i:\text{the $i$th bit of $c(E)$ is one}\}.
+              E\ \cup\ \{v+i:\text{bit $i$ of $c(E)$ is one}\}.
 \end{equation*}
-Number the bits from one, starting with the least significant, and use the same width on both sides. The last positions are fixed, so a permutation matches the coded subsets exactly when it matches the edge multisets. An empty edge gives a nonempty subset of the fixed positions. An empty list gives no subsets.
+Number the bits from zero, starting with the least significant, and use the same width on both sides. The last positions are fixed, so a permutation matches the coded subsets exactly when it matches the edge multisets. An empty edge gives a nonempty subset of the fixed positions. An empty list gives no subsets.
 
 Compare each input with itself by Proposition~\ref{prop:subsets} to obtain generators of both vertex automorphism groups. If the vertex counts differ, report nonisomorphism. Otherwise compare the lists on the common vertex set and return a witness or report failure. This includes $v=0$. The data have size polynomial in $(n+2)(m+1)$, while $t$ depends only on $v$. Substitution in \eqref{eq:size} gives \eqref{eq:hypergraphs}.
 \end{proof}
@@ -138,12 +138,12 @@ Let $\Pi\Le S_v$ belong to $\widehat\Gamma_t$ and act on a letter set and a mark
 \end{lemma}
 \begin{proof}
 % PP Pseudo-Proofs/1_groups/6_records.md#1_groups/6_records::lem::tuples
-Discard records of multiplicity zero on each side. First compare the two sets of all tuples occurring in the remaining records. If the letter domain is $\Omega$ and the largest tuple length on either side is $l$, encode a tuple by the subset
+Discard records of multiplicity zero on each side. First compare the two sets of all tuples occurring in the remaining records. If the letter domain is $\Omega$ and the largest tuple length on either side is $L$, encode a tuple by the subset
 \begin{equation*}
                     (x_1,\ldots,x_j)\ \longmapsto\
-                    \{(i,x_i):1\Le i\Le j\}\ \subseteq [l]\times\Omega .
+                    \{(i,x_i):1\Le i\Le j\}\ \subseteq \{1,\ldots,L\}\times\Omega .
 \end{equation*}
-The positions are fixed, so the code keeps the order, repetitions and length, including length zero. Use the binary row construction, with $l=0$ if there are no tuples. A failure is final, since every match of the records must match these two sets.
+The positions are fixed, so the code keeps the order, repetitions and length, including length zero. Use the binary row construction, with $L=0$ if there are no tuples. A failure is final, since every match of the records must match these two sets.
 
 For a successful comparison let $\Pi_1 u$ be the full answer and $T,T'$ the two sets of occurring tuples. Each generator of $\Pi_1$ permutes $T$, and $u$ maps $T$ bijectively to $T'$. Compute these permutations by evaluation and lookup. We may now use the members of $T$ themselves as points. In the disjoint union of the marker domain and $T$ encode a record by $\{c\}\sqcup Z$. This also records the marker when $Z$ is empty. Under $\Pi_1 u$ the encoding is injective and respects all the given actions. A second binary row comparison gives exactly the required maps. Lemma~\ref{lem:sections} applies to $\Pi_1$, and both auxiliary domains have size polynomial in the written input.
 \end{proof}

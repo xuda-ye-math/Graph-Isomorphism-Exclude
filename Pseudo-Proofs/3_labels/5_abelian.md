@@ -52,26 +52,26 @@ If $M$ is elementary abelian, a certificate of strict descent with $J=\pi^{-1}(P
 
 1. **Coordinates.** Since $M$ centralizes $L_0$ and $P_0$ normalizes it, [supplement](#3_labels/5_abelian::lem::supplement) gives $L_0\trianglelefteq K$. As $M$ is minimal normal and $L_0<M$, we have $L_0=1$. Thus $P_0$ itself is a complement.
 
-   $M$ has exponent $p$ for a prime $p$. Write it as an additive row space $V$ over $\mathbb F_p$, with $n_x\in M$ corresponding to $x\in V$. Each $g\in K$ has a unique expression $g=u n_{a_g}$ with $u\in P_0$. Put $n_{xD_g}=u^{-1}n_x u$. Then
+   $M$ has exponent $p$ for a prime $p$. Write it as an additive row space $V$ over $\mathbb F_p$, with $n_x\in M$ corresponding to $x\in V$. Each $g\in K$ has a unique expression $g=y n_{a_g}$ with $y\in P_0$. Put $n_{xD_g}=y^{-1}n_x y$. Then
    $$
        P_0 n_xg=P_0 n_{xD_g+a_g},\qquad
        D_{gh}=D_gD_h,\qquad a_{gh}=a_gD_h+a_h .
    $$
    Use the generators from $\Theta$ for the linear action and from $R_i$ for translations. They generate $R$, and the prescriptions agree on overlaps since $L_0=1$. The denominator acts trivially. Constructive membership and [calculus](../1_groups/2_algorithms.md#1_groups/2_algorithms::prop::calculus) therefore compute these maps on the original generators without searching for a complement.
 
-2. **A set of equations.** Use [orbit](4_orbits.md#3_labels/4_orbits::thm::orbit) for this chief factor with its conjugation action. Write each $\ell\in\mathcal L$ as a column, so evaluation is $x\ell$ and the dual action sends $\ell$ to $D_g^{-1}\ell$. On $\Omega=\mathcal L\times\mathbb F_p$ put
+2. **A set of equations.** Use [orbit](4_orbits.md#3_labels/4_orbits::thm::orbit) for this chief factor with its conjugation action. Write each $\lambda\in\mathcal L$ as a column, so evaluation is $x\lambda$ and the dual action sends $\lambda$ to $D_g^{-1}\lambda$. On $\Omega=\mathcal L\times\mathbb F_p$ put
    $$
-          (\ell,c)^g=
-          \big(D_g^{-1}\ell,\ c+a_gD_g^{-1}\ell\big).
+          (\lambda,c)^g=
+          \big(D_g^{-1}\lambda,\ c+a_gD_g^{-1}\lambda\big).
    $$
-   This is the action carrying the equation $x\ell=c$ to the equation satisfied by $xD_g+a_g$. For two successive elements the increment of the second coordinate is
+   This is the action carrying the equation $x\lambda=c$ to the equation satisfied by $xD_g+a_g$. For two successive elements the increment of the second coordinate is
    $$
-           a_gD_g^{-1}\ell+a_hD_h^{-1}D_g^{-1}\ell
-                  =(a_gD_h+a_h)D_{gh}^{-1}\ell.
+           a_gD_g^{-1}\lambda+a_hD_h^{-1}D_g^{-1}\lambda
+                  =(a_gD_h+a_h)D_{gh}^{-1}\lambda.
    $$
    This proves the right action law on every pair in $\Omega$.
 
-3. **The mark.** Put $Z(x)=\{(\ell,x\ell):\ell\in\mathcal L\}$. The displayed formulas give $Z(x)^g=Z(xD_g+a_g)$. Equality $Z(x)=Z(y)$ implies $(x-y)\ell=0$ for every $\ell$, hence $x=y$ by the spanning assertion. It follows that the stabilizer of $Z(0)$ is precisely $P_0$. Use [supplement](#3_labels/5_abelian::lem::supplement). The domain size is $p|\mathcal L|\le\mathfrak q_b^{O(1)}$ since $p\le b$. The prime here records a section of $R$. A later comparison of these subsets chooses its own auxiliary prime. $\blacksquare$
+3. **The mark.** Put $Z(x)=\{(\lambda,x\lambda):\lambda\in\mathcal L\}$. The displayed formulas give $Z(x)^g=Z(xD_g+a_g)$. Equality $Z(x)=Z(y)$ implies $(x-y)\lambda=0$ for every $\lambda$, hence $x=y$ by the spanning assertion. It follows that the stabilizer of $Z(0)$ is precisely $P_0$. Use [supplement](#3_labels/5_abelian::lem::supplement). The domain size is $p|\mathcal L|\le\mathfrak q_b^{O(1)}$ since $p\le b$. The prime here records a section of $R$. A later comparison of these subsets chooses its own auxiliary prime. $\blacksquare$
 
 ---
 
