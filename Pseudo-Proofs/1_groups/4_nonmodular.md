@@ -89,7 +89,7 @@ The leaf is absolutely simple. Every simple section of $Y$ embeds in $S_t$ by [s
 
 For each simple slot its stabilizer induces a group between the inner and full automorphisms. Indeed conjugation by its own factor supplies the inner group. An element centralizing the projective factor changes the lifts by a character, trivial on a perfect group. Its slot matrix then centralizes their span and is scalar.
 
-Use the fourth-power projections and their refinement in [YCLCoordinates](../references.md#references::ref::YCLCoordinates). On each active elementary factor of exponent $r$ use the permuted joint eigenlines of the commuting tensor operators. They are defined over an extension of degree $r$, which divides $d_\ell$ for the layer. The common extension of degree the least common multiple of these exponents therefore has degree at most $\delta$ over $E$.
+Use the refined fourth-power projections of [YCLCoordinates](../references.md#references::ref::YCLCoordinates) with $d=t$ and $m=\delta$. The ordinary transport theorem there requires a permutation source. We use the coordinate construction before its source estimate and substitute [weight](#1_groups/4_nonmodular::lem::weight). On each active elementary factor of exponent $r$ use the permuted joint eigenlines of the commuting tensor operators. They are defined over an extension of degree $r$, which divides $d_\ell$ for the layer. The common extension of degree the least common multiple of these exponents therefore has degree at most $\delta$ over $E$.
 
 For $T_\nu\simeq A_j$ with $j\ge7$ we need to count the possible distinguished sets of letters. Among the successful sizes in the dual line construction of [YCLSlots](../references.md#references::ref::YCLSlots), choose $s_\nu$ minimizing $2^s\binom{j}{s}$. The full bound there gives
 $$
@@ -111,20 +111,22 @@ $$
 $$
 The moving kernel makes this independent of the section, and surjectivity gives the composition law. This records the exact scalars of the fourth-power action. The scalar on an original vector will be checked separately.
 
-Here are the precise cost and subgroup data used from the coordinate cover in [YCLCoordinates](../references.md#references::ref::YCLCoordinates). On lines the action of $Y_\alpha$ factors through its image $A_\alpha$ in an explicitly presented group $P_\alpha$. One obtains $P_\alpha^1\le P_\alpha$ and a surjection $\theta:\widehat P\to P_\alpha^1$. Put
+Here are the precise cost and subgroup data used from the coordinate cover in [YCLCoordinates](../references.md#references::ref::YCLCoordinates). On lines the action of $Y_\alpha$ factors through its image $A_\alpha$ in the formal group $P_\alpha$. This group allows independent local actions and permutations within each type. Types separate chief layers. For $A_j$ with $j\ge7$ they also distinguish orbits of the ordered quadruple of subsets under the induced automorphism group. The local action retains their union and the complementary sign when present. Factors projected onto lines can be omitted.
+
+One obtains $P_\alpha^1\le P_\alpha$ and a surjection $\theta:\widehat P\to P_\alpha^1$. Put
 $$
        A_\alpha^1=A_\alpha\cap P_\alpha^1,\qquad
        \widetilde A_\alpha=\theta^{-1}(A_\alpha^1).
 $$
 Use the given generator maps to these permutation presentations. For $a,b\in A_\alpha$ the right cosets $A_\alpha^1 a,A_\alpha^1 b$ agree exactly when $ab^{-1}\in P_\alpha^1$. The cover supplies this membership test, so orbit traversal in the actual image gives all representatives and Schreier generators of $A_\alpha^1$. Lift those generators and include the full kernel of $\theta$. This does not require an arbitrary subgroup intersection in the ambient group.
 
-The preimage retains all relations imposed by the actual group. The local data have length $(\mathfrak q_t N)^{O(1)}$ and the construction takes $2^{O(\log(\delta+2)+\Sigma)}(\mathfrak q_t N)^{O(1)}$ bit operations.
+Pull the projective action back along $\theta$. The ambient group is $\widehat P$ and the subgroup for the comparison is $\widetilde A_\alpha$. The full preimage retains all relations imposed by the actual group. The local data have length $(\mathfrak q_t N)^{O(1)}$ and the construction takes $2^{O(\log(\delta+2)+\Sigma)}(\mathfrak q_t N)^{O(1)}$ bit operations.
 
 Every original simple factor $T_\nu$ is a section of $\Gamma$. Its order is prime to $p$. A large classical group in defining characteristic $p$ contains the nontrivial elementary abelian $p$-subgroup in the proof of [index](#1_groups/4_nonmodular::lem::index). Hence the large classical case in characteristic $p$ cannot occur in the refinement of [YCLCoordinates](../references.md#references::ref::YCLCoordinates).
 
-Use the following cutoff for the number of positions and the corresponding threshold for a light position,
+For a position of dimension $n_i$ over $E_i$ write $w_i=n_i\lceil\log |E_i|\rceil$. Use weight one for an individual letter and let $W=\sum_i w_i$. A position is light when $w_i<\lambda_\star$, with
 $$
-         u_\star=129\lceil\log(\delta+2)\rceil,\qquad
+         u_\star=\max\{64,129\lceil\log(\delta+2)\rceil\},\qquad
          \lambda_\star=\lceil\log(u_\star+2)\rceil.
 $$
 Let $c_\nu$ count the letters in the union of the four distinguished sets at an alternating factor. Then
@@ -147,7 +149,7 @@ $$
 $$
 The last equality uses [weight](#1_groups/4_nonmodular::lem::weight) on the original factors with multiplicity before taking the fourth power. It includes factors projected onto lines.
 
-For a coset $A_\alpha^1 a$ move the target line back by $a^{-1}$. Apply the light position algorithm of [YCLCoordinates](../references.md#references::ref::YCLCoordinates) with the scalar algebra on $W_\alpha$ and actual subgroup $\widetilde A_\alpha$. The action on the cover is pulled back, so the kernel of $\theta$ fixes every line. Project the full result by $\theta$ and restore $a$ on the right. The successful parts form the entire line transporter in $A_\alpha$. Use [merge](1_actions.md#1_groups/1_actions::lem::merge) and take the full preimage in $Y_\alpha$ by [calculus](2_algorithms.md#1_groups/2_algorithms::prop::calculus).
+For a coset $A_\alpha^1 a$ move the target line back by $a^{-1}$. Apply the light position algorithm of [YCLCoordinates](../references.md#references::ref::YCLCoordinates) with the scalar algebra on $W_\alpha$ and actual subgroup $\widetilde A_\alpha$. All lifts of one image agree on lines since $\ker\theta$ fixes every line. Project the full result by $\theta$ and restore $a$ on the right. The successful parts form the entire line transporter in $A_\alpha$. Use [merge](1_actions.md#1_groups/1_actions::lem::merge) and take the full preimage in $Y_\alpha$ by [calculus](2_algorithms.md#1_groups/2_algorithms::prop::calculus).
 
 The total cost of the comparisons is bounded by
 $$
@@ -184,7 +186,7 @@ For two zeros the full entry is $Y_\alpha h$ and exactly one zero gives an empty
 
 Each nonempty entry is a coset since it is the stabilizer of a label and its vector followed by one match. A product of a forward, a reverse and a forward match on successive labels carries the first vector to the last by the transition law. This proves the rectangle condition. Apply [explicit](2_algorithms.md#1_groups/2_algorithms::prop::explicit) in $Y$. Joint injectivity shows that the solutions are exactly the elements with $(x\rho(g))^{\otimes4}=y^{\otimes4}$.
 
-Choose a linear functional $\ell$ with $\ell(y)=1$. Contract the last three factors to obtain $w\ell(w)^3=y$ for $w=x\rho(g)$. Thus all solutions carry the original line to the required line. Apply the scalar test a second time in the original action to the entire table answer. This removes any residual fourth root of unity and keeps precisely the required elements. The number of entries is polynomial in $\delta+2$ and [accounting](2_algorithms.md#1_groups/2_algorithms::lem::accounting) gives the bound. $\blacksquare$
+Choose an $E$-linear functional $\ell$ with $\ell(y)=1$ and extend it to $F$. Contract the last three factors to obtain $w\ell(w)^3=y$ for $w=x\rho(g)$. Thus all solutions carry the original line to the required line. Apply the scalar test a second time in the original action to the entire table answer. This removes any residual fourth root of unity and keeps precisely the required elements. The number of entries is polynomial in $\delta+2$ and [accounting](2_algorithms.md#1_groups/2_algorithms::lem::accounting) gives the bound. $\blacksquare$
 
 ---
 
@@ -221,6 +223,8 @@ $$
 $$
 At a leaf the common field of [coordinate](#1_groups/4_nonmodular::lem::coordinate) thus satisfies $[F:\mathbb F_p]\le \delta[E:\mathbb F_p]\le u$. We store arithmetic in a prime-field basis. A generator matrix before the fourth power uses $a^2[E:\mathbb F_p]\le u^2$ prime-field entries.
 
-All current groups are subgroups of $\Gamma$, so their orders remain prime to $p$ and [sections](2_algorithms.md#1_groups/2_algorithms::lem::sections) preserves the parameter $t$. Compress generators on the original $v$ points, evaluate their straight-line programs on the current matrices and store the restrictions in the new basis. Only compressed cosets pass back to the parent. Thus each table has at most $u^2$ entries of polynomial length in the original $N$.
+The groups at the nodes of the splitting recursion are subgroups of $\Gamma$. Their orders remain prime to $p$, and [sections](2_algorithms.md#1_groups/2_algorithms::lem::sections) preserves $t$. Compress generators on the original $v$ points, evaluate their straight-line programs on the current matrices and store the restrictions in the new basis. Only compressed cosets pass back to the parent.
+
+A split gives $z^2\le u^2$ entries. A leaf uses the ordered pairs of labels in [coordinate](#1_groups/4_nonmodular::lem::coordinate), hence $(\delta+2)^{O(1)}\le(u+2)^{O(1)}$ entries. Each nonempty entry needs only a representative and at most $(v+1)^2$ generators on the original points. Thus each table has length polynomial in the original $N$.
 
 The work at a node apart from its recursive calls is at most $(\mathfrak q_t N)^C$ for an absolute $C$. Summing over the nodes and intersecting the answers for the simple summands gives the stated bound by [accounting](2_algorithms.md#1_groups/2_algorithms::lem::accounting). $\blacksquare$

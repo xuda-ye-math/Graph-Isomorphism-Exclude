@@ -6,7 +6,7 @@
 
 [Project page](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/) · [中文主页](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/index-zh.html) · [English](#english) · [中文](#中文)
 
-[Paper (PDF)](Paper/main.pdf) · [LaTeX source](Paper/main.tex) · [Reading guide](Paper/README.md) · [Proof outline](Pseudo-Proofs/README.md) · [Interactive proof](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Pseudo-Proofs/dependencies.html) · [BibTeX](citation.bib)
+[Paper (PDF)](Paper/main.pdf) · [LaTeX source](Paper/main.tex) · [Reading guide](Paper/README.md) · [Proof outline](Pseudo-Proofs/README.md) · [Proof reader](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Pseudo-Proofs/dependencies.html) · [Dependency graph](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Pseudo-Proofs/dependencies.html?graph=1) · [BibTeX](citation.bib)
 
 **Related project** · [Graph Isomorphism at Bounded Maximum Degree is FPT](https://github.com/xuda-ye-math/Graph-Isomorphism) · [English site](https://xuda-ye-math.github.io/Graph-Isomorphism/) · [中文主页](https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html)
 
@@ -19,18 +19,12 @@ For graphs excluding $K_h$ as a topological minor, graph isomorphism is **fixed-
 For $n\ge 2$ and $h\ge 3$, the worst-case number of bit operations satisfies
 
 $$
-T(n,h) \le h^{O(\log h)}\,n^{O(1)}.
+T(n,h) \le h^{O(\log h)}n^{O(1)}.
 $$
 
 The two graphs are the only inputs. The exponent of $n$ is independent of $h$, so $h\le 2^{O(\sqrt{\log n})}$ suffices for [polynomial time](Paper/main.pdf#page=6). [Table 2](Paper/main.pdf#page=6) gives choices of $h$ from maximum degree, treewidth, Euler genus and deletion parameters. For example, maximum degree at most $d$ allows $h=d+2$. A graph may also exclude a subdivision of $K_4$ while having arbitrarily high degree.
 
 If $\sigma$ is an isomorphism from $G$ to $H$, all such isomorphisms form the coset $\mathrm{Aut}(G)\sigma$ when maps are composed from left to right.
-
-### A bound from path counts
-
-Fix an integer $r\ge2$. By [Theorem C.1](Paper/main.pdf#page=56), the same algorithm takes $n^{O(\log\log n)}$ time if, in each graph, the minimum degree is $\Omega(n^{1/r})$ and the number of simple paths of length exactly $r$ between any two distinct vertices is $O(1)$.
-
-For $r=2$, this means that the minimum degree is $\Omega(\sqrt n)$ and any two distinct vertices have at most a constant number of common neighbors.
 
 ### Why a small boundary matters
 
@@ -48,13 +42,16 @@ In general, a component contributes a coset of possible boundary labelings. Ther
 | Which maps on the core extend to the whole graph? | [Section 5](Paper/main.pdf#page=20) | [Boundary records](Pseudo-Proofs/4_pieces/1_boundaries.md#4_pieces/1_boundaries::lem::extension) |
 | How does the factor improve from $2^{O(h)}$ to $h^{O(\log h)}$? | [Sections 6–8](Paper/main.pdf#page=25) and [Section 9.3](Paper/main.pdf#page=43) | [Strict descent](Pseudo-Proofs/3_labels/7_descent.md#3_labels/7_descent::thm::descent) |
 | How are long incidence rows compared? | [Appendix B](Paper/main.pdf#page=47) | [Incidence moments](Pseudo-Proofs/1_groups/5_moments.md#1_groups/5_moments::def::moments) |
-| Why do $O(\log\log n)$ seeds suffice for full closure under the path conditions? | [Appendix C](Paper/main.pdf#page=56) | [Small seed sets](Pseudo-Proofs/5_graphs/5_paths.md#5_graphs/5_paths::thm::seeds) |
+| Which group actions can use the bounded-degree result? | [Proposition 3.6](Paper/main.pdf#page=12) | [Hypotheses and notation](Pseudo-Proofs/README.md#using-the-bounded-degree-proof) |
+| How does the algorithm handle repeated hyperedges? | [Corollary 2.4](Paper/main.pdf#page=9) and [proof](Paper/main.pdf#page=13) | [Incidence rows](Pseudo-Proofs/5_graphs/3_consequences.md#5_graphs/3_consequences::cor::incidence) |
 
-The [hypergraph corollary](Paper/main.pdf#page=9) handles $n$ vertices and $m$ explicitly listed edge occurrences in $n^{O(\log n)}(m+1)^{O(1)}$ bit operations. Repeated edges are allowed.
+For two hypergraphs with at most $n$ vertices and at most $m$ explicitly listed edge occurrences each, the [hypergraph corollary](Paper/main.pdf#page=9) gives $n^{O(\log n)}(m+1)^{O(1)}$ bit operations for $n\ge2$. Repeated edges are allowed.
 
 The proof uses Neuen’s [structural results](Pseudo-Proofs/references.md#references::ref::Neuen) and the explicit-action algorithms of [Ye, Chu and Lin](https://xuda-ye-math.github.io/Graph-Isomorphism/). See the [references](Pseudo-Proofs/references.md) for the precise inputs from earlier work.
 
-Open [index.html](index.html) locally to use the English homepage and [offline reader](Pseudo-Proofs/dependencies.html). Keep the directories together. The reader links 110 mathematical entries across 23 modules and 9 bibliography entries to the paper. Search for a tag, a page or a result such as **Proposition B.6**.
+The [proof outline](Pseudo-Proofs/README.md#reading-order) has 22 numbered files in five chapters and a bibliography. Start with the [main theorem](Pseudo-Proofs/5_graphs/2_exclusion.md#5_graphs/2_exclusion::thm::exclusion) or follow its prerequisites in the [dependency graph](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Pseudo-Proofs/dependencies.html?graph=1). The [offline reader](Pseudo-Proofs/dependencies.html) searches 102 mathematical entries and 9 references by title, tag or page. Try **Proposition B.6** or **PDF 42**.
+
+Open [index.html](index.html) locally for the English homepage. Keep `Paper/` and `Pseudo-Proofs/` side by side for the links to the 57-page manuscript.
 
 ## 中文
 
@@ -65,18 +62,12 @@ Open [index.html](index.html) locally to use the English homepage and [offline r
 当 $n\ge 2$ 且 $h\ge 3$ 时，最坏情形下的比特操作次数满足
 
 $$
-T(n,h) \le h^{O(\log h)}\,n^{O(1)}.
+T(n,h) \le h^{O(\log h)}n^{O(1)}.
 $$
 
 只需输入两个图，无需给出 $h$。$n$ 的指数与 $h$ 无关。只要 $h\le 2^{O(\sqrt{\log n})}$，算法就能在[多项式时间](Paper/main.pdf#page=6)内完成。[表 2](Paper/main.pdf#page=6) 给出了如何利用最大度、树宽、欧拉亏格或删除参数选取 $h$。例如，最大度不超过 $d$ 时可取 $h=d+2$。反过来，即使图中不含 $K_4$ 的细分，最大度仍可任意大。
 
 若 $\sigma$ 是从 $G$ 到 $H$ 的一个同构映射，则按从左到右复合映射的约定，从 $G$ 到 $H$ 的所有同构映射恰好组成陪集 $\mathrm{Aut}(G)\sigma$。
-
-### 由定长路径数得到的时间界
-
-固定整数 $r\ge2$。根据[定理 C.1](Paper/main.pdf#page=56)，若两个图的最小度均为 $\Omega(n^{1/r})$，且在每个图中，任意两个不同顶点之间长度恰为 $r$ 的简单路径条数为 $O(1)$，则同一算法的时间复杂度为 $n^{O(\log\log n)}$。
-
-当 $r=2$ 时，这两个条件就是最小度为 $\Omega(\sqrt n)$，且任意两个不同顶点的共同邻居数有常数上界。
 
 ### 小边界上的匹配问题
 
@@ -92,12 +83,15 @@ $$
 | 哪些核心映射可以延拓到全图？ | [第 5 节](Paper/main.pdf#page=20) | [边界记录](Pseudo-Proofs/4_pieces/1_boundaries.md#4_pieces/1_boundaries::lem::extension) |
 | 如何把参数因子从 $2^{O(h)}$ 降至 $h^{O(\log h)}$？ | [第 6–8 节](Paper/main.pdf#page=25) 和[第 9.3 节](Paper/main.pdf#page=43) | [陪集的逐层细化](Pseudo-Proofs/3_labels/7_descent.md#3_labels/7_descent::thm::descent) |
 | 如何比较子集族的关联矩阵？ | [附录 B](Paper/main.pdf#page=47) | [关联矩](Pseudo-Proofs/1_groups/5_moments.md#1_groups/5_moments::def::moments) |
-| 在定理 C.1 的条件下，为什么只需 $O(\log\log n)$ 个种子顶点就能使闭包覆盖全图？ | [附录 C](Paper/main.pdf#page=56) | [小种子集合](Pseudo-Proofs/5_graphs/5_paths.md#5_graphs/5_paths::thm::seeds) |
+| 哪些群作用可以直接使用有界度论文的结果？ | [命题 3.6](Paper/main.pdf#page=12) | [假设与记号对照](Pseudo-Proofs/README.md#using-the-bounded-degree-proof) |
+| 如何处理重复超边？ | [推论 2.4](Paper/main.pdf#page=9) 和[证明](Paper/main.pdf#page=13) | [关联矩阵的行](Pseudo-Proofs/5_graphs/3_consequences.md#5_graphs/3_consequences::cor::incidence) |
 
-[超图同构推论](Paper/main.pdf#page=9) 适用于至多有 $n$ 个顶点、显式列出至多 $m$ 条超边的输入，允许重边。比特复杂度为 $n^{O(\log n)}(m+1)^{O(1)}$。
+[超图同构推论](Paper/main.pdf#page=9) 允许重边。若每个输入超图有至多 $n$ 个顶点、显式列出至多 $m$ 条超边，则当 $n\ge2$ 时，比特复杂度为 $n^{O(\log n)}(m+1)^{O(1)}$。
 
 证明使用了 [Neuen 的结构定理](Pseudo-Proofs/references.md#references::ref::Neuen) 和 [Ye、Chu、Lin 的有界度图同构论文](https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html) 中的显式群作用算法。具体引用见[参考文献](Pseudo-Proofs/references.md)。
 
-在本地打开 [index-zh.html](index-zh.html) 即可浏览中文主页。保持目录结构不变，[离线阅读器](Pseudo-Proofs/dependencies.html) 可查阅 23 个模块的 110 个数学条目及 9 条文献条目，支持按照命题编号、标签或页码搜索。
+[证明提纲](Pseudo-Proofs/README.md#reading-order)共五章，含 22 个编号文件，另附参考文献。可以从[主定理](Pseudo-Proofs/5_graphs/2_exclusion.md#5_graphs/2_exclusion::thm::exclusion)读起，或在[交互式依赖图](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Pseudo-Proofs/dependencies.html?lang=zh&graph=1)中追溯前提。[离线阅读器](Pseudo-Proofs/dependencies.html?lang=zh)支持按标题、标签或页码检索 102 个数学条目和 9 条文献。可试搜 **命题 B.6** 或 **第 42 页**。
+
+在本地打开 [index-zh.html](index-zh.html) 即可浏览中文主页。请保持 `Paper/` 和 `Pseudo-Proofs/` 两个目录并列，以便跳转到 57 页手稿的对应页面。
 
 Questions and corrections · 问题与建议请联系 [Xuda Ye](mailto:ye481@purdue.edu)。

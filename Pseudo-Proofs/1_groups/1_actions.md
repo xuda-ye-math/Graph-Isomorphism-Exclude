@@ -15,7 +15,7 @@ All sets are finite, logarithms are to base two and $[v]=\{0,\ldots,v-1\}$, incl
 $$
        r_s=\lceil\log(s+2)\rceil,\qquad \mathfrak q_s=2^{r_s^2}.
 $$
-Write $S_v=\operatorname{Sym}(\{1,\ldots,v\})$. On the vertex set $[v]$ identify vertex $i$ with letter $i+1$. We count deterministic bit operations. Let $B$ be the total bit length of the explicit input, including generators, their images, objects and multiplicities. Let $v$ be the degree of the permutation cover including fixed points and $a$ the largest auxiliary domain size or matrix dimension. Use zero for an absent domain or dimension. Let $t\ge5$ bound the composition factors as below. In a field calculation use the characteristic $p$ by value and otherwise set $p=1$. Put
+Write $S_v=\operatorname{Sym}(\{1,\ldots,v\})$. On the vertex set $[v]$ identify vertex $i$ with letter $i+1$. We count deterministic bit operations. Let $B$ be the total bit length of the explicit input, including generators, their images, objects and multiplicities. Let $v$ be the degree of the permutation cover including fixed points and $a$ the largest auxiliary permutation degree, action domain size or explicit dimension. Use zero for an absent domain or dimension. Let $t\ge5$ bound the composition factors as below. In a field calculation use the characteristic $p$ by value and otherwise set $p=1$. Put
 $$
                     N=\max\{16,B,v,a,t,p\}.
 $$
@@ -34,7 +34,7 @@ In graph bounds the input consists of ordinary simple undirected graphs on at mo
 
 **Definition (Groups and actions).**
 
-Write $\Gamma\in\widehat\Gamma_t$ when every composition factor of $\Gamma$, including each cyclic factor of prime order, embeds in $S_t$. A presentation is a permutation group $L\le\operatorname{Sym}(\Omega)$ and $K\trianglelefteq L$, both given by generators, with $\pi:L\to \Gamma=L/K$. The promise concerns $\Gamma$. Unless a quotient is specified, the original group is given faithfully by permutations.
+Write $\Gamma\in\widehat\Gamma_t$ when every composition factor of $\Gamma$, including each cyclic factor of prime order, embeds in $S_t$. A presentation is a permutation group $L\le\operatorname{Sym}(\Omega)$ and $K\trianglelefteq L$, both given by generators, with $\pi:L\to \Gamma=L/K$. The composition bound applies to $\Gamma$ and allows an arbitrary denominator $K$. Unless a quotient is specified, the original group is given faithfully by permutations.
 
 Products act from left to right. For maps $f:X\to Y$ and $g:Y\to Z$, the composite $fg$ has $x^{fg}=(x^f)^g$. Linear maps act on row vectors. An action given by images of generators respects all relations and kills the denominator. An action can have a kernel even when $K=1$. In a permutation action on $\Lambda$, a string $c$ is carried to $c'$ by $g$ if $c_i=c'_{i^g}$ at each position. Color names stay fixed unless an action on their names is explicitly supplied.
 

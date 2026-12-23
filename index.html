@@ -58,7 +58,7 @@
     }
   ],
   "inLanguage": "en",
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-23",
   "url": "https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/",
   "encoding": {
     "@type": "MediaObject",
@@ -85,13 +85,12 @@ window.MathJax = {
 <body>
 <header>
   <div class="top">
-    <span>Manuscript · 19 December 2026</span>
+    <span>Manuscript · 23 December 2026</span>
     <a href="index-zh.html" lang="zh-CN"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>中文</a>
   </div>
   <div class="intro">
     <div>
       <h1>Graph Isomorphism with an Excluded Topological Minor</h1>
-      
       <p class="authors" lang="en"><a href="https://xuda-ye.com/">Xuda Ye</a><sup>1</sup>, Deming Chu<sup>2</sup>, Zhihan Zhang<sup>3</sup></p>
       <p class="affil"><sup>1</sup> Mathematics &amp; <sup>2</sup> Computer Science, Purdue University<br><sup>3</sup> Computer Science and Operations Research, Université de Montréal</p>
     </div>
@@ -101,8 +100,8 @@ window.MathJax = {
     </a>
   </div>
   <nav class="links" aria-label="Project resources">
-    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>Paper <small>PDF · 60 pages</small></a>
-    <a class="secondary" href="Pseudo-Proofs/dependencies.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>Proof explorer</a>
+    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>Paper <small>PDF · 57 pages</small></a>
+    <a class="secondary" href="Pseudo-Proofs/dependencies.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>Proof reader</a>
     <a class="secondary" href="#guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4q5-2 10 1 5-3 10-1v16q-5-2-10 1-5-3-10-1zM12 5v16"/></svg>Reading guide</a>
     <a class="secondary" href="#cite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6v6q0 5-6 6l3-6H4zM14 6h6v6q0 5-6 6l3-6h-3z"/></svg>Cite</a>
     <a class="secondary" href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M10 5H4v15h15v-6"/></svg>GitHub</a>
@@ -115,11 +114,6 @@ window.MathJax = {
   <p>Suppose two simple undirected graphs each have at most $n$ vertices and neither contains a subdivision of $K_h$. Our deterministic algorithm decides whether the graphs are isomorphic and returns one isomorphism if they are. In either case, it returns <strong>a generating set for each graph’s full automorphism group</strong>. For $n\ge 2$ and $h\ge 3$, the worst-case number of bit operations satisfies</p>
   <p class="eq">\[T(n,h) \le h^{O(\log h)}\,n^{O(1)}.\]</p>
   <p>The two graphs are the only inputs. The exponent of $n$ is independent of $h$, so $h\le 2^{O(\sqrt{\log n})}$ suffices for <a href="Paper/main.pdf#page=6">polynomial time</a>.</p>
-</section>
-<section class="thm" aria-labelledby="paths">
-  <h2 class="label" id="paths">A bound from path counts <span><a href="Paper/main.pdf#page=56">Theorem C.1 · p. 56</a><a href="Pseudo-Proofs/dependencies.html#5_graphs/5_paths::thm::seeds">Proof explorer</a></span></h2>
-  <p>Fix an integer $r\ge2$. The same algorithm takes $n^{O(\log\log n)}$ time if, in each graph, the minimum degree is $\Omega(n^{1/r})$ and the number of simple paths of length exactly $r$ between any two distinct vertices is $O(1)$.</p>
-  <p>For $r=2$, this means that the minimum degree is $\Omega(\sqrt n)$ and any two distinct vertices have at most a constant number of common neighbors.</p>
 </section>
 <h2 id="guide">One boundary, many components</h2>
 <p>Remove the two diamonds from either graph in <a href="Paper/main.pdf#page=2">Figure 1</a>. Four identical paths remain. Any one path can be matched to any other if we can choose which diamond goes where. Can one choice work for all four?</p>
@@ -140,18 +134,20 @@ window.MathJax = {
   <a href="Paper/main.pdf#page=42"><span class="part">§§ 9–10</span><span><strong>Putting the bounds together</strong>Try successively larger boundaries without knowing $h$. Recover all automorphisms, including permutations of identical attachments.</span><span class="pages">pp. 42–44</span></a>
   <a href="Paper/main.pdf#page=45"><span class="part">Appendix A</span><span><strong>Parameters measured on the input</strong>Use the costs of successful choices on the two graphs to bound the running time.</span><span class="pages">pp. 45–46</span></a>
   <a href="Paper/main.pdf#page=47"><span class="part">Appendix B</span><span><strong>Subset families and incidence moments</strong>Compress incidence rows before doubling the moment order. Proposition B.6 compares vectors when the field characteristic is coprime to the group order.</span><span class="pages">pp. 47–55</span></a>
-  <a href="Paper/main.pdf#page=56"><span class="part">Appendix C</span><span><strong>Small seed sets from path counts</strong>Under the hypotheses of Theorem C.1, color refinement and small splits give full closure from just $O(\log\log n)$ seeds.</span><span class="pages">pp. 56–58</span></a>
+  <a href="Paper/main.pdf#page=56"><span class="part">References</span><span><strong>Sources for the proof</strong>Neuen’s structural theorems control the boundaries. The algorithms of Ye, Chu and Lin compare objects under explicit group actions.</span><span class="pages">pp. 56–57</span></a>
 </nav>
 <section class="proof" aria-labelledby="proof-title">
-  <a href="Pseudo-Proofs/dependencies.html"><img src="assets/proof-graph.webp" width="1040" height="720" alt="Open the proof dependency graph" loading="lazy"></a>
+  <a href="Pseudo-Proofs/dependencies.html"><img src="assets/proof-graph.webp?v=20261223" width="936" height="622" alt="Proof reader with a searchable chapter index and links to the paper" loading="lazy"></a>
   <div>
     <h2 id="proof-title">Explore the proof</h2>
-    <p>The offline reader connects 110 mathematical entries in 23 modules with 9 bibliography entries. Choose a result, follow its prerequisites or open the corresponding page of the paper.</p>
+    <p>The <a href="Pseudo-Proofs/dependencies.html">offline reader</a> covers 22 files in five chapters. Search 102 mathematical entries and 9 references by title, tag or page. Open the corresponding PDF page or follow the arrows in the <a href="Pseudo-Proofs/dependencies.html?graph=1">dependency graph</a> from each prerequisite to the results that use it.</p>
     <nav aria-label="Selected results">
-      <a href="Pseudo-Proofs/dependencies.html#5_graphs/2_exclusion::thm::exclusion">Theorem 1 ↗</a>
-      <a href="Pseudo-Proofs/dependencies.html#3_labels/4_orbits::thm::orbit">Short dual orbits ↗</a>
-      <a href="Pseudo-Proofs/dependencies.html#3_labels/7_descent::thm::descent">Labeling cosets ↗</a>
-      <a href="Pseudo-Proofs/dependencies.html#1_groups/4_nonmodular::prop::vectors">Nonmodular vectors ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html#5_graphs%2F2_exclusion%3A%3Athm%3A%3Aexclusion">Theorem 1 ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html#1_groups%2F2_algorithms%3A%3Aprop%3A%3Aexplicit">Explicit actions ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html#3_labels%2F4_orbits%3A%3Athm%3A%3Aorbit">Short dual orbits ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html#3_labels%2F7_descent%3A%3Athm%3A%3Adescent">Labeling cosets ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html#1_groups%2F4_nonmodular%3A%3Aprop%3A%3Avectors">Nonmodular vectors ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html#5_graphs%2F3_consequences%3A%3Acor%3A%3Aincidence">Hypergraphs ↗</a>
     </nav>
   </div>
 </section>
@@ -161,7 +157,7 @@ window.MathJax = {
   author = {Ye, Xuda and Chu, Deming and Zhang, Zhihan},
   title  = {Graph Isomorphism with an Excluded Topological Minor},
   year   = {2026},
-  note   = {Manuscript, 19 December 2026}
+  note   = {Manuscript, 23 December 2026}
 }</pre>
 <p>Questions and corrections are welcome at <a href="mailto:ye481@purdue.edu">ye481@purdue.edu</a> (Xuda Ye).</p>
 </main>

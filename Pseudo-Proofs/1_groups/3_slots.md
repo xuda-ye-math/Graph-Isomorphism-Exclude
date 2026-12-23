@@ -110,7 +110,7 @@ Linear closure on generators, the module calculations of [split](#1_groups/3_slo
 
 **Definition (Permutation source).**
 
-A permutation source on $b$ points starts from an elementary abelian section $A/B$ with $A,B$ normal in a permutation group $R\le S_b$. The action is conjugation. Allowed operations are subgroup restriction, passage to an image of the acting group, invariant subspaces, quotients, finite sums of copies and extension or restriction of scalars. The promise concerns the module, beyond the existence of a permutation presentation for $\Gamma$.
+A permutation source on $b\ge1$ points starts from an elementary abelian section $A/B$ with $A,B$ normal in a permutation group $R\le S_b$. The action is conjugation. Allowed operations are subgroup restriction, passage to an image of the acting group, invariant subspaces, quotients, finite sums of copies and extension or restriction of scalars. All copies come from the same section. After passage to an image, lift each further subgroup to its full inverse image on the original $b$ points. A permutation presentation of $\Gamma$ alone gives no such promise on the module.
 
 ---
 
@@ -126,7 +126,13 @@ This conclusion allows $p$ to divide the group order.
 
 **Proof.**
 
-The endomorphism field $E_0$ acts on the same additive space. Explicitly, multiplication gives an equivariant surjection $E_0\otimes_{\mathbb F_p}V\to V$ with the new scalar action on the target. Each subsequent projection is equivariant for the chosen summand stabilizer, so restriction, extension and projection preserve the source. Now use the first estimate of the active-layer proposition in [YCLSlots](../references.md#references::ref::YCLSlots). Its multiplicity for a nonabelian layer is precisely the number of slots of that layer in [tensor](#1_groups/3_slots::prop::tensor). $\blacksquare$
+The endomorphism field $E_0$ acts on the same additive space. Explicitly, multiplication gives an equivariant surjection $E_0\otimes_{\mathbb F_p}V\to V$ with the new scalar action on the target. Each subsequent projection is equivariant for the chosen summand stabilizer, so restriction, extension and projection preserve the source. The leaf still has a source on $b$ points.
+
+Apply the first estimate of [YCLSlots](../references.md#references::ref::YCLSlots) for a module from a normal section once to the whole leaf. Each active nonabelian layer $M_\ell\simeq T_\ell^{m_\ell}$ contributes $m_\ell$ slots in [tensor](#1_groups/3_slots::prop::tensor). Thus
+$$
+           \Sigma=\sum_{\ell}m_\ell\log\mu(T_\ell)=O(\log(b+2)),
+$$
+where the sum runs over these layers before forming any tensor power. $\blacksquare$
 
 ---
 

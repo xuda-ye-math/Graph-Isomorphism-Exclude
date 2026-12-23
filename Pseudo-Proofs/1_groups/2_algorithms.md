@@ -47,13 +47,17 @@ We may perform the following operations in $N^{O(1)}$ bit operations. These boun
 
 **Proposition (Transport on a given finite action).**
 
-Let $\Gamma=L/K\in\widehat\Gamma_t$. Internal coset intersection in $\Gamma$, compatible-table matching and string transport in any explicit action of $\Gamma$ have deterministic bit cost $(\mathfrak q_t N)^{O(1)}$. Each returns the complete answer on $L$.
+Let $\Gamma=L/K\in\widehat\Gamma_t$. Internal coset intersection in $\Gamma$, compatible-table matching and transport of strings with fixed colors in any explicit action of $\Gamma$ have deterministic bit cost $(\mathfrak q_t N)^{O(1)}$. Each returns the complete answer on $L$.
 
 **Proof.**
 
-This is the explicit-action corollary of [YCL](../references.md#references::ref::YCL). Its ingredients are the quotient recursion with local exponent $r_t^2$, the ordinary algorithm with its two internal sources and the arbitrary-group string theorem of [HJ](../references.md#references::ref::HJ) on short domains. None of its vector calls takes an arbitrary module supplied by the present input. For strings, keeping the full point transporter exactly when the colors agree gives the table in [table](1_actions.md#1_groups/1_actions::def::table). Its rectangle law follows by reading the three equal colors along a path of length three.
+Apply the explicit-action corollary of [YCL](../references.md#references::ref::YCL) to $L/K$, with $d=t$ in its cost scales. Take $\Lambda=\varnothing$ for intersection. In an explicit action include the generator images and all entries in $B$. Then $\max\{16,t,v,|\Lambda|,B\}\le N$ by [size](1_actions.md#1_groups/1_actions::def::size). No composition bound is required on $K$.
 
-If a table has solution set $S$ and $z\in S$, the rectangle law gives $gh^{-1}k\in S$ for $g,h,k\in S$, by following the images of each row. Hence $Sz^{-1}$ is a subgroup. The cover answer contains the denominator. For strings the source subgroup also contains the entire kernel on the positions. In a general table an entry can impose a condition on that kernel. $\blacksquare$
+For the linear parts of the internal affine comparisons, [YCL](../references.md#references::ref::YCL) supplies permutation sources for nonempty sets of moving rows and for the action of pairs on an elementary abelian chief factor. Short domains use the string algorithm of [HJ](../references.md#references::ref::HJ). The caller supplies only the quotient and the explicit comparison data.
+
+For strings, keeping the full point transporter exactly when the colors agree gives [table](1_actions.md#1_groups/1_actions::def::table). Three successive matches, with the middle one reversed, imply the fourth color equality. If $\Lambda=\varnothing$, every element of $\Gamma$ is a solution.
+
+If a table has solution set $S$ and $z\in S$, the rectangle law gives $gh^{-1}k\in S$ for $g,h,k\in S$, by following the images of each row. Hence $Sz^{-1}$ is a subgroup. On the original cover return a lift of $z$ and at most $(v+1)^2$ generators of $\pi^{-1}(Sz^{-1})$, including the denominator in the subgroup. For strings the source subgroup also contains the entire kernel on the positions. In a general table an entry can impose a condition on that kernel. $\blacksquare$
 
 ---
 

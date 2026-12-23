@@ -62,7 +62,7 @@ The change of characteristic enters only in the estimate.
 
 A vector in a tensor product can have many expressions as a sum of pure tensors. Choosing an expression and matching its terms could lose a map. Instead we use linear projections that separate vectors in a fourth tensor power. This power allows the elementary abelian layers to be treated on permuted lines. The fourth power that will occur in the incidence calculation has a different origin, the doubling of the order of a moment.
 
-In \citet[Definition~7.19 and Theorem~24.11]{YCL} the module must have a permutation source. A permutation presentation of the acting group alone gives no such source for the compressed row space. We use the coordinate construction of that paper and bound its cost by \eqref{eq:nonmodular-weight}. Coprimality also simplifies the comparison at each coordinate.
+The ordinary transport theorem of \citet[Definition~7.19 and Theorem~24.11]{YCL} requires a permutation source. A permutation presentation of the acting group alone gives no such source for the compressed row space. We use their coordinate construction with $d=t$ and leaf dimension $m=\delta$, and bound its cost by \eqref{eq:nonmodular-weight}.
 
 \Needspace{11\baselineskip}
 % PP Pseudo-Proofs/1_groups/4_nonmodular.md#1_groups/4_nonmodular::lem::coordinate
@@ -104,9 +104,9 @@ Each local map into a sum of targets has a linear retraction. Tensor the retract
 \end{equation*}
 The moving kernels give independence of the section and the first identity in \eqref{eq:leaf-transitions}. Surjectivity gives the second. Thus the transitions retain the exact scalars of the fourth tensor power. The original vectors may still differ by a fourth root of unity.
 
-For the line comparison fix $\alpha$. By \citet[Definition~7.22 and Lemma~7.23]{YCL} its stabilizer maps into a group $P_\alpha$ allowing independent local actions and permutations among like factors. For an alternating factor $A_j$ with $j\Ge7$ the local action retains the letters in the four labels and the sign on their complement when that sign is present. Factors projected entirely onto lines in the elementary construction or the refinement can be omitted from this projective action. Write $A_\alpha$ for the image of $Y_\alpha$ in $P_\alpha$. Relations between the local actions are retained by working in $A_\alpha$.
+Fix a label $\alpha$. By \citet[Definition~7.22 and Lemma~7.23]{YCL} the stabilizer $Y_\alpha$ maps into a group $P_\alpha$ with independent local actions and permutations within each type. Types separate chief layers. For $A_j$ with $j\Ge7$ they also distinguish orbits of the ordered quadruple of subsets under the induced automorphism group. The local action retains their union and the complementary sign when present. Omit factors projected onto lines. For the projective comparison use the actual image $A_\alpha$ of $Y_\alpha$ in $P_\alpha$.
 
-We use the bounds of \citet[Proposition~24.8]{YCL} before the source estimate of their Corollary~24.9. The construction gives $P_\alpha^1\Le P_\alpha$ and a surjection $\theta:\widehat P\to P_\alpha^1$. On the cover we use
+Apply \citet[Proposition~24.8]{YCL} before the source estimate in their Corollary~24.9. It gives $P_\alpha^1\Le P_\alpha$ and a surjection $\theta:\widehat P\to P_\alpha^1$. Pull the projective action back along $\theta$. The ambient group is $\widehat P$ and the subgroup for the comparison is
 \begin{equation*}
      \widetilde A_\alpha=\theta^{-1}(A_\alpha^1),\qquad
                        A_\alpha^1=A_\alpha\cap P_\alpha^1.
@@ -115,7 +115,7 @@ For $a,b\in A_\alpha$ we have $A_\alpha^1a=A_\alpha^1b$ exactly when $ab^{-1}\in
 
 In this construction every position is light in the sense of \citet[Definition~24.1]{YCL}. Indeed, each original $T_\nu$ is a section of $\Gamma$, so $p\nmid |T_\nu|$. A large classical group in defining characteristic $p$ contains the nontrivial elementary abelian $p$-subgroup constructed in the proof of Lemma~\ref{lem:ordinary-index}. Thus case~\textup{(ii)} of \citet[Lemma~23.16]{YCL} cannot occur.
 
-Take $u_\star=129\lceil\log(\delta+2)\rceil$ and $\lambda_\star=\lceil\log(u_\star+2)\rceil$. Let $c_\nu$ count the letters in the union of the four distinguished sets at an alternating factor. Then
+Take $u_\star=\max\{64,129\lceil\log(\delta+2)\rceil\}$ and $\lambda_\star=\lceil\log(u_\star+2)\rceil$. A position of dimension $n_i$ over $E_i$ has weight $w_i=n_i\lceil\log |E_i|\rceil$. A single letter has weight one. Write $W=\sum_i w_i$. A position is light when $w_i<\lambda_\star$. Let $c_\nu$ count the letters in the union of the four distinguished sets at an alternating factor. Then
 \begin{equation*}
           \sum_\nu c_\nu\Le4\sum_\nu s_\nu\Le128\log\delta,
 \end{equation*}
@@ -131,9 +131,13 @@ Every remaining simple factor whose entire fourth power is retained falls under 
        \log[A_\alpha:A_\alpha^1]+W+u_\star
        =O\bigl(\log(\delta+2)+\Sigma\bigr)=O\bigl(\log(\delta+2)\bigr).
 \end{equation}
-Here Lemma~\ref{lem:nonmodular-weight} counts the original factors with multiplicity before taking the fourth power, including those subsequently projected onto lines. The local data have size $(\mathfrak q_t N)^{O(1)}$. Constructing them and listing the cosets costs $2^{O(\log(\delta+2)+\Sigma)}(\mathfrak q_t N)^{O(1)}$.
+Lemma~\ref{lem:nonmodular-weight} counts the original factors with multiplicity, including those later projected onto lines. Each comparison has input size $(\mathfrak q_t N)^{O(1)}$. The construction and coset enumeration cost $2^{O(\log(\delta+2)+\Sigma)}(\mathfrak q_t N)^{O(1)}$.
 
-In each coset $A_\alpha^1a$ move the target line back by $a^{-1}$. With the scalar algebra on $W_\alpha$, \citet[Lemma~24.2]{YCL} gives the full line transporter in $\widetilde A_\alpha$ at cost $2^{O(W+u_\star)}(\mathfrak q_t N)^{O(1)}$ per coset. The action is pulled back, so $\ker\theta$ fixes every line. Project by $\theta$ and restore $a$ on the right. Merge the successful pieces by Lemma~\ref{lem:merge} and take the full inverse image in $Y_\alpha$ as in Section~\ref{sec:permutation}. By \eqref{eq:nonmodular-cover} the product of the index and $2^{O(W+u_\star)}$ is polynomial in $\delta+2$, hence in $N$.
+In each coset $A_\alpha^1a$ move the target line back by $a^{-1}$. All positions are light, so \citet[Lemma~24.2]{YCL} with the scalar algebra on $W_\alpha$ gives the full line transporter in $\widetilde A_\alpha$. All lifts of one image agree on lines. Project by $\theta$, restore $a$ on the right and merge the successful pieces by Lemma~\ref{lem:merge}. Take the full inverse image in $Y_\alpha$, retaining even elements that act by scalars. By \eqref{eq:nonmodular-cover} and $\delta\Le N$, the total cost over the cosets is
+\begin{equation*}
+       [A_\alpha:A_\alpha^1]\,2^{O(W+u_\star)}(\mathfrak q_t N)^{O(1)}
+                     =(\mathfrak q_t N)^{O(1)}.
+\end{equation*}
 \end{proof}
 
 % PP Pseudo-Proofs/1_groups/4_nonmodular.md#1_groups/4_nonmodular::lem::leaf
@@ -165,7 +169,7 @@ A successful entry is the stabilizer of a label and its vector followed by one m
 \begin{equation*}
                       \bigl(x\rho(g)\bigr)^{\otimes4}=y^{\otimes4}.
 \end{equation*}
-Choose a linear functional $\ell$ with $\ell(y)=1$. Contract the last three factors to get $w\ell(w)^3=y$ for $w=x\rho(g)$. Thus every solution carries the original line to the required line. Apply \eqref{eq:two-scalars} to the entire answer in the original action. This second test removes any remaining fourth root of unity. There are $(\delta+2)^{O(1)}$ entries. Lemma~\ref{lem:projected-lines} and \eqref{eq:explicit} give the cost.
+Choose an $E$-linear functional $\ell$ with $\ell(y)=1$ and extend it to $F$. Contract the last three factors to get $w\ell(w)^3=y$ for $w=x\rho(g)$. Thus every solution carries the original line to the required line. Apply \eqref{eq:two-scalars} to the entire answer in the original action. This second test removes any remaining fourth root of unity. There are $(\delta+2)^{O(1)}$ entries. Lemma~\ref{lem:projected-lines} and \eqref{eq:explicit} give the cost.
 \end{proof}
 
 % PP Pseudo-Proofs/1_groups/4_nonmodular.md#1_groups/4_nonmodular::prop::vectors
@@ -198,7 +202,9 @@ For storage we count dimensions over the prime field. At a split $e=[E':E]$ divi
 \end{equation*}
 At a leaf the common field of Lemma~\ref{lem:projected-lines} satisfies $[F:\F_p]\Le\delta[E:\F_p]\Le u$. We use a prime-field basis. A generator matrix before the fourth power uses $a^2[E:\F_p]\Le u^2$ prime-field entries.
 
-All current groups are subgroups of $\Gamma$, so their orders remain prime to $p$ and Lemma~\ref{lem:sections} preserves the parameter $t$. Compress generators on the original $v$ points, evaluate their straight-line programs on the current matrices and store the restrictions in the new basis. Only compressed cosets pass back to the parent. Thus each table has at most $u^2$ entries of polynomial length in the original $N$.
+The groups at the nodes of the splitting recursion are subgroups of $\Gamma$. Their orders remain prime to $p$, and Lemma~\ref{lem:sections} preserves $t$. Compress generators on the original $v$ points, evaluate their straight-line programs on the current matrices and store the restrictions in the new basis. Only compressed cosets pass back to the parent.
+
+A split gives $z^2\Le u^2$ entries. A leaf uses the ordered pairs of labels in Lemma~\ref{lem:projected-lines}, hence $(\delta+2)^{O(1)}\Le(u+2)^{O(1)}$ entries. Each nonempty entry needs only a representative and at most $(v+1)^2$ generators on the original points. Thus each table has length polynomial in the original $N$.
 
 The work at a node apart from its recursive calls is at most $(\mathfrak q_t N)^C$ for an absolute $C$. Summing over the nodes and intersecting the answers for the simple summands gives the stated bound.
 \end{proof}
@@ -240,6 +246,7 @@ Group the first $s$ and last $s$ indices of $M_{2s}(\mathcal C)$ into a row and 
 On four points take the empty set, all four singletons and the whole set. The first five augmented rows form a basis over every field. Yet the row sums of $A_1^{\mathsf T}A_1$ are $14,7,7,7,7$. Over $\F_7$ the all-ones column lies in its kernel, though seven exceeds both the point and set counts.
 \end{remark}
 
+\Needspace{9\baselineskip}
 % PP Pseudo-Proofs/1_groups/5_moments.md#1_groups/5_moments::lem::prime
 \begin{lemma}\label{lem:common-prime}
 For two families of size $r>0$ take the stages $s=1,2,4,\ldots$ through the first with $2s\Ge\min\{|I|,\lfloor\log(2r)\rfloor\}$. In $N^{O(1)}$ bit operations one can find a prime $|I|<p\Le N^{O(1)}$ such that on both sides at every stage

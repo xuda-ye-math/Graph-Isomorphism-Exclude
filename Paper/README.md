@@ -4,7 +4,7 @@ Xuda Ye · Deming Chu · Zhihan Zhang
 
 [Manuscript](main.pdf) · [Project overview](../README.md) · [Proof reader](../Pseudo-Proofs/dependencies.html) · [BibTeX](../citation.bib)
 
-The 19 December 2026 manuscript has 60 pages. The PDF page numbers match the printed numbers. Some sections share a page.
+The 23 December 2026 manuscript has 57 pages. The PDF page numbers match the printed numbers. Some sections share a page.
 
 ## Reading the argument
 
@@ -24,12 +24,13 @@ For the statement and applications, start with [Theorem 1](main.pdf#page=3) and 
 | [10. Conclusion](sections/10-conclusion.tex) | [44](main.pdf#page=44) | What remains open for canonical labeling? |
 | [A. Local parameters](appendices/a-parameters.tex) | [45–46](main.pdf#page=45) | How do successful parameter choices bound the cost on a particular input? |
 | [B. Incidence moments](appendices/b-subsets.tex) | [47–55](main.pdf#page=47) | How can we double the order of a moment without storing the full tensor? |
-| [C. Small seed sets](appendices/c-paths.tex) | [56–58](main.pdf#page=56) | How do bounded path counts give full closure from a short tuple? |
-| [References](references.bib) | [59–60](main.pdf#page=59) | Which results are used from earlier work? |
+| [References](references.bib) | [56–57](main.pdf#page=56) | Which results are used from earlier work? |
+
+[Corollary 2.4](main.pdf#page=9) gives the hypergraph bound. Its [proof](main.pdf#page=13) encodes the multiplicities of the edges in fixed positions, so only the vertices contribute to the group parameter.
 
 The [proof outline](../Pseudo-Proofs/README.md#reading-order) orders the arguments by dependency. In particular, [Proposition B.6](main.pdf#page=52) supplies the vector calculation for [Proposition 3.8](main.pdf#page=13), whose proof starts on [page 54](main.pdf#page=54).
 
-[Theorem C.1](main.pdf#page=56) gives an $n^{O(\log\log n)}$ bound for each fixed integer $r\ge2$ when the minimum degree is $\Omega(n^{1/r})$ and the number of simple paths of length exactly $r$ between any two distinct vertices is $O(1)$ in each graph. Start with ordinary closure in [Definition 4.2](main.pdf#page=15), [Lemma 4.3](main.pdf#page=16) and [Corollary 4.5](main.pdf#page=17). The random choices in Appendix C establish existence. The search for seeds is deterministic.
+For the results of Ye, Chu and Lin we use [revision 29e29d6](https://github.com/xuda-ye-math/Graph-Isomorphism/blob/29e29d675f7b545c8bfe30723417e73c52a8c200/Paper/main.pdf). The [source guide](../Pseudo-Proofs/references.md#references::ref::YCL) links each result to the relevant proof.
 
 ## Building the PDF
 

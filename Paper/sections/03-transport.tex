@@ -48,7 +48,7 @@ Intersect a composition series of $\Gamma$ with a subgroup. Each resulting facto
 \end{proof}
 
 % PP Pseudo-Proofs/1_groups/1_actions.md#1_groups/1_actions::def::size
-Let $B$ be the total bit length of the explicit input to a group calculation, including the generators, their specified images, the objects to be matched and their multiplicities. Let $v$ be the degree of the cover, including fixed points, and $a$ the largest auxiliary domain size or matrix dimension. In field calculations use the characteristic $p$ by value, and otherwise put $p=1$. For $s\Ge0$ put
+Let $B$ count the input bits, including generators, their images, objects and multiplicities. Let $v$ be the cover degree including fixed points and $a$ the largest auxiliary degree, domain size or dimension. Charge the field characteristic $p$ by value, using $p=1$ outside field calculations. For $s\Ge0$ put
 \begin{equation}\label{eq:size}
              N=\max\{16,B,v,a,t,p\},\quad r_s=\lceil\log(s+2)\rceil,\quad
              \mathfrak q_s=2^{r_s^2}.
@@ -65,7 +65,7 @@ We also use \citet[Proposition~4.17]{YCL} for a chief series, Sylow subgroups an
 
 \subsection{Conditions on a common group element}\label{sec:tables}
 
-Suppose $\Gamma$ acts on a finite index set $\Lambda$. Matching a string $c$ with a string $c'$ requires $c_i=c'_{i^g}$ for every $i\in\Lambda$. Often sending $i$ to $j$ is possible only if the map within the object at $i$ obeys a further condition. The following table can retain this information even for elements having exactly the same action on $\Lambda$.
+Let $\Gamma$ act on a finite set $\Lambda$. Matching strings requires $c_i=c'_{i^g}$ for all $i\in\Lambda$. We may also need to constrain the map inside each object, even for elements inducing the same permutation of $\Lambda$.
 
 % PP Pseudo-Proofs/1_groups/1_actions.md#1_groups/1_actions::def::table
 \begin{definition}\label{def:table}
@@ -74,29 +74,30 @@ A \emph{compatible table} in $\Gamma$ has entries $T_{ij}$, each empty or a cose
      g\in T_{ij}\ \Longrightarrow\ i^g=j,\qquad
      T_{ij}T_{i'j}^{-1}T_{i'j'}\subseteq T_{ij'}.
 \end{equation}
-A solution is a $g\in \Gamma$ with $g\in T_{i,i^g}$ for all $i\in\Lambda$. The empty table admits all of $\Gamma$.
+A solution is a $g\in \Gamma$ with $g\in T_{i,i^g}$ for all $i\in\Lambda$. If $\Lambda=\varnothing$, every element of $\Gamma$ is a solution.
 \end{definition}
 
 If $g,h,k$ solve the table, fix $i$ and put $j=i^g$, $i'=j^{h^{-1}}$ and $j'=(i')^k$. Reading the three entries in \eqref{eq:rectangle} shows that $gh^{-1}k$ satisfies the condition at $i$. Hence a nonempty solution set is a coset. For strings we keep all maps sending $i$ to $j$ if the colors agree and none otherwise. Equality of colors gives the second condition in \eqref{eq:rectangle}. Other tables may distinguish elements in the kernel of the action on $\Lambda$.
 
 % PP Pseudo-Proofs/1_groups/2_algorithms.md#1_groups/2_algorithms::prop::explicit
 \begin{proposition}\label{prop:explicit}
-Let $\Gamma=L/K$ lie in $\widehat\Gamma_t$. Intersecting two subgroup cosets in $\Gamma$, solving a compatible table in $\Gamma$ and transporting strings in an explicit action of $\Gamma$ each have bit complexity
+Let $\Gamma=L/K$ lie in $\widehat\Gamma_t$. Intersecting two subgroup cosets in $\Gamma$, solving a compatible table in $\Gamma$ and transporting strings of fixed colors in an explicit action of $\Gamma$ each have bit complexity
 \begin{equation}\label{eq:explicit}
                 (\mathfrak q_t N)^{O(1)}=2^{O(\log^2(t+2))}N^{O(1)}.
 \end{equation}
-The answer is complete on the cover $L$.
+For a nonempty answer $Ju$ the algorithm returns a lift of $u$ and at most $(v+1)^2$ generators of $\pi^{-1}(J)$ on $L$. For strings $J$ is the full source stabilizer.
 \end{proposition}
 \begin{proof}
-This is \citet[Corollary~24.12]{YCL}, with the size in \eqref{eq:size} including all the generator images and all entries. For intersection there is no index set to supply. For a table the action on indices is given by the permutations of the generators. The quoted corollary uses \citet[Proposition~7.2]{HJ26} on small string domains. Its hypotheses here concern just the quotient and the explicit action. The restrictions on the linear representations arising inside that algorithm are verified in the proof of the corollary.
+Apply \citet[Corollary~24.12]{YCL} with $d=t$ in their Definition~4.16. Counting all generator images and table entries gives $\max\{16,t,v,|\Lambda|,B\}\Le N$ by \eqref{eq:size}, with $\Lambda=\varnothing$ for intersection. For the linear parts of the internal affine tests, \citet[Lemmas~10.3 and~12.2]{YCL} supply permutation sources for nonempty sets of moving rows and for pairs acting on an elementary abelian chief factor, respectively. Short domains use \citet[Proposition~7.2]{HJ26}.
 \end{proof}
 
-A subgroup of a large symmetric group can induce a quite small group on an invariant set. We can impose a condition there without any hypothesis on the composition factors of the large group.
+On a small invariant set we can impose a condition without bounding the original group.
 
 % PP Pseudo-Proofs/1_groups/2_algorithms.md#1_groups/2_algorithms::lem::restriction
 \begin{lemma}\label{lem:small-restriction}
 Let $\Pi$ act on $U$ by $\rho$ and let $z$ represent $\Pi z$ and induce a bijection $z_U:U\to U'$. Constraining the induced map to a given coset $K\sigma$ of maps $U\to U'$ costs $(\mathfrak q_b N)^{O(1)}$ for $b=|U|$.
 \end{lemma}
+\Needspace{7\baselineskip}
 \begin{proof}
 Compute $\rho(\Pi)$ and intersect it with $K\sigma z_U^{-1}$ inside $\Sym(U)$ by Lemma~\ref{lem:sections} and Proposition~\ref{prop:explicit} with $t=\max(5,b)$. If the answer is $Jw$, lift $w$ to $\widetilde w\in \Pi$. The required family is
 \begin{equation*}
@@ -128,7 +129,7 @@ On each input with $v$ vertices take $J=S_v$ and $t=\max(5,v)$. By Lemma~\ref{le
 \end{equation*}
 Number the bits from zero, starting with the least significant, and use the same width on both sides. The last positions are fixed, so a permutation matches the coded subsets exactly when it matches the edge multisets. An empty edge gives a nonempty subset of the fixed positions. An empty list gives no subsets.
 
-Compare each input with itself by Proposition~\ref{prop:subsets} to obtain generators of both vertex automorphism groups. If the vertex counts differ, report nonisomorphism. Otherwise compare the lists on the common vertex set and return a witness or report failure. This includes $v=0$. The data have size polynomial in $(n+2)(m+1)$, while $t$ depends only on $v$. Substitution in \eqref{eq:size} gives \eqref{eq:hypergraphs}.
+Compare each input with itself by Proposition~\ref{prop:subsets} and restrict the generators to $[v]$ to obtain both vertex automorphism groups. Reject unequal vertex counts. Otherwise compare the lists and restrict a witness to $[v]$ or report failure. This includes $v=0$. The data have size polynomial in $(n+2)(m+1)$, while $t$ depends only on $v$. Substitution in \eqref{eq:size} gives \eqref{eq:hypergraphs}.
 \end{proof}
 
 % PP Pseudo-Proofs/1_groups/6_records.md#1_groups/6_records::def::family
