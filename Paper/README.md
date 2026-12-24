@@ -30,7 +30,11 @@ For the statement and applications, start with [Theorem 1](main.pdf#page=3) and 
 
 The [proof outline](../Pseudo-Proofs/README.md#reading-order) orders the arguments by dependency. In particular, [Proposition B.6](main.pdf#page=52) supplies the vector calculation for [Proposition 3.8](main.pdf#page=13), whose proof starts on [page 54](main.pdf#page=54).
 
-For the results of Ye, Chu and Lin we use [revision 29e29d6](https://github.com/xuda-ye-math/Graph-Isomorphism/blob/29e29d675f7b545c8bfe30723417e73c52a8c200/Paper/main.pdf). The [source guide](../Pseudo-Proofs/references.md#references::ref::YCL) links each result to the relevant proof.
+## Results from the bounded-degree paper
+
+The manuscript and [proof outline](../Pseudo-Proofs/references.md#references::ref::YCL) cite the [23 December version](https://github.com/xuda-ye-math/Graph-Isomorphism/blob/29e29d675f7b545c8bfe30723417e73c52a8c200/Paper/main.pdf) of the bounded-degree paper by Ye, Chu and Lin. For an action on $s$ points, the [24 December revision](https://github.com/xuda-ye-math/Graph-Isomorphism/blob/fe51ade3376d0bbd28c91dae0b2f2b1751f22b28/Paper/chapters/12-intersection.tex#L89-L105) stops subdividing each block once its size is at most $\sqrt{s}$. This changes the proof of [Proposition 12.8](https://github.com/xuda-ye-math/Graph-Isomorphism/blob/fe51ade3376d0bbd28c91dae0b2f2b1751f22b28/Paper/chapters/12-intersection.tex#L219-L235) and preserves its hypotheses and conclusion.
+
+Our [Proposition 3.6](main.pdf#page=12) uses their [Corollary 24.12](https://github.com/xuda-ye-math/Graph-Isomorphism/blob/fe51ade3376d0bbd28c91dae0b2f2b1751f22b28/Paper/chapters/24-degree.tex#L314-L323), which is identical in both versions. For $t\ge5$, the hypothesis is that every composition factor of $\Gamma=L/K$ embeds in $S_t$. There is no such restriction on $K$. Coset intersection, compatible-table matching and string transport in explicit actions each have bit cost $2^{O(\log^2(t+2))}N^{O(1)}$. For a nonempty answer $Ju$, the algorithm returns a lift of $u$ and generators of the full preimage of $J$ in $L$.
 
 ## Building the PDF
 
@@ -40,4 +44,4 @@ From this directory, use a TeX Live installation with pdfLaTeX, BibTeX and latex
 latexmk -pdf -synctex=1 -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-The master file [main.tex](main.tex) uses the build date. After repagination, check links in both homepages, the reading guides and the offline reader. The comments beginning with `% PP` in the source identify related proof entries.
+The master file [main.tex](main.tex) fixes the manuscript date at 23 December 2026. After repagination, check links in both homepages, the reading guides and the offline reader. The comments beginning with `% PP` in the source identify related proof entries.

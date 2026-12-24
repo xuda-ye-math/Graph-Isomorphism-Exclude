@@ -47,7 +47,7 @@ In general, a component contributes a coset of possible boundary labelings. Ther
 
 For two hypergraphs with at most $n$ vertices and at most $m$ explicitly listed edge occurrences each, the [hypergraph corollary](Paper/main.pdf#page=9) gives $n^{O(\log n)}(m+1)^{O(1)}$ bit operations for $n\ge2$. Repeated edges are allowed.
 
-The proof uses Neuen’s [structural results](Pseudo-Proofs/references.md#references::ref::Neuen) and the explicit-action algorithms of [Ye, Chu and Lin](https://xuda-ye-math.github.io/Graph-Isomorphism/). See the [references](Pseudo-Proofs/references.md) for the precise inputs from earlier work.
+The proof uses Neuen’s [structural results](Pseudo-Proofs/references.md#references::ref::Neuen) and the explicit-action algorithms of [Ye, Chu and Lin](https://xuda-ye-math.github.io/Graph-Isomorphism/). Their revised proof uses a square-root cut. [Corollary 24.12](Paper/README.md#results-from-the-bounded-degree-paper), which we use in Proposition 3.6, is unchanged. The [references](Pseudo-Proofs/references.md) list the precise inputs from earlier work.
 
 The [proof outline](Pseudo-Proofs/README.md#reading-order) has 22 numbered files in five chapters and a bibliography. Start with the [main theorem](Pseudo-Proofs/5_graphs/2_exclusion.md#5_graphs/2_exclusion::thm::exclusion) or follow its prerequisites in the [dependency graph](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Pseudo-Proofs/dependencies.html?graph=1). The [offline reader](Pseudo-Proofs/dependencies.html) searches 102 mathematical entries and 9 references by title, tag or page. Try **Proposition B.6** or **PDF 42**.
 
@@ -88,7 +88,7 @@ $$
 
 [超图同构推论](Paper/main.pdf#page=9) 允许重边。若每个输入超图有至多 $n$ 个顶点、显式列出至多 $m$ 条超边，则当 $n\ge2$ 时，比特复杂度为 $n^{O(\log n)}(m+1)^{O(1)}$。
 
-证明使用了 [Neuen 的结构定理](Pseudo-Proofs/references.md#references::ref::Neuen) 和 [Ye、Chu、Lin 的有界度图同构论文](https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html) 中的显式群作用算法。具体引用见[参考文献](Pseudo-Proofs/references.md)。
+证明使用了 [Neuen 的结构定理](Pseudo-Proofs/references.md#references::ref::Neuen) 和 [Ye、Chu、Lin 的有界度图同构论文](https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html) 中的显式群作用算法。该文改用平方根切分后，本文命题 3.6 所用的[推论 24.12](Paper/README.md#results-from-the-bounded-degree-paper)保持不变。具体引用见[参考文献](Pseudo-Proofs/references.md)。
 
 [证明提纲](Pseudo-Proofs/README.md#reading-order)共五章，含 22 个编号文件，另附参考文献。可以从[主定理](Pseudo-Proofs/5_graphs/2_exclusion.md#5_graphs/2_exclusion::thm::exclusion)读起，或在[交互式依赖图](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Pseudo-Proofs/dependencies.html?lang=zh&graph=1)中追溯前提。[离线阅读器](Pseudo-Proofs/dependencies.html?lang=zh)支持按标题、标签或页码检索 102 个数学条目和 9 条文献。可试搜 **命题 B.6** 或 **第 42 页**。
 
