@@ -4,11 +4,7 @@
 **Deming Chu** · Purdue University, Computer Science  
 **Zhihan Zhang** · Université de Montréal, Computer Science and Operations Research
 
-[Project page](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/) · [中文主页](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/index-zh.html) · [English](#english) · [中文](#中文)
-
-[Paper (PDF)](Paper/main.pdf) · [LaTeX source](Paper/main.tex) · [Reading guide](Paper/README.md) · [Proof outline](Pseudo-Proofs/README.md) · [Proof reader](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Pseudo-Proofs/dependencies.html) · [Dependency graph](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Pseudo-Proofs/dependencies.html?graph=1) · [BibTeX](citation.bib)
-
-**Related project** · [Graph Isomorphism at Bounded Maximum Degree is FPT](https://github.com/xuda-ye-math/Graph-Isomorphism) · [English site](https://xuda-ye-math.github.io/Graph-Isomorphism/) · [中文主页](https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html)
+[Project homepage](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/) · [Related paper](https://xuda-ye-math.github.io/Graph-Isomorphism/)
 
 ## English
 
