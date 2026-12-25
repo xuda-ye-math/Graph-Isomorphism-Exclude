@@ -20,21 +20,18 @@ abbrev Graph (n : ℕ) := SimpleGraph (Fin n)
 
 def bare (G : Graph n) : Ink n := ⟨G,fun _ => []⟩
 
-def Works (G : Graph n) (b : ℕ) := (bare G).Pass b (degree b)
+def Works (G : Graph n) (b : ℕ) := (bare G).Pass b (degree b) 0
 
 structure Room where
   n : ℕ
   pos : 0 < n
   G : Graph n
   H : Graph n
-  b : ℕ
-  lo : 2 ≤ b
-  left : Works G b
-  right : Works H b
+  plan : Settings
+  left : (bare G).Pass plan.b plan.t plan.k
+  right : (bare H).Pass plan.b plan.t plan.k
 
 variable (u : Room) (P : Pins u.n)
-
-def price (L : Labels.Port) (u : Room) := max (degree u.b) (L.price u.b)
 
 def accepts (p : Maps u.n) :=
   (∀ x y, u.G.Adj x y ↔ u.H.Adj (p x) (p y)) ∧ ∀ x y, P x y → p x = y
@@ -68,8 +65,7 @@ def trial : Round where
   n := u.n
   pos := u.pos
   ink s := if s = 0 then ⟨u.G,src u P⟩ else ⟨u.H,dst u P⟩
-  b := u.b
-  lo := u.lo
+  toSettings := u.plan
   pass s := by
     split
     · exact (pass_color u.G (fun _ => []) _).mp u.left

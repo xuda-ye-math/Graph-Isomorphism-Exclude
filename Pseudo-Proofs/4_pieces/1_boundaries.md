@@ -14,13 +14,13 @@ If two connected components attach at the same vertices, their individual extend
 
 **Definition (Marked pieces and invariant cores).**
 
-A piece $(G,S)$ is a nonempty connected induced graph $G$ with original vertex and arc colors and a designated subset $S$ called the old boundary. An isomorphism from $(G,S)$ to $(H,S')$ preserves the colors and sends $S$ onto $S'$. A root is a connected component of an input graph with $S=\varnothing$.
+A piece $(G,S)$ is a nonempty connected induced graph $G$ with original vertex and arc colors and a designated subset $S$ called the old boundary. Its interior $V(G)\setminus S$ is nonempty and induces a connected graph. An isomorphism from $(G,S)$ to $(H,S')$ preserves the colors and sends $S$ onto $S'$. A root is a connected component of an input graph with $S=\varnothing$.
 
-Suppose a rule assigns a nonempty core $D=D(G,S)$ containing $S$, equivariantly for all isomorphisms of marked pieces. For each connected component $Z$ of $G-D$ put
+Suppose a rule assigns a core $D=D(G,S)$ containing $S$ and at least one interior vertex, equivariantly under marked isomorphisms. For each connected component $Z$ of $G-D$ put
 $$
               U_Z=N_G(Z),\qquad C_Z=(G[Z\cup U_Z],U_Z).
 $$
-Here $N_G(Z)$ is the set of vertices outside $Z$ with a neighbor in $Z$, hence is contained in $D$. Call $C_Z$ a child, $Z$ its interior and $U_Z$ its boundary. The new mark on the child is just $U_Z$. The child retains the original colors. The test for the old mark $S$ takes place on $D$.
+Here $N_G(Z)$ is the set of vertices outside $Z$ with a neighbor in $Z$, hence is contained in $D$. Call $C_Z$ a child, $Z$ its interior and $U_Z$ its boundary. Each child is connected since each vertex of $U_Z$ has a neighbor in $Z$. Its new mark is just $U_Z$. The child retains the original colors. The test for the old mark $S$ takes place on $D$.
 
 ---
 

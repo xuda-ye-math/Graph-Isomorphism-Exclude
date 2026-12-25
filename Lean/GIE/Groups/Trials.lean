@@ -32,9 +32,8 @@ theorem cross (u : Room) : GI.Correct u.G u.H (free u).output := by
 structure Side where
   n : ℕ
   G : Graph n
-  b : ℕ
-  lo : 2 ≤ b
-  ready : Works G b
+  plan : Settings
+  ready : (bare G).Pass plan.b plan.t plan.k
 
 def fixes (x y : Fin n) : Pins n := pin (fun i j => i.val < x.val ∧ j = i) x.val y
 
@@ -42,7 +41,7 @@ namespace Side
 
 variable (s : Side)
 
-def diagonal (x : Fin s.n) : Room := ⟨s.n,x.pos,s.G,s.G,s.b,s.lo,s.ready,s.ready⟩
+def diagonal (x : Fin s.n) : Room := ⟨s.n,x.pos,s.G,s.G,s.plan,s.ready,s.ready⟩
 
 def prescribe (x y : Fin s.n) : Ask := ⟨s.diagonal x,fixes x y⟩
 

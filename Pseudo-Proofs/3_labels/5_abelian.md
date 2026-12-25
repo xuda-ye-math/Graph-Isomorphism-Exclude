@@ -28,13 +28,13 @@ Write $\pi:R\to K$ for this quotient. Here $M$ denotes the chief factor, while $
 
 **Lemma (A sufficient mark).**
 
-We have $P_0<K$, $K=P_0M$, $L_0<M$ and $L_0\trianglelefteq P_0$. The groups and quotient maps are computable in $(\mathfrak q_b N)^{O(1)}$ bit operations. A small explicit $K$-object fixed by $P_0$ and moved by some element of $M$ gives a certificate of strict descent.
+We have $P_0<K$, $K=P_0M$, $L_0<M$ and $L_0\trianglelefteq P_0$. The quotient, its two generating subgroups $P_0,M$ and the map $\pi$ are computable in $(\mathfrak q_b N)^{O(1)}$ bit operations. A small explicit $K$-object fixed by $P_0$ and moved by some element of $M$ gives a certificate of strict descent.
 
 **Proof.**
 
 Minimality of $i$ gives $P_0<K$. The choice of $i$ gives $K=P_0M$. If $M\le P_0$ then $P_0=K$, so $L_0<M$. Since $M$ is normal in $K$, $P_0$ normalizes $L_0$.
 
-Find the series by [calculus](../1_groups/2_algorithms.md#1_groups/2_algorithms::prop::calculus), testing $\Theta R_i=R$ by generating the product and comparing orders. Restrict the quotient homomorphism $R\to R/R_i$ to $\Theta R_{i-1}$. Its kernel is $R_i\cap\Theta R_{i-1}$ and contains $R_{i-1}$. Modulo $R_{i-1}$ it gives $L_0$. The groups and maps therefore require only polynomial time in the original degree and generator data. For the mark use
+Find the series by [calculus](../1_groups/2_algorithms.md#1_groups/2_algorithms::prop::calculus), testing $\Theta R_i=R$ by generating the product and comparing orders. Reduce the generators of $R,\Theta,R_i$ modulo $R_{i-1}$. No computation of the intersection $L_0$ is required. For the mark use
 $$
                    J=\pi^{-1}(\operatorname{Stab}_K(Z)).
 $$
@@ -71,7 +71,7 @@ If $M$ is elementary abelian, a certificate of strict descent with $J=\pi^{-1}(P
    $$
    This proves the right action law on every pair in $\Omega$.
 
-3. **The mark.** Put $Z(x)=\{(\lambda,x\lambda):\lambda\in\mathcal L\}$. The displayed formulas give $Z(x)^g=Z(xD_g+a_g)$. Equality $Z(x)=Z(y)$ implies $(x-y)\lambda=0$ for every $\lambda$, hence $x=y$ by the spanning assertion. It follows that the stabilizer of $Z(0)$ is precisely $P_0$. Use [supplement](#3_labels/5_abelian::lem::supplement). The domain size is $p|\mathcal L|\le\mathfrak q_b^{O(1)}$ since $p\le b$. The prime here records a section of $R$. A later comparison of these subsets chooses its own auxiliary prime. $\blacksquare$
+3. **The mark.** Mark the zero right sides $Z=\{(\lambda,0):\lambda\in\mathcal L\}$. The elements of $P_0$ permute these names. For any $g$ the first coordinates still run through $\mathcal L$, so all new right sides vanish precisely when $a_g$ annihilates $\mathcal L$. By spanning this is equivalent to $a_g=0$, hence to $g\in P_0$. Apply [supplement](#3_labels/5_abelian::lem::supplement). The domain size is $p|\mathcal L|\le\mathfrak q_b^{O(1)}$ since $p\le b$. The prime here records a section of $R$. A later comparison of these subsets chooses its own auxiliary prime. $\blacksquare$
 
 ---
 

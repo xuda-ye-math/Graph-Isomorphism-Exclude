@@ -24,11 +24,18 @@ If $\sigma$ is an isomorphism from $G$ to $H$, all such isomorphisms form the co
 
 ### Lean verification
 
-**Lean 4 has verified [Theorem 1](Paper/main.pdf#page=3) and [Corollary 2.4](Paper/main.pdf#page=9).** The [graph theorem](Lean/GIE/Integration/Classification.lean#L18-L25) binds the running time and the complete output to one deterministic program. The two graphs may have different orders. The [hypergraph theorem](Lean/GIE/Integration/Classification.lean#L27-L35) charges for reading every incidence row, including repeated and empty edges.
+**Lean 4 verifies the bit bounds and outputs for graph and hypergraph isomorphism, the closure results in Section 4 and the parameter choices in Appendix A.** The [verification page](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/verification.html) explains the machine, the encodings and the hypotheses of each result.
 
-The [graph proof](Lean/GIE/Integration/Main.lean#L32-L43) states its classification hypothesis explicitly as `GI.CFSG`. The [bounded-degree library](Lean/External/Graph-Isomorphism/Equivalence/Classification.lean#L17-L24) derives it from [AxiomMath’s proof of the classification of finite simple groups](https://github.com/AxiomMath/CFSG) in the [Tau Ceti](https://github.com/TauCetiProject/TauCeti) formulation. The final theorems apply this proof and have no outstanding classification hypothesis.
+| Paper | What the program guarantees | Lean |
+| --- | --- | --- |
+| [Theorem 1](Paper/main.pdf#page=3) | The input consists of two uncolored graphs. The program returns both generating sets even when the orders differ. | [Graph theorem](Lean/GIE/Integration/Classification.lean#L18-L25) |
+| [Corollary 2.4](Paper/main.pdf#page=9) | Both the vertex-list and incidence-matrix encodings allow repeated and empty hyperedges. Decoding counts toward the bit bound. | [Hypergraphs](Lean/GIE/Integration/Classification.lean#L27-L35) |
+| [Proposition 4.4](Paper/main.pdf#page=16) and [Corollary 4.5](Paper/main.pdf#page=17) | The closure procedure rejects or returns a coset covering all genuine restrictions. A spanning tuple in the first graph suffices to describe every isomorphism, and the program finds one. | [Closures](Lean/GIE/Integration/Classification.lean#L37-L41) and [tuples](Lean/GIE/Integration/Classification.lean#L43-L46) |
+| [Proposition A.2](Paper/main.pdf#page=45) and [Corollary A.3](Paper/main.pdf#page=46) | With a supplied triple the program pays for checking it. Given only the graphs, a single run meets the bound for every common successful triple. | [Test](Lean/GIE/Integration/Classification.lean#L48-L51) and [simultaneous bound](Lean/GIE/Integration/Race.lean#L48-L62) |
 
-The [verification page](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/verification.html) presents the bit RAM and the Lean interfaces. The [verification guide](Lean/README.md#verification) and [build log](Lean/Build.log) distinguish the 503 modules compiled on 25 December 2026 from the reused GI and Mathlib libraries and the supplied classification artifacts.
+The [graph proof](Lean/GIE/Integration/Main.lean#L32-L43) states its classification hypothesis explicitly as `GI.CFSG`. The [bounded-degree library](Lean/External/Graph-Isomorphism/Equivalence/Classification.lean#L17-L24) derives it from [AxiomMath’s proof of the classification of finite simple groups](https://github.com/AxiomMath/CFSG) in the [Tau Ceti](https://github.com/TauCetiProject/TauCeti) formulation. The [final module](Lean/GIE/Integration/Classification.lean#L18-L66) supplies this proof for all the results above.
+
+The [25 December 2026 run](Lean/Build.log#L2335-L2336) compiled **579 modules** from source. The [audit](Lean/Verification/GlobalAudit.lean) checked 944 theorem roots and 174 direct proof dependencies. The [verification guide](Lean/README.md#verification) identifies the reused GI and Mathlib libraries and the separately supplied classification artifacts.
 
 ### Why a small boundary matters
 
@@ -55,7 +62,7 @@ The proof uses Neuen’s [structural results](Pseudo-Proofs/references.md#refere
 
 The [proof outline](Pseudo-Proofs/README.md#reading-order) has 22 numbered files in five chapters and a bibliography. Start with the [main theorem](Pseudo-Proofs/5_graphs/2_exclusion.md#5_graphs/2_exclusion::thm::exclusion) or follow its prerequisites in the [dependency graph](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Pseudo-Proofs/dependencies.html?graph=1). The [offline reader](Pseudo-Proofs/dependencies.html) searches 102 mathematical entries and 9 references by title, tag or page. Try **Proposition B.6** or **PDF 42**.
 
-Open the [homepage](index.html) or [Lean verification page](verification.html) locally. Keep `Paper/` and `Pseudo-Proofs/` side by side for the links to the 57-page manuscript.
+Open the [homepage](index.html) or [Lean verification page](verification.html) locally. Keep `Paper/` and `Pseudo-Proofs/` side by side for the links to the 56-page manuscript.
 
 ## 中文
 
@@ -75,11 +82,18 @@ $$
 
 ### Lean 形式化验证
 
-**Lean 4 已验证[定理 1](Paper/main.pdf#page=3) 和[推论 2.4](Paper/main.pdf#page=9)。** [图同构定理](Lean/GIE/Integration/Classification.lean#L18-L25) 对同一个确定性程序证明了时间上界和完整输出的正确性。即使两图顶点数不同，也必须返回两组生成集。[超图同构定理](Lean/GIE/Integration/Classification.lean#L27-L35) 还计入了读取每一行关联矩阵的费用，包括重复边和空边。
+**Lean 4 已验证图与超图同构的比特复杂度和输出、第 4 节的闭包与元组结果，以及附录 A 的参数选择界。** [验证页](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/verification-zh.html)介绍了计算模型、输入编码及各项结论的适用条件。
 
-[图算法的证明](Lean/GIE/Integration/Main.lean#L32-L43) 将有限单群分类定理显式写成前提 `GI.CFSG`。[最大度项目的 Lean 库](Lean/External/Graph-Isomorphism/Equivalence/Classification.lean#L17-L24) 从 [AxiomMath](https://github.com/AxiomMath/CFSG) 已证明的 [Tau Ceti](https://github.com/TauCetiProject/TauCeti) 版本推出这一前提。最终定理已代入该证明，无需再假设分类定理。
+| 论文 | 程序保证 | Lean |
+| --- | --- | --- |
+| [定理 1](Paper/main.pdf#page=3) | 输入只有两张无色图。即使顶点数不同，程序也返回两个完整自同构群各自的生成集。 | [图同构定理](Lean/GIE/Integration/Classification.lean#L18-L25) |
+| [推论 2.4](Paper/main.pdf#page=9) | 顶点列表和关联矩阵两种编码都允许重复超边和空超边，解码费用计入比特复杂度。 | [超图同构](Lean/GIE/Integration/Classification.lean#L27-L35) |
+| [命题 4.4](Paper/main.pdf#page=16) 和[推论 4.5](Paper/main.pdf#page=17) | 闭包算法或拒绝，或返回一个陪集，覆盖所有满足种子约束的同构在闭包上的限制。若第一张图存在闭包覆盖全图的元组，程序能自行找到并描述全部同构。 | [闭包](Lean/GIE/Integration/Classification.lean#L37-L41)与[元组](Lean/GIE/Integration/Classification.lean#L43-L46) |
+| [命题 A.2](Paper/main.pdf#page=45) 和[推论 A.3](Paper/main.pdf#page=46) | 给定参数三元组时，检验费用计入上界。只给两张图时，每个在两图上均成功的三元组都给出同一次运行的时间上界。 | [参数检验](Lean/GIE/Integration/Classification.lean#L48-L51)与[统一时间界](Lean/GIE/Integration/Race.lean#L48-L62) |
 
-[验证页](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/verification-zh.html) 展示了比特 RAM 的计费方式和 Lean 定理接口。[复核指南](Lean/README.md#verification)和[构建日志](Lean/Build.log) 区分了 2026 年 12 月 25 日从源码编译的 503 个模块、复用的 GI 和 Mathlib 库，以及单独提供的分类定理编译产物。
+[图算法的证明](Lean/GIE/Integration/Main.lean#L32-L43) 将有限单群分类定理显式写成前提 `GI.CFSG`。[最大度项目的 Lean 库](Lean/External/Graph-Isomorphism/Equivalence/Classification.lean#L17-L24) 从 [AxiomMath](https://github.com/AxiomMath/CFSG) 已证明的 [Tau Ceti](https://github.com/TauCetiProject/TauCeti) 版本推出这一前提。[最终模块](Lean/GIE/Integration/Classification.lean#L18-L66)已为上述各项结论代入该证明。
+
+[2026 年 12 月 25 日的验证](Lean/Build.log#L2335-L2336)从源码编译了 **579 个模块**。[全局审计](Lean/Verification/GlobalAudit.lean)从 944 条定理追溯所用公理，并核对了 174 条直接证明依赖。[复核指南](Lean/README.md#verification)列出了复用的 GI 和 Mathlib 库及单独提供的分类定理编译产物。
 
 ### 小边界上的匹配问题
 
@@ -104,6 +118,6 @@ $$
 
 [证明提纲](Pseudo-Proofs/README.md#reading-order)共五章，含 22 个编号文件，另附参考文献。可以从[主定理](Pseudo-Proofs/5_graphs/2_exclusion.md#5_graphs/2_exclusion::thm::exclusion)读起，或在[交互式依赖图](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Pseudo-Proofs/dependencies.html?lang=zh&graph=1)中追溯前提。[离线阅读器](Pseudo-Proofs/dependencies.html?lang=zh)支持按标题、标签或页码检索 102 个数学条目和 9 条文献。可试搜 **命题 B.6** 或 **第 42 页**。
 
-[中文主页](index-zh.html)和 [Lean 验证页](verification-zh.html)均可在本地打开。请保持 `Paper/` 和 `Pseudo-Proofs/` 两个目录并列，以便跳转到 57 页手稿的对应页面。
+[中文主页](index-zh.html)和 [Lean 验证页](verification-zh.html)均可在本地打开。请保持 `Paper/` 和 `Pseudo-Proofs/` 两个目录并列，以便跳转到 56 页手稿的对应页面。
 
 Questions and corrections · 问题与建议请联系 [Xuda Ye](mailto:ye481@purdue.edu)。

@@ -22,12 +22,14 @@ log=Path('Build.log')
 target='Verification.GlobalAudit'
 driver=Path('Verification/guard')
 local_names={'GIE','Verification','Equivalence'}
-counts={'GIE':467,'Equivalence':35,'Verification':1}
+counts={'GIE':543,'Equivalence':35,'Verification':1}
 total=sum(counts.values())
 ngi=22914
+root_count=944
+edge_count=174
 girev='9e749ecf3ff5f4bfbb83c4759cb27442e3762acf'
-gie_sha='b7256a476baf8e48cc79cdf1f65033fc91b84f2de78d3e0bf76b99b516d88f87'
-name_sha='f3c5572672ba96317b6f64ceaebecce431f6fdc2154e8f72660585480d0c74a5'
+gie_sha='7ff56aebf769f98d80735520d75b5a260b36fbbb57db62f1a1a614b3ad8bebb0'
+name_sha='7c3c4f5f994df5ff207c0a6149a4ed7572e69894eaf2b17db229f6b64c80abd7'
 math_all='22362ef75a1718d4036d5d3832691523f76d3fbdb781727e51407942b84d2a60'
 products=('.olean','.olean.private','.olean.server','.ir','.ir.sig','.ilean')
 
@@ -194,7 +196,7 @@ def checked_products(base, sources):
     return h.hexdigest()
 
 def layout(stage):
-    allowed={'.lake','External','GIE','Verification','PLAN.md','README.md','Build.log',
+    allowed={'.lake','External','GIE','Verification','README.md','Build.log',
              'lakefile.toml','lake-manifest.json','lean-toolchain'}
     for p in Path('.').iterdir():
         require(p.name in allowed and not p.is_symlink(), 'Unknown or linked entry: '+str(p))
@@ -318,7 +320,8 @@ def sources(stage=objects):
     require((len(deps),len(tau),len(external),len(bridge))==(407,1941,22914,35),'Unexpected GI closure')
     active_set=close([target],graph)|deps|tau
     require(active_set==set(src) and external<=active_set,'Orphaned source files: '+str(sorted(set(src)-active_set)[:5]))
-    require(not (bridge & close(['GIE.Integration.Main'], graph)), 'Conditional proof imports the bridge')
+    conditional={n for n in src if namespace(n)=='GIE' and n!='GIE.Integration.Classification'}
+    require(not (bridge & close(conditional,graph)), 'Conditional proof imports the bridge')
     require(bridge <= close(['GIE.Integration.Classification'], graph), 'Missing application of the bridge')
     require(len(list(graphlib.TopologicalSorter(graph).static_order()))==len(src),'Bad source graph')
     local_set=active_set-external
@@ -365,8 +368,8 @@ def audit_report(text):
     declared=source.split('let auditNames := [')[1].split(']')[0]
     names=re.findall(r'``([\w.]+)',declared)
     rows=re.findall(r'^(\S+) depends on axioms \[([^\]\n]*)\]$',text,re.M)
-    require(len(names)==len(set(names))==560 and [k for k,_ in rows]==names and
-            text.splitlines().count('Checked 560 theorem roots.')==1,'Missing or duplicated theorem check')
+    require(len(names)==len(set(names))==root_count and [k for k,_ in rows]==names and
+            text.splitlines().count(f'Checked {root_count} theorem roots.')==1,'Missing or duplicated theorem check')
     for n,axs in rows:
         require(not axs or set(axs.split(', '))<={'propext','Classical.choice','Quot.sound'},
                 'Unexpected axiom list for '+n)
@@ -374,7 +377,7 @@ def audit_report(text):
     links=[(k,d) for k,ds in re.findall(r'\(``([\w.]+),\s*\[([^\]]+)\]\)',required)
            for d in re.findall(r'`{1,2}([\w.]+)',ds)]
     seen=re.findall(r'^Proof dependency (\S+) -> (\S+)$',text,re.M)
-    require(len(links)==len(set(links))==29 and seen==links,'Incorrect bridge or proof dependency checks')
+    require(len(links)==len(set(links))==edge_count and seen==links,'Incorrect bridge or proof dependency checks')
 
 def records(path,names,final=False):
     raw=path.read_bytes()
@@ -479,7 +482,8 @@ def build(jobs,cg,stage):
     require(not any(int(l.split()[1]) for l in (cg/'memory.events').read_text().splitlines()
                     if l.split()[0] in ('oom','oom_kill')),'A memory limit was exceeded')
     print('Peak service memory (bytes):',(cg/'memory.peak').read_text().strip(),flush=True)
-    print('PASS 503 fresh modules, 22914 pinned GI modules, 560 theorem roots, 29 proof dependencies.',flush=True)
+    print(f'PASS {total} fresh modules, {ngi} pinned GI modules, {root_count} theorem roots, '
+          f'{edge_count} proof dependencies.',flush=True)
 
 def worker(jobs,stage):
     require(stage.parent==Path('.lake') and re.fullmatch(r'gie-[\w-]+',stage.name),'Bad stage')
@@ -522,7 +526,8 @@ def launch(stage):
     proc=None
     with os.fdopen(os.open(log,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_APPEND,0o644),'w',buffering=1) as out:
         try:
-            print(f'[0/{total}] START GIE 467   Equivalence 35   Verification 1   GI cache 22914',now(),file=out)
+            print(f"[0/{total}] START GIE {counts['GIE']}   Equivalence {counts['Equivalence']}   "
+                  f"Verification {counts['Verification']}   GI cache {ngi}",now(),file=out)
             print('Development replay with GI reuse. No external inputs are counted as rebuilt.',file=out)
             print('Limits:',jobs,'slots, 12 GiB each,',cap,'GiB total, 12 GiB host reserve.',file=out)
             proc=sp.Popen(cmd,stdout=out,stderr=sp.STDOUT,env=env,stdin=sp.DEVNULL)

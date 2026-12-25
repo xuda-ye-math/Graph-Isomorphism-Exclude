@@ -80,60 +80,31 @@ The group $Y$ permutes $(\delta+2)^{O(1)}$ labels. Its maps $D_{\alpha,g}:W_\alp
 The construction and the complete transport of two given lines of $W_\alpha$ under the label stabilizer $Y_\alpha$ each take $(\mathfrak q_t N)^{O(1)}$ bit operations.
 \end{lemma}
 \begin{proof}
-By Lemma~\ref{lem:sections} each simple section of $Y$ embeds in $S_t$. In particular $\mu(T_\nu)\Le t$. We use \citet[Proposition~4.18]{YCL} with parameter $t$ to construct the letter actions. The permutation degree $v$ enters only the polynomial factor of the running time. For each simple factor in \eqref{eq:tensor} its stabilizer induces a group between the inner and the full automorphism groups of $T_\nu$. The factor itself supplies the inner automorphisms. An element inducing the identity changes the lifts by a character of $T_\nu$, trivial by perfectness. Its matrix then centralizes their span, so it is scalar by Lemma~\ref{lem:tensor}. This gives the projective action required on each factor.
+The leaf is absolutely simple by Lemma~\ref{lem:split}. Its projective factors are those of Lemma~\ref{lem:tensor}, and every simple section of $Y$ embeds in $S_t$ by Lemma~\ref{lem:sections}. Thus we can use the refined projections of \citet[Lemma~7.20, Definition~7.21 and Lemma~23.16]{YCL}. They give \eqref{eq:leaf-projections} with polynomially many labels and polynomial total dimension in $\delta+2$. We keep every label, even when the vector being tested has zero image.
 
-Apply \citet[Lemma~7.20, Definition~7.21 and Lemma~23.16]{YCL} with composition bound $t$. Group the four copies of each factor. For each active elementary abelian layer of prime exponent $r$ use the joint eigenlines of the commuting tensor operators in \citet[Lemma~7.10]{YCL}. They are permuted by $Y$ and an extension of degree $r$ over $E$ suffices. Each such $r$ divides $d_\ell$. Taking the least common multiple of these exponents gives a common field with $[F:E]\Le\delta$ by \eqref{eq:tensor}.
-
-For $T_\nu\simeq A_j$ with $j\Ge7$ we need to count the possible distinguished sets of letters. Among the successful sizes in the dual line construction of \citet[Proposition~7.11 and Lemma~7.12]{YCL}, choose $s_\nu$ minimizing $2^s\binom{j}{s}$. The full bound there gives
+The kernels move with the labels. For any linear section $s_\alpha$ of $\pi_\alpha$ we may therefore use
 \begin{equation*}
-       2^{s_\nu}\binom{j}{s_\nu}\Le e_\nu^{32},\qquad
-       \binom{j}{s_\nu}^{4}\Le e_\nu^{128}.
+                 D_{\alpha,g}=s_\alpha\rho(g)^{\otimes4}\pi_{\alpha^g}.
 \end{equation*}
-Use the same family of subsets on all four copies, transporting it to like factors by the chosen identifications. The second bound counts the ordered quadruples of subsets. Since the product of the alternating factor dimensions is at most $\delta$, their combined contribution is at most $\delta^{128}$. The elementary abelian layers contribute at most $\prod_\ell d_\ell^4\Le\delta^4$ labels. Using the identity on all remaining factors gives at most $\delta^{132}$ labels in total.
+Changing the section changes the lift of a vector by an element of the kernel, which is killed at the other end. This proves the first identity of \eqref{eq:leaf-transitions}, and surjectivity gives the second. In particular these transitions retain the scalars.
 
-On each remaining type the refinement either keeps the fourth power or replaces it by a separating family of one-dimensional quotients. For some absolute $C'$ this multiplies the label count by at most
+On lines the action of $Y_\alpha$ factors through its image $A_\alpha$ in the formal group $P_\alpha$ of local actions and permutations of like slots. We use \citet[Proposition~24.8]{YCL} before the estimate involving a permutation source. It gives a subgroup $P_\alpha^1$, a surjection $\theta:\widehat P\to P_\alpha^1$ and the groups
 \begin{equation*}
-       \prod_{\nu\ \mathrm{refined}}(e_\nu+2)^{C'}
-       \Le \prod_{\nu\ \mathrm{refined}}e_\nu^{2C'}\Le\delta^{2C'},
+       A_\alpha^1=A_\alpha\cap P_\alpha^1,\qquad
+       \widetilde A_\alpha=\theta^{-1}(A_\alpha^1).
 \end{equation*}
-since $e_\nu\Ge2$. Each target has dimension at most $\delta^4$, so the total dimension and the number of ordered label pairs are polynomial in $\delta$.
+The formal group permits independent local choices. The full preimage $\widetilde A_\alpha$ keeps the relations among these choices imposed by the original action.
 
-Each local map into a sum of targets has a linear retraction. Tensor the retractions and distribute over the sums to get the joint injectivity in \eqref{eq:leaf-projections}. The kernel of a tensor of surjections is the sum of the tensor subspaces with one factor in the corresponding kernel, as is seen in bases extending bases of these kernels. Thus the kernels move with the labels. For any section $s_\alpha$ with $s_\alpha\pi_\alpha=1$ put
-\begin{equation*}
-             D_{\alpha,g}=s_\alpha\rho(g)^{\otimes4}\pi_{\alpha^g}.
-\end{equation*}
-The moving kernels give independence of the section and the first identity in \eqref{eq:leaf-transitions}. Surjectivity gives the second. Thus the transitions retain the exact scalars of the fourth tensor power. The original vectors may still differ by a fourth root of unity.
-
-Fix a label $\alpha$. By \citet[Definition~7.22 and Lemma~7.23]{YCL} the stabilizer $Y_\alpha$ maps into a group $P_\alpha$ with independent local actions and permutations within each type. Types separate chief layers. For $A_j$ with $j\Ge7$ they also distinguish orbits of the ordered quadruple of subsets under the induced automorphism group. The local action retains their union and the complementary sign when present. Omit factors projected onto lines. For the projective comparison use the actual image $A_\alpha$ of $Y_\alpha$ in $P_\alpha$.
-
-Apply \citet[Proposition~24.8]{YCL} before the source estimate in their Corollary~24.9. It gives $P_\alpha^1\Le P_\alpha$ and a surjection $\theta:\widehat P\to P_\alpha^1$. Pull the projective action back along $\theta$. The ambient group is $\widehat P$ and the subgroup for the comparison is
-\begin{equation*}
-     \widetilde A_\alpha=\theta^{-1}(A_\alpha^1),\qquad
-                       A_\alpha^1=A_\alpha\cap P_\alpha^1.
-\end{equation*}
-For $a,b\in A_\alpha$ we have $A_\alpha^1a=A_\alpha^1b$ exactly when $ab^{-1}\in P_\alpha^1$. This membership test lets us traverse the cosets in the actual image and obtain Schreier generators of $A_\alpha^1$. Lift them and include $\ker\theta$. Thus the construction needs no general subgroup intersection in $P_\alpha$.
-
-In this construction every position is light in the sense of \citet[Definition~24.1]{YCL}. Indeed, each original $T_\nu$ is a section of $\Gamma$, so $p\nmid |T_\nu|$. A large classical group in defining characteristic $p$ contains the nontrivial elementary abelian $p$-subgroup constructed in the proof of Lemma~\ref{lem:ordinary-index}. Thus case~\textup{(ii)} of \citet[Lemma~23.16]{YCL} cannot occur.
-
-Take $u_\star=\max\{64,129\lceil\log(\delta+2)\rceil\}$ and $\lambda_\star=\lceil\log(u_\star+2)\rceil$. A position of dimension $n_i$ over $E_i$ has weight $w_i=n_i\lceil\log |E_i|\rceil$. A single letter has weight one. Write $W=\sum_i w_i$. A position is light when $w_i<\lambda_\star$. Let $c_\nu$ count the letters in the union of the four distinguished sets at an alternating factor. Then
-\begin{equation*}
-          \sum_\nu c_\nu\Le4\sum_\nu s_\nu\Le128\log\delta,
-\end{equation*}
-where both sums run over these factors. The cover fixes individually the names of the $l$ factors with $c_\nu+2\Ge\lambda_\star$. Since $l\Le\log\delta$, for $l>0$ this costs at most
-\begin{equation*}
-      \log(l!)\Le l\log l\Le l\lambda_\star
-         \Le128\log\delta+2l
-\end{equation*}
-in log index. For $l=0$ there is no cost. At each fixed factor the further restriction has bounded index by \citet[Proposition~24.8]{YCL} and the retained letters have weight one. Each other alternating factor with $j\Ge7$ contributes one position of weight $c_\nu+2<\lambda_\star$.
-
-Every remaining simple factor whose entire fourth power is retained falls under case~\textup{(i)}. Restricting its local group to the identity costs at most $|\Aut(T_\nu)|\Le |T_\nu|^2$ in the index, with $\log|T_\nu|=O(\log\mu(T_\nu))$. A position of weight one still records permutations of like factors. There are at most $128\log\delta$ individual letters and at most $\log\delta$ other positions. Thus the number of positions is at most $u_\star$, and the index and the total weight $W$ satisfy
+Put $u_\star=\max\{64,129\lceil\log(\delta+2)\rceil\}$. The cover has at most $u_\star$ positions. A position represented on an $n_i$-dimensional space over $E_i$ has weight $n_i\lceil\log |E_i|\rceil$, and an individual letter has weight one. Write $W$ for the total weight. By \citet[equations (24.9)--(24.11)]{YCL} and \eqref{eq:nonmodular-weight},
 \begin{equation}\label{eq:nonmodular-cover}
        \log[A_\alpha:A_\alpha^1]+W+u_\star
        =O\bigl(\log(\delta+2)+\Sigma\bigr)=O\bigl(\log(\delta+2)\bigr).
 \end{equation}
-Lemma~\ref{lem:nonmodular-weight} counts the original factors with multiplicity, including those later projected onto lines. Each comparison has input size $(\mathfrak q_t N)^{O(1)}$. The construction and coset enumeration cost $2^{O(\log(\delta+2)+\Sigma)}(\mathfrak q_t N)^{O(1)}$.
+The sum $\Sigma$ still counts every original slot with multiplicity. Constructing the cover and listing the right cosets of $A_\alpha^1$ in $A_\alpha$ takes $2^{O(\log(\delta+2)+\Sigma)}(\mathfrak q_t N)^{O(1)}$ bit operations.
 
-In each coset $A_\alpha^1a$ move the target line back by $a^{-1}$. All positions are light, so \citet[Lemma~24.2]{YCL} with the scalar algebra on $W_\alpha$ gives the full line transporter in $\widetilde A_\alpha$. All lifts of one image agree on lines. Project by $\theta$, restore $a$ on the right and merge the successful pieces by Lemma~\ref{lem:merge}. Take the full inverse image in $Y_\alpha$, retaining even elements that act by scalars. By \eqref{eq:nonmodular-cover} and $\delta\Le N$, the total cost over the cosets is
+In this cover only a large classical factor in defining characteristic $p$ can give a position of weight at least $\lceil\log(u_\star+2)\rceil$. Such a group contains a nontrivial $p$-subgroup by the construction in Lemma~\ref{lem:ordinary-index}. As the group is a section of $\Gamma$, this is impossible. Thus every position is light in the sense of \citet[Definition~24.1]{YCL}.
+
+In each coset $A_\alpha^1a$ move the target line back by $a^{-1}$. Apply \citet[Lemma~24.2]{YCL} with the scalar algebra on $W_\alpha$ to obtain the full line transporter in $\widetilde A_\alpha$. All lifts of one image agree on lines. Project by $\theta$, restore $a$ on the right and merge the successful pieces by Lemma~\ref{lem:merge}. Take the full inverse image in $Y_\alpha$, retaining even elements that act by scalars. By \eqref{eq:nonmodular-cover} and $\delta\Le N$, the total cost over the cosets is
 \begin{equation*}
        [A_\alpha:A_\alpha^1]\,2^{O(W+u_\star)}(\mathfrak q_t N)^{O(1)}
                      =(\mathfrak q_t N)^{O(1)}.
@@ -152,7 +123,7 @@ We shall use the scalar comparison of \citet[Lemmas~5.18 and~5.19]{YCL} twice. S
 \end{equation}
 Read the scalars at any nonzero coordinate of $w$. The second rule is a homomorphism, and the required elements of $Lf$ form $\chi^{-1}(\lambda)f$.
 
-For completeness put $\Lambda_v=\operatorname{lcm}(1,\ldots,v)$, taking the empty value to be one. Every permutation on $v$ points has order dividing $\Lambda_v$. Reject if $\lambda^{\Lambda_v}\ne1$. For each maximal prime power $q^a$ dividing $\Lambda_v$, raise both sides of $\chi(l)=\lambda$ to the power $\Lambda_v/q^a$. The resulting homomorphism acts by multiplication on the orbit of $1$, of size at most $q^a\Le v$. Use the generator images to find the full transporter to the prescribed value, rejecting if it lies outside the orbit. The exponents $\Lambda_v/q^a$ together with $\Lambda_v$ have greatest common divisor one, so intersecting these answers gives the exact fiber. For $\Lambda_v=1$ the initial test suffices. The integers used have polynomial bit length. We can impose the tests successively by Section~\ref{sec:maps} without listing the multiplicative group of the field.
+The cited scalar algorithm computes this whole fiber in polynomial time from the original permutation presentation. It works on any subcoset of the line transporter. This is why we kept the genuine transitions in \eqref{eq:leaf-transitions}.
 
 Return $Y$ for two zero vectors and reject a single zero. Otherwise write
 \begin{equation*}
@@ -179,34 +150,24 @@ Nonmodular vector transport takes $(\mathfrak q_t N)^{O(1)}$ deterministic bit o
 \begin{proof}
 In dimension zero return $\Gamma$. Since $p\nmid |\Gamma|$, every submodule has an invariant complement. Find a simple submodule by the algorithms in Section~\ref{sec:one-summand}. Solve linear equations for an equivariant retraction onto it, which exists by averaging, and continue on the kernel. Each summand obtained this way is invariant, even in the presence of isomorphic copies. Intersect the complete comparisons on these summands inside $\Gamma$ by Proposition~\ref{prop:explicit}.
 
-Take a simple summand of prime-field dimension $u$. Pass to its endomorphism field and split as in Lemma~\ref{lem:split}. We use only simplicity here and charge the characteristic by value. At a homogeneous leaf use Lemma~\ref{lem:nonmodular-leaf}.
+Fix one simple summand $V$ of prime-field dimension $u$ and denote its two vectors again by $x,y$. Follow just one path in Lemma~\ref{lem:split} with $\Gamma$ in place of $R$. This uses only simplicity, with the characteristic charged by value. Restrict the surjection in \eqref{eq:leaf} to $1\otimes V$ to obtain a $Y$-equivariant map $\pi:V\to X$ over $\F_p$. It need not be onto. It is nonzero, since $1\otimes V$ spans the domain over $E$.
 
-At a split keep all $z$ summands $X_i$ over the extended field. Write $Y$ for the current group, $x_i,y_i$ for the components of the two vectors and $F_{i,g}:X_i\to X_{i^g}$ for the restriction of $g\in Y$.
+How much of a vector can we see through this one map? Enumerate the right cosets $Yr_i$ of $Y$ in $\Gamma$, with $1\Le i\Le k=[\Gamma:Y]\Le u$. Write $wg$ for the action of $g$ on a vector $w$, and put $\Phi_i(w)=\pi(wr_i^{-1})$. If $i^g=j$ then $r_i g r_j^{-1}\in Y$, so
+\begin{equation}\label{eq:translates}
+       \Phi_j(wg)=\pi\bigl((wr_i^{-1})(r_i g r_j^{-1})\bigr)
+                  =\Phi_i(w)(r_i g r_j^{-1}).
+\end{equation}
+Thus the common kernel of the $\Phi_i$ is $\Gamma$-invariant. It is proper because $\pi\ne0$ and hence is zero by simplicity. The translates therefore determine the vector.
 
-For each ordered pair $i,j$ choose $h\in Y$ with $i^h=j$, possible by transitivity. Every element carrying $i$ to $j$ has the form $lh$ with $l\in Y_i$. Recurse in the stabilizer $Y_i$ and restore $h$ on the right to obtain the entry
-\begin{equation*}
-            T_{ij}=\{lh:l\in Y_i,\ x_i F_{i,l}=y_j F_{i,h}^{-1}\}.
-\end{equation*}
-Each entry is empty or a coset since the recursive answer is complete. For $g\in T_{ij}$, $k\in T_{i'j}$ and $w\in T_{i'j'}$, the product $gk^{-1}w$ carries $x_i$ through $y_j$ and $x_{i'}$ to $y_{j'}$. This proves \eqref{eq:rectangle}. Apply Proposition~\ref{prop:explicit} in $Y$ itself, since elements fixing all summand names may still move the vectors. The table imposes all component equalities on one element. Extension of scalars reflects equality.
+We can now use a single table on the cosets. For each pair of indices form
+\begin{equation}\label{eq:induced-table}
+              T_{ij}=r_i^{-1}\{a\in Y:\Phi_i(x)a=\Phi_j(y)\}r_j .
+\end{equation}
+Lemma~\ref{lem:nonmodular-leaf} computes the middle set. A nonempty entry is a right coset in $\Gamma$ whose elements carry $i$ to $j$. In the product $T_{ij}T_{i'j}^{-1}T_{i'j'}$ the inner representatives cancel. The three maps on the leaf carry $\Phi_i(x)$ through $\Phi_j(y)$ and $\Phi_{i'}(x)$ to $\Phi_{j'}(y)$, proving \eqref{eq:rectangle}.
 
-Count nodes using the dimension $a$ over the current field $E$. There are at most $z^2$ children of dimension $a/z$ over the new field $E'$. Hence
-\begin{equation*}
-         \sum_{\mathrm{children}} a_{\mathrm{child}}^3
-             \Le z^2(a/z)^3=a^3/z\Le a^3/2.
-\end{equation*}
-At depth $d$ the sum of cubed dimensions is at most $u^3/2^d$. Each node contributes at least one, so the geometric series gives at most $2u^3$ nodes for this summand. If the original space has dimension $n_0$ and its simple summands have dimensions $u_i$, the recursion uses at most $2\sum_i u_i^3\Le2n_0^3$ nodes.
+Apply Proposition~\ref{prop:explicit} to \eqref{eq:induced-table} in $\Gamma$ itself. An element fixing all coset names can still act on the vectors. By \eqref{eq:translates} a solution is exactly an element satisfying $\Phi_j(xg)=\Phi_j(y)$ for all $j$. The zero common kernel makes this equivalent to $xg=y$.
 
-For storage we count dimensions over the prime field. At a split $e=[E':E]$ divides $z$, so
-\begin{equation*}
-          (a/z)[E':\F_p]=(e/z)\,a[E:\F_p]\Le a[E:\F_p]\Le u.
-\end{equation*}
-At a leaf the common field of Lemma~\ref{lem:projected-lines} satisfies $[F:\F_p]\Le\delta[E:\F_p]\Le u$. We use a prime-field basis. A generator matrix before the fourth power uses $a^2[E:\F_p]\Le u^2$ prime-field entries.
-
-The groups at the nodes of the splitting recursion are subgroups of $\Gamma$. Their orders remain prime to $p$, and Lemma~\ref{lem:sections} preserves $t$. Compress generators on the original $v$ points, evaluate their straight-line programs on the current matrices and store the restrictions in the new basis. Only compressed cosets pass back to the parent.
-
-A split gives $z^2\Le u^2$ entries. A leaf uses the ordered pairs of labels in Lemma~\ref{lem:projected-lines}, hence $(\delta+2)^{O(1)}\Le(u+2)^{O(1)}$ entries. Each nonempty entry needs only a representative and at most $(v+1)^2$ generators on the original points. Thus each table has length polynomial in the original $N$.
-
-The work at a node apart from its recursive calls is at most $(\mathfrak q_t N)^C$ for an absolute $C$. Summing over the nodes and intersecting the answers for the simple summands gives the stated bound.
+There are at most $u^2$ calls on the chosen leaf. By \eqref{eq:leaf} we have $\delta[E:\F_p]\Le u$. The subgroup $Y$ still has order prime to $p$ and belongs to $\widehat\Gamma_t$ by Lemma~\ref{lem:sections}. Retain its generators and every table answer on the original $v$ points. The path data and the table have polynomial size in $N$. Over all summands the number of calls is at most the square of the input dimension.
 \end{proof}
 
 \subsection{Incidence moments and compression}\label{sec:incidence-moments}

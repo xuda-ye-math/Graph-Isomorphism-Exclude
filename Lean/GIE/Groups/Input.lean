@@ -44,10 +44,12 @@ def packet : Packet where
   s := a.s
   G := a.G
   H := a.H
-  b := (Machine.first a.found).val+2
-  lo := Nat.le_add_left ..
+  plan := ⟨(Machine.first a.found).val+2,degree ((Machine.first a.found).val+2),0,
+    threshold (Nat.le_add_left ..),fits _⟩
   left := (first_hit a.found).1
   right := (first_hit a.found).2
+
+theorem lo : 2 ≤ a.packet.b := Nat.le_add_left ..
 
 theorem least (e : 2 ≤ b) (h : a.works b) : a.packet.b ≤ b := by
   let j := Machine.first a.found
@@ -58,7 +60,7 @@ theorem least (e : 2 ≤ b) (h : a.works b) : a.packet.b ≤ b := by
   rwa [show i.val+2 = b from Nat.sub_add_cancel e]
 
 theorem linear : degree a.packet.b ≤ 32*(a.order+1) := by
-  have w := a.packet.lo
+  have w := a.lo
   by_cases e : a.packet.b = 2
   · rw [e]
     exact Nat.le_mul_of_pos_right _ (Nat.succ_pos a.order)

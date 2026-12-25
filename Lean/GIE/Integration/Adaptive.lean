@@ -50,7 +50,7 @@ theorem Adaptive.change {p : RAM.Program} {a c k : ℕ} {r s : ℕ → ℕ}
   obtain ⟨v,e,t⟩ := h u
   refine ⟨v,e,t.mono (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) ?_))⟩
   rw [Nat.mul_assoc]
-  exact Nat.mul_le_mul_left a (f _ u.packet.lo)
+  exact Nat.mul_le_mul_left a (f _ u.lo)
 
 theorem first_adaptive (classification : GI.CFSG) :
     ∃ (p : RAM.Program) (a c : ℕ), Adaptive p a c (fun b => b*Nat.clog 2 (b+2)) := by

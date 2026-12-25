@@ -37,8 +37,6 @@ namespace Ask
 
 def input (a : Ask) := pair a.room.word (board a.pins)
 
-def fee (a : Ask) := price L a.room
-
 def probe (a : Ask) := trial a.room a.pins
 
 def yes (a : Ask) := hit a.room a.pins
@@ -54,10 +52,11 @@ theorem send : Transform input (fun a => a.probe.input) :=
 
 theorem order : Count input size := fun f w => (parse (f := f) w).1.size
 
-include S in
+variable (D : Schedule L)
+
 theorem check (hr : SubsetProgram 20 R) :
-    Routine c (fee L) input (fun a => binary a.yes) := by
-  have h := ((Tables.table (c := c+1) L R S hr).pull probe).pre send
+    Routine c (fun a => Tables.fuel L R S D a.probe) input (fun a => binary a.yes) := by
+  have h := ((Tables.table (c := c+1) L R S D hr).pull probe).pre send
   refine (h.call (z := input) input (fun _ w => w) (fun _ w => w)).post ?_
   intro α Γ f w
   obtain ⟨v,y⟩ := readPair w

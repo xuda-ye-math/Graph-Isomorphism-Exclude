@@ -47,7 +47,7 @@ $$
 $$
 Here the second argument of $\mathcal A$ is an actual target boundary. The candidate $g$ is still a permutation of the source core. Pulling back the indices alone must not erase the action of $f$ on the boundary points.
 
-1. **Construction.** By [calculus](../1_groups/2_algorithms.md#1_groups/2_algorithms::prop::calculus) the first condition gives an empty answer or $\Pi_U s$, where $\Pi_U$ stabilizes $U$ as a set and $U^s=V$. In the latter case the induced family on $U$ consists of the restrictions of $\Pi_U$ followed by $(sf)|_U$. Impose the second condition by [restriction](../1_groups/2_algorithms.md#1_groups/2_algorithms::lem::restriction) and remove the final $f$ to obtain the entry in $\Pi$. This gives a coset or the empty set and retains every element of $\Pi_U$ fixing $U$ pointwise in the entry subgroup when nonempty.
+1. **Construction.** An empty family gives an empty entry. Otherwise write $\mathcal A(U,V^f)=K\sigma$. Apply [restriction](../1_groups/2_algorithms.md#1_groups/2_algorithms::lem::restriction) in $\Pi$ to the coset $K\sigma f^{-1}$ from $U$ to $V$, restricting $f^{-1}$ to $V^f$. Its diagonal test enforces both conditions at once. If the entry is nonempty its subgroup contains the pointwise stabilizer of $U$ in $\Pi$.
 
 2. **Compatibility.** Suppose $g\in T_{UV}$, $h_1\in T_{WV}$ and $k\in T_{WY}$. The three restricted arrows for $gf,h_1f,kf$ take the lists over $U,W,W$ to the lists over $V^f,V^f,Y^f$, respectively. The middle one can be inverted. Thus the restriction of
    $$

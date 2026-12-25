@@ -1,16 +1,16 @@
 module
 
 public import GIE.Integration.Main
+public import GIE.Integration.Anchors
+public import GIE.Integration.Preliminary
+public import GIE.Integration.Seeds
+public import GIE.Parameters.Saving
+public import GIE.Crown.Obstruction
 public import Equivalence.Classification
 
-/-!
-# Applying the certified classification theorem
-
-The conditional proof in GIE.Integration.Main has no import of this
-application. AxiomMath's certified theorem is expressed using Tau Ceti's
-catalogue. The GI library proves the implication to the concrete families
-in GI.CFSG and supplies that exact argument here.
--/
+/-! # Applying the certified classification theorem
+Only this module of GIE applies the GI bridge from AxiomMath's certified
+classification to GI.CFSG. All conditional proofs are available separately. -/
 
 namespace GIE
 
@@ -33,5 +33,36 @@ public theorem hypergraph :
 public theorem incidence :
     ∃ (p : GI.RAM.Program) (a c : ℕ), Hypergraph.MatrixBound p a c :=
   incidence_of_cfsg GI.Equivalence.classification
+
+/-- Seed-compatible cosets on the two closures, with the masks and
+the action on their canonically numbered slots. -/
+public theorem restriction :
+    ∃ (p : GI.RAM.Program) (a c : ℕ), RestrictionBound p a c :=
+  restriction_of_cfsg GI.Equivalence.classification
+
+/-- The program accepts the tuple length limit but receives no tuple. -/
+public theorem anchors :
+    ∃ (p : GI.RAM.Program) (a c : ℕ), AnchorBound p a c :=
+  anchors_of_cfsg GI.Equivalence.classification
+
+/-- Test a supplied triple. An unsuccessful structural test has its own reply. -/
+public theorem parameters :
+    ∃ (p : GI.RAM.Program) (a c : ℕ), ParameterBound p a c :=
+  parameters_of_cfsg GI.Equivalence.classification
+
+/-- No triple, bound or decomposition is supplied to this graph program. -/
+public theorem race :
+    ∃ (p : GI.RAM.Program) (a c : ℕ), RaceBound p a c :=
+  race_of_cfsg GI.Equivalence.classification
+
+/-- Replacing the list solver adds at most the smaller of the width
+and the squared logarithm of the largest batch encountered. -/
+public theorem preliminary : PreliminaryTransfer :=
+  preliminary_of_cfsg GI.Equivalence.classification
+
+/-- The compact encoding supplies no map on the complements of the seeds. -/
+public theorem compact :
+    ∃ (p : GI.RAM.Program) (a b : ℕ), CompactBound p a b :=
+  compact_of_cfsg GI.Equivalence.classification
 
 end GIE

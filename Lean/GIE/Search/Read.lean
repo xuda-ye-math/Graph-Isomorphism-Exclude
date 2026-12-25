@@ -29,26 +29,26 @@ open GIE.Lists GIE.Trees
 variable {u : α → Room} {P : ∀ i, Pins (u i).n}
 
 def Room.word (u : Room) :=
-  Codec.nat.put u.b ++ (Codec.nat.put u.n ++ pair (board u.G.Adj) (board u.H.Adj))
+  pair (u.plan.word u.n) (Codec.nat.put u.n ++ pair (board u.G.Adj) (board u.H.Adj))
 
 structure Known (Γ : Context α) (u : α → Room) : Prop where
-  width : Num Γ (fun i => (u i).b)
+  plan : Settings.Known Γ (fun i => (u i).n) (fun i => (u i).plan)
   size : Num Γ (fun i => (u i).n)
   left : Board Γ (fun i => (u i).G.Adj)
   right : Board Γ (fun i => (u i).H.Adj)
 
 theorem read (w : Word Γ (fun i => (u i).word)) : Known Γ u := by
-  obtain ⟨v,w⟩ := readNat w
+  obtain ⟨v,w⟩ := readPair w
   obtain ⟨s,w⟩ := readNat w
-  exact ⟨v,s,(readPair w).1,(readPair w).2⟩
+  exact ⟨Settings.read v,s,(readPair w).1,(readPair w).2⟩
 
 namespace Known
 
 theorem write (h : Known Γ u) : Word Γ (fun i => (u i).word) :=
-  h.width.put.append (h.size.put.append (writePair h.left h.right))
+  writePair h.plan.write (h.size.put.append (writePair h.left h.right))
 
 theorem lift (h : Known Γ u) (d : α → ℕ) : Known (Γ.bindFin d) (fun z => u z.1) :=
-  ⟨h.width.liftFin d,h.size.liftFin d,h.left.lift d,h.right.lift d⟩
+  ⟨h.plan.lift d,h.size.liftFin d,h.left.lift d,h.right.lift d⟩
 
 theorem source (h : Known Γ u) (a : Board Γ P) :
     View Γ (fun i => src (u i) (P i)) := by
@@ -71,7 +71,7 @@ theorem target (h : Known Γ u) (a : Board Γ P) :
 theorem trial_word (h : Known Γ u) (a : Board Γ P) :
     Word Γ (fun i => (trial (u i) (P i)).input) := by
   apply Round.Known.write
-  refine ⟨h.width,h.size,?_⟩
+  refine ⟨h.plan,h.size,?_⟩
   let d := fun _ : α => 2
   apply View.make (Num.const Γ 2)
   have p := Truth.same (n := next d) (x := Sigma.snd) (y := fun _ => (0 : Fin 2)) (Num.finIndex Γ d) (.const _ 0)

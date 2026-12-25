@@ -38,7 +38,7 @@ Every eigenvalue on $V$ over $\overline{\mathbb F}_p$ has multiplicative order a
 
 3. **Passing to the quotient.** The images $U_jB/B$ filter $V$. Each successive factor is a quotient of $U_j/U_{j+1}$ and hence a subquotient of the conjugation action on $\operatorname{End}(W)$. Indeed the injection in the previous paragraph is into an elementary abelian group, where additive subgroups are $\mathbb F_p$-subspaces. Characteristic polynomials multiply along an invariant filtration. Every eigenvalue on $V$ therefore occurs on the matrix space.
 
-4. **Using the two matrix indices.** On the matrix space conjugation is a tensor product of the permutation action and its dual. Triangularize over the algebraic closure. Its diagonal entries are ratios of eigenvalues of $s$ on $W$, even if $s$ is not semisimple. An eigenvalue contributed by a cycle of length $l$ satisfies $\alpha^l=1$. Each ratio has order dividing the least common multiple of two lengths and hence at most $b^2$. Inverting the eigenvalues or extending scalars does not increase their orders. $\blacksquare$
+4. **Matrix units.** Conjugation by the permutation matrix of $s$ permutes the $b^2$ matrix units $E_{ij}$. Each cycle acts on its span with a power equal to the identity, namely the cycle length. Every eigenvalue there has order dividing that length, even in characteristic dividing the length. Thus all orders are at most $b^2$. Inversion on passing to the dual and extension of scalars preserve the bound. $\blacksquare$
 
 ---
 

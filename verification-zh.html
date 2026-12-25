@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>图同构的 Lean 形式化验证 · 排除拓扑子式的图同构问题</title>
-<meta name="description" content="排除完全图细分的图同构定理及超图推论的 Lean 形式化，包括比特 RAM、输出规范、AxiomMath 分类定理的应用与构建记录。">
+<meta name="description" content="图与超图同构的 Lean 证明，含闭包与元组、自动选参、比特 RAM 计费、AxiomMath 分类定理的应用与验证记录。">
 <meta name="theme-color" content="#104940">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="icon" sizes="32x32" href="assets/icon-32.png">
@@ -39,10 +39,10 @@ window.MathJax = {
  <div class="signature"><a href="Paper/main.pdf#page=44">形式化说明 · 第 44 页 ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/README.md#verification">复核指南 ↗</a><a href="Lean/Build.log">Build.log ↗</a></div></div>
 </header>
 <main class="layout">
- <nav class="contents" aria-label="本页目录"><a href="#theorem"><b>01</b>主定理</a><a href="#classification"><b>02</b>有限单群分类</a><a href="#words"><b>03</b>输入与输出</a><a href="#machine"><b>04</b>比特 RAM</a><a href="#cost"><b>05</b>比特计费</a><a href="#interfaces"><b>06</b>定理接口</a><a href="#hypergraphs"><b>07</b>超图同构</a><a href="#build"><b>08</b>验证记录</a></nav>
+ <nav class="contents" aria-label="本页目录"><a href="#theorem"><b>01</b>主定理</a><a href="#classification"><b>02</b>有限单群分类</a><a href="#words"><b>03</b>输入与输出</a><a href="#machine"><b>04</b>比特 RAM</a><a href="#cost"><b>05</b>比特计费</a><a href="#interfaces"><b>06</b>定理接口</a><a href="#hypergraphs"><b>07</b>超图同构</a><a href="#closures"><b>08</b>闭包与元组</a><a href="#parameters"><b>09</b>参数选择</a><a href="#build"><b>10</b>验证记录</a></nav>
  <article>
  <section id="theorem"><h2><small>01</small>同一程序适用于所有排除阶数</h2>
- <p class="premise">Lean 4 已验证<a href="Paper/main.pdf#page=3">定理 1</a> 和<a href="#hypergraphs">超图同构推论</a>。最终定理通过<a href="#classification">单独的 Lean 模块</a>代入了 <strong><a href="https://github.com/AxiomMath/CFSG">AxiomMath 的有限单群分类定理证明</a></strong>。</p>
+ <p class="premise">Lean 4 已验证<a href="Paper/main.pdf#page=3">定理 1</a>、<a href="#hypergraphs">超图同构推论</a>、<a href="#closures">闭包与元组结果</a>以及<a href="#parameters">附录 A 的时间上界</a>。最终定理通过<a href="#classification">单独的 Lean 模块</a>代入了 <strong><a href="https://github.com/AxiomMath/CFSG">AxiomMath 的有限单群分类定理证明</a></strong>。</p>
  <p>输入是两张简单无向图，顶点数分别为 $r$ 和 $s$。同一个确定性程序在同构时给出同构映射，否则报告不同构。无论结果如何，程序都为每个图返回<strong>完整自同构群的一个生成集</strong>。两图可以有不同的顶点数，也允许空图和非连通图。</p>
  <div class="result"><span class="over">定理 1 · 最坏情形比特开销</span>
  <p class="eq">\[ T(n,h)\le 2^{a\lceil\log(h+2)\rceil^2}(n+2)^c. \]</p>
@@ -187,7 +187,7 @@ theorem of_classification (h : TauCeti.ClassificationStatement.{0}) : GI.CFSG :=
 /-- A closed proof of the exact classification proposition used by GI. -/
 public theorem classification : GI.CFSG := of_classification axiomMath</code></pre>
  </details>
- <p><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Classification.lean">最终模块</a>把这一证明代入图和超图定理。调用者无需另行提供分类定理。部分底层群算法也使用了 AxiomMath 的结果，其中包括<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/GraphIsomorphismLog2/Workspace/Cited/Facts.lean">串同构算法</a>。</p>
+ <p><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Classification.lean">最终模块</a>把这一证明代入图与超图同构、闭包、元组和参数选择的定理。调用者无需另行提供分类定理。部分底层群算法也使用了 AxiomMath 的结果，其中包括<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/GraphIsomorphismLog2/Workspace/Cited/Facts.lean">串同构算法</a>。</p>
  </section>
 
  <section id="words"><h2><small>03</small>两张图与一份完整输出</h2>
@@ -477,7 +477,7 @@ theorem providers_of_cfsg (classification : GI.CFSG) :
  <details class="source">
   <summary><span><span class="leanmark">Lean</span><code>GIE.Groups.Input.found · GIE.Groups.Input.packet</code></span></summary>
   <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Groups/Input.lean#L31-L50">GIE/Groups/Input.lean · 31–50 ↗</a><a class="download" href="Lean/GIE/Groups/Input.lean" download>源文件 ↓</a></div>
-  <p class="source-note">输入只含两个邻接表及各自的阶数。第一次同时通过测试时，就确定了同时适用于两图的参数，即便两图的阶数不同也一样。</p>
+  <p class="source-note">输入给出两个顶点数和两份邻接表。第一个共同成功宽度对应的方案中，零表示使用原来的核心构造。<a href="#parameters">附录 A 的元组规则</a>使用正的长度上限。</p>
   <pre tabindex="0"><code>def word := encodePair a.x a.y
 def order := max a.r a.s
 def works (b : ℕ) := Works a.G b ∧ Works a.H b
@@ -494,8 +494,8 @@ def packet : Packet where
   s := a.s
   G := a.G
   H := a.H
-  b := (Machine.first a.found).val+2
-  lo := Nat.le_add_left ..
+  plan := ⟨(Machine.first a.found).val+2,degree ((Machine.first a.found).val+2),0,
+    threshold (Nat.le_add_left ..),fits _⟩
   left := (first_hit a.found).1
   right := (first_hit a.found).2</code></pre>
  </details>
@@ -511,7 +511,7 @@ theorem seed_estimate : SeedEstimate width := fun _ h =&gt; seed_width h</code><
  </details>
  <details class="source">
   <summary><span><span class="leanmark">Lean</span><code>GIE.Groups.Input.width</code></span></summary>
-  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Groups/Input.lean#L74-L78">GIE/Groups/Input.lean · 74–78 ↗</a><a class="download" href="Lean/GIE/Groups/Input.lean" download>源文件 ↓</a></div>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Groups/Input.lean#L76-L80">GIE/Groups/Input.lean · 76–80 ↗</a><a class="download" href="Lean/GIE/Groups/Input.lean" download>源文件 ↓</a></div>
   <p class="source-note">最先成功的宽度不超过任何满足两条估计的宽度。该论证不要求成功与否随宽度单调变化。</p>
   <pre tabindex="0"><code>def promise (h : ℕ) := ExcludesCliqueSubdivision a.G h ∧ ExcludesCliqueSubdivision a.H h
 
@@ -652,13 +652,301 @@ def incidence (q : Instance) := pair q.1.matrix q.2.matrix</code></pre>
  </details>
  </section>
 
- <section id="build"><h2><small>08</small>Lean 验证了什么</h2>
- <div class="receipt">验证通过 · 2026 年 12 月 25 日 · Lean 4.36.0 · 496 秒</div>
- <p><a href="Lean/Build.log">本次验证</a>从源码编译了 <strong>503 个模块</strong>，并复用了已固定版本的依赖。<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Build.log#L1397-L1398">日志末尾</a>记录了成功退出。496 秒是此次验证的耗时，与图算法的比特复杂度分开计量。</p>
+ <section id="closures"><h2><small>08</small>从种子映射到全部同构</h2>
+ <p>给定 $t\ge5$，先给每个种子顶点单独着色。反复将颜色细化至稳定，再把大小介于 $2$ 和 $t$ 之间的颜色类拆成单点。最终成为单点类的顶点组成<a href="Paper/main.pdf#page=15">闭包</a>。Lean 覆盖了普通闭包以及给定有序顶点对颜色时的闭包。</p>
+ <h3>命题 4.4 · 哪些映射会保留下来？</h3>
+ <p><a href="Paper/main.pdf#page=16">命题 4.4</a> 的输入用一个陪集指定允许的种子映射，要求其群的每个合成因子都能嵌入 $S_t$。两图同阶时，程序用两个比特串标出各自的闭包，同时给出拒绝结论或返回闭包上的一个陪集，其群满足同样的条件。所有符合种子约束的同构在闭包上的限制都被保留，每个候选映射也都符合种子约束。</p>
+ <p>若两个闭包都是真子集，某些候选映射可能无法延拓。<strong>只要有一侧的闭包覆盖全图，答案就精确。</strong>特别地，若恰有一侧覆盖全图，答案为空。Lean 将代表元存成从第二个闭包到第一个闭包的映射，取逆即为论文所用的方向。</p>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.Lift.Family.Answer</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Restriction/Graphs.lean#L57-L65">GIE/Restriction/Graphs.lean · 57–65 ↗</a><a class="download" href="Lean/GIE/Restriction/Graphs.lean" download>源文件 ↓</a></div>
+  <p class="source-note">两个蕴含分别说明候选映射符合种子约束，以及真正的同构不会丢失。最后一条等价关系只要求有一侧的闭包覆盖全图。</p>
+  <pre tabindex="0"><code>def Answer (r : Candidate.Result (amount (A.domain t))) : Prop :=
+  Short r ∧
+  (∀ c, r = some c → GammaHat t (listGroup c.generators)) ∧
+  (∀ v ∈ answers r, ∃ q : Maps n, Shows (A.domain t) (B.domain t) q v ∧
+    (∀ i, B.seed i ↔ A.seed (q i)) ∧ F.accepts q) ∧
+  (∀ f, A.Matches B f → F.accepts f →
+    ∃ v ∈ answers r, Shows (A.domain t) (B.domain t) f v) ∧
+  (((∀ x, A.domain t x) ∨ (∀ x, B.domain t x)) → ∀ v,
+    v ∈ answers r ↔ ∃ f, A.Matches B f ∧ F.accepts f ∧ Shows (A.domain t) (B.domain t) f v)</code></pre>
+ </details>
+ <p>记 $\ell(x)=\lceil\log(x+2)\rceil$。对于长度为 $N$ 的输入，两种编码下的比特开销都有形如 $2^{a\ell(t)^2}(N+2)^c$ 的上界，常数固定。<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Classification.lean#L64-L66">紧凑编码</a>仅在种子位置上给出陪集，<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Classification.lean#L39-L41">另一种编码</a>允许代表元在补集上任意延拓。两种程序在图的顶点数不同时都会先拒绝，无需处理种子映射。</p>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.CompactBound</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Seeds.lean#L19-L24">GIE/Integration/Seeds.lean · 19–24 ↗</a><a class="download" href="Lean/GIE/Integration/Seeds.lean" download>源文件 ↓</a></div>
+  <p class="source-note"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Restriction/Compact.lean#L34-L46">输入置换表</a>只作用在种子上。程序按升序配对其余顶点，这部分开销计入同一次运行。</p>
+  <pre tabindex="0"><code>def CompactBound (p : RAM.Program) (a b : ℕ) : Prop :=
+  (∀ q : SeedQuery, ∃ r : Candidate.Result q.task.size,
+    q.family.Answer r ∧ RAM.RunsIn p q.word (q.task.reply r)
+      (LogSquaredBudget a b q.word.length q.t)) ∧
+  (∀ i j, i ≠ j → ∀ w, IsEmpty (Fin i ≃ Fin j) ∧
+    RAM.RunsIn p (packet i j w) [false] (LogSquaredBudget a b (packet i j w).length 0))</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.RestrictionBound.family</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Restriction/Graphs.lean#L83-L91">GIE/Restriction/Graphs.lean · 83–91 ↗</a><a class="download" href="Lean/GIE/Restriction/Graphs.lean" download>源文件 ↓</a></div>
+  <p class="source-note">输入表可以在两侧补集之间选用任意双射。输出的正确性条件只依赖允许的种子映射族。</p>
+  <pre tabindex="0"><code>theorem RestrictionBound.family {p : RAM.Program} {a b n t : ℕ}
+    (h : RestrictionBound p a b) {A B : Scene n} (F : Lift.Family A B t)
+    (w : F.Table) (ht : 5 ≤ t) :
+    let u := F.request w ht
+    ∃ r : Candidate.Result (amount (A.domain t)),
+      F.Answer r ∧ RAM.RunsIn p (Restriction.input u) (u.reply r)
+        (LogSquaredBudget a b (Restriction.input u).length t) := by
+  obtain ⟨r,c,full,e⟩ := h.1 (F.request w ht)
+  exact ⟨r,F.interpret w ht r c full,e⟩</code></pre>
+ </details>
+ <h3>推论 4.5 · 需要给出元组吗？</h3>
+ <p><a href="Paper/main.pdf#page=17">推论 4.5</a> 的输入是两张图、$t$ 和 $\kappa$。假设第一张图存在一个由 $\kappa$ 个不同顶点组成的有序元组，其普通闭包覆盖全图。程序自行找到一个长度不超过 $\kappa$ 的元组，使其闭包覆盖全图，再尝试它的所有可能像。若两图同构，一个见证和第一张图的自同构群就能描述全部同构。若第二张图也满足相同条件，即使两图不同构，程序也会返回两个群的生成集。</p>
+ <p>两图各有至多 $n$ 个顶点时，固定一个源元组后，允许留空时至多需要尝试 $(n+1)^\kappa$ 种目标编码。搜索开销已包含在下式中。</p>
+ <div class="result"><span class="over">推论 4.5 与附录 A · 比特开销</span>
+ <p class="eq">\[ 2^{a(\ell(t)^2+\kappa\ell(n))}(n+2)^c. \]</p>
+ <p>每个程序有各自固定的常数 $a,c$。Lean 代码中的 $k$ 对应论文的 $\kappa$。</p>
+ </div>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.anchors</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Classification.lean#L43-L46">GIE/Integration/Classification.lean · 43–46 ↗</a><a class="download" href="Lean/GIE/Integration/Classification.lean" download>源文件 ↓</a></div>
+  <p class="source-note">程序和常数先于输入图和元组长度选定。</p>
+  <pre tabindex="0"><code>/-- The program accepts the tuple length limit but receives no tuple. -/
+public theorem anchors :
+    ∃ (p : GI.RAM.Program) (a c : ℕ), AnchorBound p a c :=
+  anchors_of_cfsg GI.Equivalence.classification</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.AnchorBound.roots</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Anchors.lean#L42-L51">GIE/Integration/Anchors.lean · 42–51 ↗</a><a class="download" href="Lean/GIE/Integration/Anchors.lean" download>源文件 ↓</a></div>
+  <p class="source-note"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Anchors/Words.lean#L80-L88">源图的元组条件</a>先于输出给出。目标图的条件只出现在保证两侧输出均正确的蕴含中。</p>
+  <pre tabindex="0"><code>theorem AnchorBound.roots {p : RAM.Program} {a c : ℕ} (v : AnchorBound p a c)
+    {n t k r s : ℕ} {G : SimpleGraph (Fin r)} {H : SimpleGraph (Fin s)} {w : Bits}
+    (ht : 5 ≤ t) (hr : r ≤ n) (hs : s ≤ n) (e : PairEncoding G H w)
+    (h : Roots G t k) :
+    ∃ z : GIE.FullReply r s, GIE.Correct G H z.1 ∧ Describes G H z ∧
+      GeneratesAut G z.2.1 ∧ (Roots H t k → GIE.FullCorrect G H z) ∧
+      RAM.RunsIn p (Anchors.encode t k w) ((reply r s).put z) (Anchors.budget a c n t k) := by
+  obtain ⟨z,r,x,y⟩ := v n t k _ _ G H w ht hr hs e
+  obtain ⟨g,u,b⟩ := x h.spans
+  exact ⟨z,g,b,u,fun l =&gt; ⟨g,u,y l.spans⟩,r⟩</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.Anchors.Describes</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Anchors/Reply.lean#L91-L94">GIE/Anchors/Reply.lean · 91–94 ↗</a><a class="download" href="Lean/GIE/Anchors/Reply.lean" download>源文件 ↓</a></div>
+  <p class="source-note">对每个候选双射，这条等价关系刻画它是否属于由见证和第一组生成集确定的陪集。没有见证时，同构集合为空。</p>
+  <pre tabindex="0"><code>def Describes {r s : ℕ} (G : SimpleGraph (Fin r)) (H : SimpleGraph (Fin s))
+    (z : GIE.FullReply r s) : Prop :=
+  ∀ f : Fin r ≃ Fin s, GIE.Correct G H (some f) ↔
+    ∃ g, z.1 = some g ∧ ∃ a ∈ listGroup z.2.1, f = a.trans g</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.Anchors.score · GIE.Anchors.budget</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Anchors/Price.lean#L14-L16">GIE/Anchors/Price.lean · 14–16 ↗</a><a class="download" href="Lean/GIE/Anchors/Price.lean" download>源文件 ↓</a></div>
+  <p class="source-note">第一项来自闭包阈值，第二项计入枚举一个固定元组的可能像所需的费用。</p>
+  <pre tabindex="0"><code>def score (n t k : ℕ) := (Nat.clog 2 (t+2))^2 + k * Nat.clog 2 (n+2)
+
+def budget (a c n t k : ℕ) := 2^(a * score n t k) * (n+2)^c</code></pre>
+ </details>
+ </section>
+
+ <section id="parameters"><h2><small>09</small>一次运行满足所有成功参数的上界</h2>
+ <p><a href="Paper/main.pdf#page=45">附录 A</a> 中有两个程序。第一个检验给定的三元组 $(t,b,\kappa)$，第二个只接收两张图。这里 $n$ 是两图顶点数的较大值，$t$ 控制闭包，$b$ 限制边界大小，$\kappa$ 限制元组长度。记 $\ell(x)=\lceil\log(x+2)\rceil$。</p>
+ <h3>定义 A.1 · 两张图使用同一组参数</h3>
+ <p>合法的三元组满足 $5\le t\le\max(5,n)$、$1\le b\le t$ 和 $1\le\kappa\le\max(1,n)$。若两图在同一组三个参数下都通过递归检验，就称该三元组成功。对每个非空连通内部，按稳定的三维 Weisfeiler–Leman 着色给对角颜色类排序。如果存在至多 $\kappa$ 个互异的内部顶点，使它们在给定顶点对着色下的闭包包含整个类，就称这个类合格。选取第一个合格的类。元组中的顶点可以在该类之外。</p>
+ <p>把原边界与选定的类合并，<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Parameters/Rule.lean#L19-L29">在整个片上取一次普通闭包</a>。每个子片的边界都必须至多有 $b$ 个点，并且子片本身也须通过同一检验。定理 1 的 Lean 程序则允许对小核心<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Cores/Growth.lean#L28-L37">多次扩张</a>。</p>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.Parameters.Range · GIE.Parameters.Successful</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Parameters/Degree.lean#L47-L59">GIE/Parameters/Degree.lean · 47–59 ↗</a><a class="download" href="Lean/GIE/Parameters/Degree.lean" download>源文件 ↓</a></div>
+  <p class="source-note">取值范围覆盖空图情形。即使顶点数不同，两图的递归条件也使用同一个三元组。</p>
+  <pre tabindex="0"><code>structure Range (n t b k : ℕ) : Prop where
+  bound : 5 ≤ t
+  upper : t ≤ max 5 n
+  pos : 1 ≤ b
+  fits : b ≤ t
+  first : 1 ≤ k
+  last : k ≤ max 1 n
+
+variable {r s : ℕ} (F : SimpleGraph (Fin r)) (H : SimpleGraph (Fin s))
+
+structure Successful (t b k : ℕ) : Prop extends Range (max r s) t b k where
+  left : Approved t b k (root F)
+  right : Approved t b k (root H)</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.WL.qualifies · GIE.WL.leastClass</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/WL/Diagonal.lean#L38-L44">GIE/WL/Diagonal.lean · 38–44 ↗</a><a class="download" href="Lean/GIE/WL/Diagonal.lean" download>源文件 ↓</a></div>
+  <p class="source-note">先按元组是否存在判断一个类是否合格，再按颜色次序选取最小的合格类。这样选类不会受到枚举元组顺序的影响。</p>
+  <pre tabindex="0"><code>def qualifies (F : SimpleGraph V) (t k : ℕ) (x : V) : Prop :=
+  ∃ r ≤ k, ∃ u : Fin r ↪ V,
+    ∀ y, pair F y y = pair F x x →
+      paired F (pair F) t (fun z =&gt; z ∈ Set.range u) y
+
+def leastClass (F : SimpleGraph V) (t k : ℕ) (x : V) : Prop :=
+  qualifies F t k x ∧ ∀ y, qualifies F t k y → pair F x x ≤ pair F y y</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.Parameters.Approved</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Parameters/Forest.lean#L23-L28">GIE/Parameters/Forest.lean · 23–28 ↗</a><a class="download" href="Lean/GIE/Parameters/Forest.lean" download>源文件 ↓</a></div>
+  <p class="source-note">每个节点检查所需的类是否存在、各子片的边界大小以及对子片的递归要求。非连通图从各连通分支开始。</p>
+  <pre tabindex="0"><code>inductive Approved (t b k : ℕ) : Piece n → Prop where
+  | node (A : Piece n)
+      (pick : connected A → (∃ x, A.interior x) → ∃ x, WL.qualifies (W A) t k x)
+      (width : ∀ j, (expansion A t k).first j → amount ((expansion A t k).rim j) ≤ b)
+      (below : ∀ j, (expansion A t k).first j → Approved t b k ((expansion A t k).child j)) :
+      Approved t b k A</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.Parameters.test_iff</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Parameters/Forest.lean#L49-L51">GIE/Parameters/Forest.lean · 49–51 ↗</a><a class="download" href="Lean/GIE/Parameters/Forest.lean" download>源文件 ↓</a></div>
+  <p class="source-note">这条等价关系将图上的递归条件与机器执行的检验联系起来。合法三元组的长度上限总是正数。</p>
+  <pre tabindex="0"><code>theorem test_iff {F : SimpleGraph (Fin n)} (h : k ≠ 0) :
+    Approved t b k (root F) ↔ (Search.bare F).Pass b t k :=
+  root_iff.trans (works_iff h)</code></pre>
+ </details>
+ <h3>命题 A.2 · 检验给定的三元组</h3>
+ <p><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Classification.lean#L48-L51">第一个程序</a>将检验三元组的费用计入时间上界。对合法的三元组，程序恰好在结构检验失败时返回空串 <code>[]</code>。检验成功后，即使两图不同构，程序也必须给出两组生成集。例如，<a href="#graphs">四顶点路径和三角形</a>都能通过 $(5,1,1)$ 的检验。它们顶点数不同，输出包含两个群的生成集，没有同构见证。</p>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.ParameterBound</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Parameters.lean#L16-L22">GIE/Integration/Parameters.lean · 16–22 ↗</a><a class="download" href="Lean/GIE/Integration/Parameters.lean" download>源文件 ↓</a></div>
+  <p class="source-note">输入显式编码了三元组。成功时的完整输出与结构检验失败时的空串都受同一时间上界约束。</p>
+  <pre tabindex="0"><code>def ParameterBound (p : RAM.Program) (a c : ℕ) : Prop :=
+  ∀ (r s t b k : ℕ) (G : SimpleGraph (Fin r)) (H : SimpleGraph (Fin s)) (x : Bits),
+    PairEncoding G H x → Parameters.Range (max r s) t b k →
+    let limit := Anchors.budget a c (max r s) t k
+    let w := Parameters.encode t b k x
+    (Successful G H t b k → GIE.FullAnswers p G H w limit) ∧
+    (¬ Successful G H t b k → RAM.RunsIn p w [] limit)</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.ParameterBound.failed_iff</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Parameters.lean#L59-L67">GIE/Integration/Parameters.lean · 59–67 ↗</a><a class="download" href="Lean/GIE/Integration/Parameters.lean" download>源文件 ↓</a></div>
+  <p class="source-note"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Parameters.lean#L49-L56">结构检验成功后的比较结果</a>一定有非空编码。由确定性，同一输入不能同时产生空输出。</p>
+  <pre tabindex="0"><code>theorem ParameterBound.failed_iff {p : RAM.Program} {a c r s t b k : ℕ}
+    {G : SimpleGraph (Fin r)} {H : SimpleGraph (Fin s)} {x : Bits}
+    (q : ParameterBound p a c) (h : PairEncoding G H x)
+    (e : Parameters.Range (max r s) t b k) :
+    RAM.RunsIn p (Parameters.encode t b k x) [] (Anchors.budget a c (max r s) t k) ↔
+      ¬ Successful G H t b k := by
+  refine ⟨fun empty ok =&gt; ?_,(q r s t b k G H x h e).2⟩
+  obtain ⟨z,_,_,run⟩ := q.success h ok
+  exact parameter_reply_nonempty z (run.unique empty)</code></pre>
+ </details>
+ <p>命题 A.2 的<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Classification.lean#L58-L61">另一项估计</a>说明，换用满足较弱费用界的列表算法时，指数至多增加 $O(\min\{b,\ell(m)^2\})$，其中 $m$ 是实际提交给算法的最大批次大小。Lean 证明了对所有满足条件的算法都可作此替换，并用更强的算法证明条件可以实现。第 6 节中的两种备选算法没有分别实现。</p>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.PreliminaryBound</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Preliminary.lean#L19-L25">GIE/Integration/Preliminary.lean · 19–25 ↗</a><a class="download" href="Lean/GIE/Integration/Preliminary.lean" download>源文件 ↓</a></div>
+  <p class="source-note"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Labels/Preliminary.lean#L17-L18">附加项</a>只在时间估计中使用实际的最大批次大小。机器无需事先知道该数值。</p>
+  <pre tabindex="0"><code>def PreliminaryBound {l : ℕ} (V : Solver) (R : CoprimeSolver) (S : Backend.Tables l)
+    (p : RAM.Program) (a c : ℕ) : Prop :=
+  ∀ q : Attempt,
+    let m := Attempt.profile V.port R S q
+    let bound := 2^(a * (q.rank + extra q.b m)) * (q.data.order+2)^c
+    (q.ok → FullAnswers p q.data.G q.data.H q.input bound) ∧
+    (¬ q.ok → RAM.RunsIn p q.input [] bound)</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.PreliminaryTransfer</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Preliminary.lean#L60-L69">GIE/Integration/Preliminary.lean · 60–69 ↗</a><a class="download" href="Lean/GIE/Integration/Preliminary.lean" download>源文件 ↓</a></div>
+  <p class="source-note">第一项说明至少存在一种列表算法，后面的全称量词给出对任意合格算法的替换结论。</p>
+  <pre tabindex="0"><code>def PreliminaryTransfer : Prop :=
+  Nonempty Solver ∧ ∃ (R : CoprimeSolver) (S : Backend.Tables 38), SubsetProgram 20 R ∧
+    ∀ V : Solver, ∃ (p : RAM.Program) (a c : ℕ), PreliminaryBound V R S p a c
+
+theorem preliminary_of_cfsg (classification : GI.CFSG) : PreliminaryTransfer := by
+  obtain ⟨provider⟩ := descent_of_cfsg classification
+  obtain ⟨L,hL⟩ := port_of_provider classification provider
+  obtain ⟨R,h⟩ := subsets_service classification
+  obtain ⟨⟨S⟩,_⟩ := backends classification
+  exact ⟨⟨ofSharp L hL⟩,R,S,h,fun V =&gt; using_preliminary V R S h⟩</code></pre>
+ </details>
+ <h3>推论 A.3 · 无需输入三元组</h3>
+ <p><a href="Paper/main.pdf#page=46">推论 A.3</a> 中的程序只接收原始图对。论文交错执行各项计算。Lean 程序逐步提高预算，每一阶段只考虑满足当前预算的三元组，依据是 $\ell(t)^2+\kappa\ell(n)$。若 $d$ 为两图最大度的较大值，则 $(\max(5,d),1,1)$ 一定成功，因而即使输入含空图或非连通图，搜索也一定终止。</p>
+ <div class="result"><span class="over">同一次执行 · 所有成功的三元组</span>
+ <p class="eq">\[ T\le 2^{a(\ell(t)^2+\kappa\ell(n))}(n+2)^c. \]</p>
+ <p>定理先固定输入对应的指令开销、终态和输出，<strong>再对所有成功三元组给出上界</strong>。这些上界约束同一次运行的总开销 $T$，其中计入了输入和输出的长度。</p>
+ </div>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.race</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Classification.lean#L53-L56">GIE/Integration/Classification.lean · 53–56 ↗</a><a class="download" href="Lean/GIE/Integration/Classification.lean" download>源文件 ↓</a></div>
+  <p class="source-note">程序与两个常数先于图对选定，分类定理的证明在此处代入。</p>
+  <pre tabindex="0"><code>/-- No triple, bound or decomposition is supplied to this graph program. -/
+public theorem race :
+    ∃ (p : GI.RAM.Program) (a c : ℕ), RaceBound p a c :=
+  race_of_cfsg GI.Equivalence.classification</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.RaceBound</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Race.lean#L17-L22">GIE/Integration/Race.lean · 17–22 ↗</a><a class="download" href="Lean/GIE/Integration/Race.lean" download>源文件 ↓</a></div>
+  <p class="source-note">输出 z 在对 t、b、k 的全称量词之前出现。输入 x 就是原图对的编码。</p>
+  <pre tabindex="0"><code>def RaceBound (p : RAM.Program) (a c : ℕ) : Prop :=
+  ∀ (r s : ℕ) (G : SimpleGraph (Fin r)) (H : SimpleGraph (Fin s)) (x : Bits),
+    PairEncoding G H x →
+    ∃ z : GIE.FullReply r s, GIE.FullCorrect G H z ∧ Anchors.Describes G H z ∧
+      ∀ (t b k : ℕ), Successful G H t b k →
+        RAM.RunsIn p x ((reply r s).put z) (Anchors.budget a c (max r s) t k)</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.RaceBound.execution</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Race.lean#L48-L62">GIE/Integration/Race.lean · 48–62 ↗</a><a class="download" href="Lean/GIE/Integration/Race.lean" download>源文件 ↓</a></div>
+  <p class="source-note">在所有成功参数给出的时间限额下，解释器都返回相同的开销 j 和终态 u。输出由寄存器 1 解码，最后的不等式计入该寄存器中的每一位。</p>
+  <pre tabindex="0"><code>theorem RaceBound.execution {p : RAM.Program} {a c r s : ℕ} (q : RaceBound p a c)
+    {G : SimpleGraph (Fin r)} {H : SimpleGraph (Fin s)} {x : Bits} (h : PairEncoding G H x) :
+    ∃ (j : ℕ) (u : RAM.State) (z : GIE.FullReply r s),
+      (reply r s).decode (u.reg 1) = some z ∧ GIE.FullCorrect G H z ∧ Anchors.Describes G H z ∧
+      ∀ t b k, Successful G H t b k →
+        let limit := 2^(a * ((Nat.clog 2 (t+2))^2 + k * Nat.clog 2 (max r s+2))) * (max r s+2)^c
+        RAM.run limit ⟨[p],RAM.State.initial x⟩ = some (j,u) ∧
+        x.length + j + (u.reg 1).length ≤ limit := by
+  obtain ⟨z,e,d,w⟩ := q r s G H x h
+  obtain ⟨j,u,v,o,_⟩ := w _ _ _ (fallback G H)
+  refine ⟨j,u,z,(reply r s).decode_iff.mpr o,e,d,fun t b k choice =&gt; ?_⟩
+  obtain ⟨m,y,run,_,price⟩ := w _ _ _ choice
+  obtain ⟨rfl,rfl⟩ := v.unique run
+  rw [← o] at price
+  exact ⟨v.run_eq (Anchors.budget a c (max r s) t k) (by omega),price⟩</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.Parameters.fallback</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Parameters/Degree.lean#L61-L69">GIE/Parameters/Degree.lean · 61–69 ↗</a><a class="download" href="Lean/GIE/Parameters/Degree.lean" download>源文件 ↓</a></div>
+  <p class="source-note">这组一定成功的参数保证了停机，程序可能在更早的阶段就找到答案。</p>
+  <pre tabindex="0"><code>def degree := max F.maxDegree H.maxDegree
+
+theorem fallback : Successful F H (max 5 (degree F H)) 1 1 := by
+  have d : degree F H ≤ max r s := max_le_max (max_degree F) (max_degree H)
+  refine ⟨⟨le_max_left ..,max_le_max le_rfl d,le_rfl,by omega,le_rfl,le_max_left ..⟩,?_,?_⟩
+  · apply root_iff.mpr
+    exact by_degree (le_trans (le_max_left F.maxDegree H.maxDegree) (le_max_right ..))
+  · apply root_iff.mpr
+    exact by_degree (le_trans (le_max_right F.maxDegree H.maxDegree) (le_max_right ..))</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.Race.best</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Race/Choice.lean#L51-L61">GIE/Race/Choice.lean · 51–61 ↗</a><a class="download" href="Lean/GIE/Race/Choice.lean" download>源文件 ↓</a></div>
+  <p class="source-note"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Race/Choice.lean#L26-L32">阶段检验</a>要求三元组既在预算内又能通过结构检验。首次成功的阶段编号不超过任一成功三元组对应的分值。</p>
+  <pre tabindex="0"><code>theorem terminates (u : Data) : ∃ s, found u s := ⟨_,included (fallback u.G u.H)⟩
+
+def stop (u : Data) := Nat.find (terminates u)
+theorem at_stop (u : Data) : found u (stop u) := Nat.find_spec (terminates u)
+theorem before (h : s &lt; stop u) : ¬found u s := Nat.find_min (terminates u) h
+
+def winner (u : Data) := first (at_stop u)
+theorem wins (u : Data) : live u (stop u) (winner u) := first_hit (at_stop u)
+
+theorem best (h : Successful u.G u.H t b k) : stop u ≤ score u.order t k :=
+  Nat.find_min' (terminates u) (included h)</code></pre>
+ </details>
+ <h3>两项结论的适用范围</h3>
+ <p><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Parameters/Saving.lean#L63-L69">关于最大度的改进界</a>还需要额外假设。设两图存在一个共同成功的三元组，同时满足</p>
+ <div class="formula">\[\begin{aligned}\ell(t)&amp;=O(\ell(d)^{3/4}),\\ \kappa\ell(n)&amp;=O(\ell(d)^{3/2}+\ell(n)).\end{aligned}\]</div>
+ <p>此时同一次运行的比特开销至多为 $2^{O(\ell(d)^{3/2})}(n+2)^{O(1)}$。仅凭最大度给出的三元组无法保证这一改进。</p>
+ <p>从 $K_{q,q}$ 中删去一个完美匹配，得到<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Crown/Obstruction.lean#L34-L43">冠图</a>。若 $q-\kappa>t\ge5$，固定至多 $\kappa$ 个顶点后，任何作用在全部顶点上且合成因子均嵌入 $S_t$ 的单个群，都不能包含所有逐点固定这些顶点的自同构。这个例子限制了一种表示候选映射的方式，不能推出同构判定的时间下界。</p>
+ </section>
+
+ <section id="build"><h2><small>10</small>Lean 验证了什么</h2>
+ <div class="receipt">验证通过 · 2026 年 12 月 25 日 · Lean 4.36.0 · 626.6 秒</div>
+ <p><a href="Lean/Build.log">本次验证</a>从源码编译了 <strong>579 个模块</strong>。计入复用的 22,914 个 GI 模块后，<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Build.log#L2324">源码依赖闭包</a>共含 23,493 个模块。<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Build.log#L2335-L2336">日志最后两行</a>记录了审计结果和验证用时。</p>
  <table class="scope">
   <thead><tr><th>组成</th><th>核验方式</th><th>模块数</th></tr></thead>
   <tbody>
-   <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/tree/main/Lean/GIE">GIE</a></td><td>从项目源码编译</td><td>467</td></tr>
+   <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/tree/main/Lean/GIE">GIE</a></td><td>从项目源码编译</td><td>543</td></tr>
    <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/tree/main/Lean/External/Graph-Isomorphism/Equivalence">GI 群族比较</a></td><td>从固定版本的 GI 源码编译</td><td>35</td></tr>
    <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Verification/GlobalAudit.lean">全局审计</a></td><td>定理模块通过后编译</td><td>1</td></tr>
    <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Build.log#L10-L31">GI 及其依赖</a></td><td>复用并核对名称、导入关系和产物</td><td>22,914</td></tr>
@@ -667,10 +955,10 @@ def incidence (q : Instance) := pair q.1.matrix q.2.matrix</code></pre>
   </tbody>
  </table>
  <h3>审计检查了哪些内容</h3>
- <p><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Verification/GlobalAudit.lean">全局审计</a>核对<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Build.log#L768-L772">定理接口</a>，并要求证明中确实出现<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Build.log#L773-L801">指定的 29 条直接依赖</a>。例如，关联矩阵版本的证明必须使用解码程序和相应的规模估计。<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Build.log#L1341-L1364">公理检查</a>从 560 条定理出发，沿依赖追溯，只允许 <code>propext</code>、<code>Classical.choice</code> 和 <code>Quot.sound</code>。</p>
+ <p><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Verification/GlobalAudit.lean">全局审计</a>核对<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Build.log#L1154-L1182">定理接口</a>，并要求证明中确实出现<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Build.log#L1183-L1356">指定的 174 条直接依赖</a>。例如，关联矩阵版本的证明必须使用解码程序和相应的规模估计。<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Build.log#L2289-L2301">公理检查</a>从 944 条定理出发，沿依赖追溯，只允许 <code>propext</code>、<code>Classical.choice</code> 和 <code>Quot.sound</code>。</p>
  <details class="source">
   <summary><span><span class="leanmark">Lean</span><code>Verification.GlobalAudit · theorem statements</code></span></summary>
-  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Verification/GlobalAudit.lean#L537-L546">Verification/GlobalAudit.lean · 537–546 ↗</a><a class="download" href="Lean/Verification/GlobalAudit.lean" download>源文件 ↓</a></div>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Verification/GlobalAudit.lean#L668-L677">Verification/GlobalAudit.lean · 668–677 ↗</a><a class="download" href="Lean/Verification/GlobalAudit.lean" download>源文件 ↓</a></div>
   <p class="source-note">这些带类型的例子核对了分类前提、应用分类定理后得到的图同构结论以及两种超图编码。图同构的两种表述必须共用同一程序和常数。</p>
   <pre tabindex="0"><code>example : GI.CFSG → GIE.UniformExclusion := GIE.exclusion_of_cfsg
 example : GI.CFSG := GI.Equivalence.classification
@@ -684,9 +972,43 @@ example : ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.Hypergraph.MatrixBound p a c
   GIE.incidence</code></pre>
  </details>
  <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>Verification.GlobalAudit · Section 4 and Appendix A</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Verification/GlobalAudit.lean#L679-L707">Verification/GlobalAudit.lean · 679–707 ↗</a><a class="download" href="Lean/Verification/GlobalAudit.lean" download>源文件 ↓</a></div>
+  <p class="source-note">每个接口都有两条类型检查。第一条显式列出分类定理前提，第二条使用已验证的分类证明，调用时无需再提供该参数。</p>
+  <pre tabindex="0"><code>#check GIE.restriction_of_cfsg
+#check GIE.restriction
+example : GI.CFSG → ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.RestrictionBound p a c := GIE.restriction_of_cfsg
+example : ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.RestrictionBound p a c := GIE.restriction
+
+#check GIE.compact_of_cfsg
+#check GIE.compact
+example : GI.CFSG → ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.CompactBound p a c := GIE.compact_of_cfsg
+example : ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.CompactBound p a c := GIE.compact
+
+#check GIE.anchors_of_cfsg
+#check GIE.anchors
+example : GI.CFSG → ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.AnchorBound p a c := GIE.anchors_of_cfsg
+example : ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.AnchorBound p a c := GIE.anchors
+
+#check GIE.parameters_of_cfsg
+#check GIE.parameters
+example : GI.CFSG → ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.ParameterBound p a c := GIE.parameters_of_cfsg
+example : ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.ParameterBound p a c := GIE.parameters
+
+#check GIE.preliminary_of_cfsg
+#check GIE.preliminary
+example : GI.CFSG → GIE.PreliminaryTransfer := GIE.preliminary_of_cfsg
+example : GIE.PreliminaryTransfer := GIE.preliminary
+
+#check GIE.race_of_cfsg
+#check GIE.race
+example : GI.CFSG → ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.RaceBound p a c := GIE.race_of_cfsg
+example : ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.RaceBound p a c := GIE.race</code></pre>
+ </details>
+ <details class="source">
   <summary><span><span class="leanmark">Lean</span><code>Verification.GlobalAudit · collectAxioms</code></span></summary>
-  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Verification/GlobalAudit.lean#L1140-L1160">Verification/GlobalAudit.lean · 1140–1160 ↗</a><a class="download" href="Lean/Verification/GlobalAudit.lean" download>源文件 ↓</a></div>
-  <p class="source-note">这一段先在证明项中检查指定的直接依赖，再追溯所依赖的公理。发现<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Verification/GlobalAudit.lean#L550">允许列表</a>以外的假设就会报错。</p>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Verification/GlobalAudit.lean#L1832-L1852">Verification/GlobalAudit.lean · 1832–1852 ↗</a><a class="download" href="Lean/Verification/GlobalAudit.lean" download>源文件 ↓</a></div>
+  <p class="source-note">这一段先在证明项中检查指定的直接依赖，再追溯所依赖的公理。发现<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Verification/GlobalAudit.lean#L712">允许列表</a>以外的假设就会报错。</p>
   <pre tabindex="0"><code>  unless auditNames.eraseDups.length == auditNames.length do
     throwError "Duplicate theorem in the global audit"
   for (root, required) in checks do
@@ -710,7 +1032,7 @@ example : ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.Hypergraph.MatrixBound p a c
   logInfo m!"Checked {auditNames.length} theorem roots."</code></pre>
  </details>
  <h3>验证范围</h3>
- <p>验证证明了对所规定的合法输入存在一个有限的确定性程序。此次工作没有提取独立可执行文件，也没有逐条形式化论文的所有推论。复核依赖指定版本的 Lean 编译器和预编译输入。仓库保留的 <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/cfsg/Imports.md">166 个源文件接口</a>与实际输入的 48,958 个 CFSG 模块和 11,824 个 Certificates 模块分别列出。本次验证核对了这些产物的摘要，未从源码重编它们。</p>
+ <p>验证证明了对所规定的合法输入存在一个有限的确定性程序。定理 1、推论 4.5 和附录 A 使用无色图的邻接表。引言中对任意输入颜色的推广和独立可执行文件的提取均不在这些定理的范围内。复核依赖指定版本的 Lean 编译器和预编译输入。仓库保留的 <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/cfsg/Imports.md">166 个源文件接口</a>与实际输入的 48,958 个 CFSG 模块和 11,824 个 Certificates 模块分别列出。本次验证核对了这些产物的摘要，未从源码重编它们。</p>
  <h3>调用定理</h3>
  <p>按<a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/README.md#verification">复核指南</a>准备环境后，可用以下内容新建一个 Lean 文件。首行 <code>module</code> 让 Lean 按公开接口导入，后面的命令列出可直接调用的定理。</p>
  <pre class="client" tabindex="0"><code>module
@@ -722,7 +1044,15 @@ import GIE.Integration.Classification
 #check GIE.exclusion_checked
 #check GIE.FullBound.short
 #check GIE.hypergraph
-#check GIE.incidence</code></pre>
+#check GIE.incidence
+#check GIE.restriction
+#check GIE.compact
+#check GIE.anchors
+#check GIE.AnchorBound.roots
+#check GIE.parameters
+#check GIE.preliminary
+#check GIE.race
+#check GIE.RaceBound.execution</code></pre>
  <div class="doclinks">
   <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/tree/main/Lean/GIE">GIE 源码 ↗</a>
   <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/README.md">外部库与作者 ↗</a>

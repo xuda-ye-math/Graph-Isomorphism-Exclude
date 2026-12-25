@@ -37,7 +37,7 @@ theorem Adaptive.apply {p : RAM.Program} {a c k : ℕ} {r s : ℕ → ℕ} {b : 
   refine ⟨z,e,tz.mono (Nat.mul_le_mul (Nat.pow_le_pow_right (by decide) ?_)
     (Nat.pow_le_pow_left (Nat.add_le_add_right (show q.order ≤ n from max_le hu hv) 2) c))⟩
   rw [Nat.mul_assoc]
-  exact Nat.mul_le_mul_left a (price h hh _ q.packet.lo d)
+  exact Nat.mul_le_mul_left a (price h hh _ q.lo d)
 
 theorem linear_padding {C h w : ℕ} (u : w ≤ C*h) : w+2 ≤ (h+2)^(C+1) := by
   rw [pow_succ]

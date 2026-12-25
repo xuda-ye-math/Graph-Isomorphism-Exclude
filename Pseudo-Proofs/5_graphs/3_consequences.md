@@ -30,15 +30,15 @@ A graph contains $F$ as a topological subgraph if it contains a subdivision of $
 
 **Lemma (The cost of a search without an obstruction parameter).**
 
-The same run of [exclusion](2_exclusion.md#5_graphs/2_exclusion::thm::exclusion) respects the cost bound for every common excluded order. After the search there are at most $4n^4$ ordered comparisons of boundary lists and $4n^4(n+2)$ entries across all boundary tables.
+The same run of [exclusion](2_exclusion.md#5_graphs/2_exclusion::thm::exclusion) respects the cost bound for every common excluded order. After the search there are at most $4n^2$ ordered comparisons of boundary lists and $4n^3$ entries across all boundary tables.
 
 **Proof.**
 
 The search of [uniform](2_exclusion.md#5_graphs/2_exclusion::lem::uniform) depends only on the two input graphs. For each applicable $h$ the same successful pair satisfies $b=O(h)$ and $t=O(h^5)$. The checks of [rule](1_cores.md#5_graphs/1_cores::def::rule) and [invariant](1_cores.md#5_graphs/1_cores::lem::invariant) justify the chosen trees even at a threshold below the structural guarantee. Thus the algorithm requires no test for the forbidden subdivision.
 
-Use the order of [count](../4_pieces/3_trees.md#4_pieces/3_trees::lem::count). There are at most $2n^2$ pieces over both inputs, counting roots as the first level. There are at most as many lists at occurring boundaries, since each list uses a child and each child occurs in just one such list. Compare each ordered pair of lists at most once, giving at most $4n^4$ comparisons.
+Use the order of [count](../4_pieces/3_trees.md#4_pieces/3_trees::lem::count). There are at most $2n$ pieces over both inputs, including the roots. Index each list by its parent piece and an occurring boundary there. There are at most $2n$ such lists, since each contains a row from at least one child and each child contributes to just one list. Compare each ordered pair of lists at most once, giving at most $4n^2$ comparisons.
 
-An entry of a boundary table corresponds to an ordered pair of lists. The representative maps the second boundary name bijectively to a target name, so for a fixed trial different entries use different pairs. By [trials](1_cores.md#5_graphs/1_cores::prop::trials) each piece pair has at most $n+2$ trials for $\kappa=1$. Thus all boundary tables together have at most $4n^4(n+2)$ entries.
+An entry of a boundary table corresponds to an ordered pair of lists. The representative maps the second boundary name bijectively to a target name, so for a fixed trial different entries use different pairs. By [trials](1_cores.md#5_graphs/1_cores::prop::trials) each piece pair has at most $n$ trials because the source witness belongs to $X$ and its image lies in $X^{\prime}$. Thus all boundary tables together have at most $4n^3$ entries.
 
 In [pasting](../4_pieces/3_trees.md#4_pieces/3_trees::thm::pasting) we have $r_t=O(r_h)$ and $r_b=O(r_h)$. The preliminary list comparison has parameter exponent $O(b+1)$ and strict descent has exponent $O(r_b^2)$. This proves the two bounds for a single search schedule. $\blacksquare$
 

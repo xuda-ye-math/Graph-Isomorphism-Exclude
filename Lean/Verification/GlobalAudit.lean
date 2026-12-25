@@ -467,6 +467,82 @@ import all GIE.Seeds.Triangles
 import all GIE.Structure.Seed
 import all GIE.Integration.Classification
 import all GIE.Model.Literal
+import all GIE.Anchors.Answer
+import all GIE.Anchors.Digits
+import all GIE.Anchors.Price
+import all GIE.Anchors.Program
+import all GIE.Anchors.Reply
+import all GIE.Anchors.Trials
+import all GIE.Anchors.Words
+import all GIE.Closure.Trim
+import all GIE.Cores.Route
+import all GIE.Cores.Router
+import all GIE.Crown.Columns
+import all GIE.Crown.Obstruction
+import all GIE.Integration.Anchors
+import all GIE.Integration.Parameters
+import all GIE.Integration.Preliminary
+import all GIE.Integration.Race
+import all GIE.Integration.Restriction
+import all GIE.Integration.Seeds
+import all GIE.Labels.Preliminary
+import all GIE.Labels.Profile
+import all GIE.Machine.Power
+import all GIE.Parameters.Attempt
+import all GIE.Parameters.Criterion
+import all GIE.Parameters.Degree
+import all GIE.Parameters.Depth
+import all GIE.Parameters.Forest
+import all GIE.Parameters.Program
+import all GIE.Parameters.Propagation
+import all GIE.Parameters.Recursive
+import all GIE.Parameters.Rule
+import all GIE.Parameters.Saving
+import all GIE.Parameters.Screen
+import all GIE.Race.Check
+import all GIE.Race.Choice
+import all GIE.Race.Program
+import all GIE.Race.Tape
+import all GIE.Restriction.Ancestor
+import all GIE.Restriction.Compact
+import all GIE.Restriction.Complement
+import all GIE.Restriction.Decode
+import all GIE.Restriction.Family
+import all GIE.Restriction.Full
+import all GIE.Restriction.Graphs
+import all GIE.Restriction.Orders
+import all GIE.Restriction.Program
+import all GIE.Restriction.Project
+import all GIE.Restriction.Seed
+import all GIE.Restriction.Terminal
+import all GIE.Selection.Check
+import all GIE.Selection.Class
+import all GIE.Selection.Compute
+import all GIE.Selection.Core
+import all GIE.Selection.Interior
+import all GIE.Selection.Program
+import all GIE.Selection.Read
+import all GIE.Selection.Trials
+import all GIE.Selection.Tuples
+import all GIE.Selection.Witness
+import all GIE.Trees.Settings
+import all GIE.Triples.Access
+import all GIE.Triples.Compute
+import all GIE.Triples.Move
+import all GIE.Triples.Rank
+import all GIE.Triples.Stable
+import all GIE.Triples.Store
+import all GIE.WL.Atomic
+import all GIE.WL.Compare
+import all GIE.WL.Diagonal
+import all GIE.WL.First
+import all GIE.WL.Histogram
+import all GIE.WL.Names
+import all GIE.WL.Order
+import all GIE.WL.Radix
+import all GIE.WL.Relabel
+import all GIE.WL.Sorted
+import all GIE.WL.Standard
 import all Equivalence.Classification
 import all Equivalence.Coverage
 import all Equivalence.Families
@@ -522,6 +598,61 @@ import Lean
 #print GIE.Hypergraph.Isomorphism
 #print GIE.Hypergraph.price
 
+/- Seed maps, ordinary and paired closures, and the tuple hypothesis. -/
+#print GIE.Lift.Scene.Matches
+#print GIE.Lift.Family
+#print GIE.Lift.Family.accepts
+#print GIE.Lift.Family.Answer
+#print GIE.Lift.Expansion.Contract
+#print GIE.Lift.Expansion.ExactOnFull
+#print GIE.Lift.Expansion.reply
+#print GIE.RestrictionBound
+#check GIE.RestrictionBound.family
+#print GIE.Restriction.SeedQuery.localMaps
+#print GIE.Restriction.SeedQuery.input
+#print GIE.Restriction.SeedQuery.word
+#print GIE.CompactBound
+#print GIE.Anchors.Roots
+#print GIE.Anchors.Describes
+#print GIE.Anchors.encode
+#print GIE.Anchors.score
+#print GIE.Anchors.budget
+#print GIE.AnchorBound
+#check GIE.AnchorBound.roots
+
+/- Ordered joint refinement and one ordinary expansion per connected piece. -/
+#print GIE.WL.atom
+#print GIE.WL.joint
+#print GIE.WL.signature
+#print GIE.WL.pair
+#print GIE.WL.qualifies
+#print GIE.WL.leastClass
+#check GIE.WL.chosen
+#print GIE.Parameters.expansion
+#print GIE.Parameters.Approved
+#print GIE.Parameters.Range
+#print GIE.Parameters.Successful
+#check GIE.Parameters.test_iff
+#check GIE.Selection.actual_tuple
+#check GIE.Cores.Request.trial_count
+
+/- Supplied parameters, actual batch prices and the unadvised execution. -/
+#print GIE.Parameters.encode
+#print GIE.ParameterBound
+#check GIE.ParameterBound.success
+#check GIE.ParameterBound.failed_iff
+#print GIE.Labels.batchKeys
+#print GIE.Labels.Preliminary.exponent
+#print GIE.Labels.Preliminary.Solver
+#print GIE.Parameters.Attempt.profile
+#print GIE.PreliminaryBound
+#print GIE.PreliminaryTransfer
+#print GIE.RaceBound
+#check GIE.RaceBound.execution
+#check GIE.RaceBound.degree
+#check GIE.Parameters.saving
+#check GIE.Crown.obstruction
+
 /- Classification is first a hypothesis, then a separate theorem application. -/
 #print GI.CFSG
 #check GIE.exclusion_of_cfsg
@@ -545,6 +676,37 @@ example : ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.Hypergraph.Bound p a c :=
 example : ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.Hypergraph.MatrixBound p a c :=
   GIE.incidence
 
+#check GIE.restriction_of_cfsg
+#check GIE.restriction
+example : GI.CFSG → ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.RestrictionBound p a c := GIE.restriction_of_cfsg
+example : ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.RestrictionBound p a c := GIE.restriction
+
+#check GIE.compact_of_cfsg
+#check GIE.compact
+example : GI.CFSG → ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.CompactBound p a c := GIE.compact_of_cfsg
+example : ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.CompactBound p a c := GIE.compact
+
+#check GIE.anchors_of_cfsg
+#check GIE.anchors
+example : GI.CFSG → ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.AnchorBound p a c := GIE.anchors_of_cfsg
+example : ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.AnchorBound p a c := GIE.anchors
+
+#check GIE.parameters_of_cfsg
+#check GIE.parameters
+example : GI.CFSG → ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.ParameterBound p a c := GIE.parameters_of_cfsg
+example : ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.ParameterBound p a c := GIE.parameters
+
+#check GIE.preliminary_of_cfsg
+#check GIE.preliminary
+example : GI.CFSG → GIE.PreliminaryTransfer := GIE.preliminary_of_cfsg
+example : GIE.PreliminaryTransfer := GIE.preliminary
+
+#check GIE.race_of_cfsg
+#check GIE.race
+example : GI.CFSG → ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.RaceBound p a c := GIE.race_of_cfsg
+example : ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.RaceBound p a c := GIE.race
+
+set_option maxHeartbeats 800000 in
 open Lean in
 run_cmd do
   let allowed := [`propext, `Classical.choice, `Quot.sound]
@@ -1103,6 +1265,390 @@ run_cmd do
     ``GIE.incidence_of_cfsg,
     ``GIE.incidence,
     ``GIE.literal_iff,
+    ``GIE.Anchors.paints,
+    ``GIE.Anchors.closed,
+    ``GIE.Anchors.Pair.available,
+    ``GIE.Anchors.Pair.possible,
+    ``GIE.Anchors.Pair.spanning,
+    ``GIE.Anchors.Pair.trial_iff,
+    ``GIE.Anchors.Pair.sound,
+    ``GIE.Anchors.Pair.complete,
+    ``GIE.Anchors.Pair.exact,
+    ``GIE.Anchors.read_digit,
+    ``GIE.Anchors.read_hits,
+    ``GIE.Anchors.support_mask,
+    ``GIE.Anchors.read_ink,
+    ``GIE.Anchors.paint_visible,
+    ``GIE.Anchors.unit_word,
+    ``GIE.Anchors.score_mono,
+    ``GIE.Anchors.budget_mono,
+    ``GIE.Anchors.tuple_bound,
+    ``GIE.Anchors.parameter_bound,
+    ``GIE.Anchors.room,
+    ``GIE.Anchors.convert,
+    ``GIE.Anchors.Problem.fits,
+    ``GIE.Anchors.Problem.base,
+    ``GIE.Anchors.Problem.exponent,
+    ``GIE.Anchors.Problem.implementation,
+    ``GIE.Anchors.Pair.decode,
+    ``GIE.Anchors.Pair.receive,
+    ``GIE.Anchors.Problem.read,
+    ``GIE.Anchors.Problem.Known.left,
+    ``GIE.Anchors.Problem.Known.right,
+    ``GIE.Anchors.Problem.transport,
+    ``GIE.Anchors.Problem.send,
+    ``GIE.Anchors.Problem.same,
+    ``GIE.Anchors.Problem.cross,
+    ``GIE.Anchors.Problem.run,
+    ``GIE.Anchors.Pair.valid,
+    ``GIE.Anchors.Pair.group,
+    ``GIE.Anchors.Problem.accepts,
+    ``GIE.Anchors.Problem.first,
+    ``GIE.Anchors.Problem.second,
+    ``GIE.Anchors.Problem.valid,
+    ``GIE.Anchors.describes,
+    ``GIE.Anchors.Pair.read,
+    ``GIE.Anchors.Pair.Visible.write,
+    ``GIE.Anchors.Pair.Visible.source_num,
+    ``GIE.Anchors.Pair.send,
+    ``GIE.Anchors.Pair.filter_word,
+    ``GIE.Anchors.Pair.run,
+    ``GIE.Anchors.ink_eq,
+    ``GIE.Anchors.support_name,
+    ``GIE.Anchors.moved,
+    ``GIE.Anchors.ink_move,
+    ``GIE.Anchors.Roots.spans,
+    ``GIE.Closure.Padding.trim,
+    ``GIE.Closure.trimmed_amount,
+    ``GIE.Closure.Padding.closure,
+    ``GIE.Cores.route_zero,
+    ``GIE.Cores.route_positive,
+    ``GIE.Cores.route_map,
+    ``GIE.Cores.Request.trial_count,
+    ``GIE.Cores.Request.cover,
+    ``GIE.Cores.route_known,
+    ``GIE.Cores.Request.routine,
+    ``GIE.Crown.faithful,
+    ``GIE.Crown.untouched,
+    ``GIE.Crown.copy,
+    ``GIE.Crown.too_large,
+    ``GIE.Crown.obstruction,
+    ``GIE.anchors_of_cfsg,
+    ``GIE.AnchorBound.roots,
+    ``GIE.parameter_reply_nonempty,
+    ``GIE.parameters_of_cfsg,
+    ``GIE.ParameterBound.success,
+    ``GIE.ParameterBound.failed_iff,
+    ``GIE.using_preliminary,
+    ``GIE.preliminary_of_cfsg,
+    ``GIE.race_of_cfsg,
+    ``GIE.RaceBound.degree,
+    ``GIE.RaceBound.execution,
+    ``GIE.restriction_of_cfsg,
+    ``GIE.compact_of_cfsg,
+    ``GIE.Labels.Preliminary.mono,
+    ``GIE.Labels.Preliminary.price_le,
+    ``GIE.Labels.Preliminary.lower,
+    ``GIE.Labels.Preliminary.positive,
+    ``GIE.Labels.Preliminary.upper,
+    ``GIE.Labels.Preliminary.Solver.run,
+    ``GIE.Labels.batch_mem,
+    ``GIE.Labels.largest_iff,
+    ``GIE.Labels.largest_le,
+    ``GIE.Labels.below_peak,
+    ``GIE.Labels.peak_iff,
+    ``GIE.Labels.Schedule.raise,
+    ``GIE.Machine.Power.write,
+    ``GIE.Machine.Power.read,
+    ``GIE.Machine.Power.grow,
+    ``GIE.Parameters.Attempt.size_bound,
+    ``GIE.Parameters.Attempt.read,
+    ``GIE.Parameters.Attempt.exponent,
+    ``GIE.Parameters.Attempt.parse,
+    ``GIE.Parameters.checked_pieces,
+    ``GIE.Parameters.works_iff,
+    ``GIE.Parameters.Valid.widen,
+    ``GIE.Parameters.single_component,
+    ``GIE.Parameters.by_degree,
+    ``GIE.Parameters.fallback,
+    ``GIE.Parameters.blank,
+    ``GIE.Parameters.Ready.child,
+    ``GIE.Parameters.ready,
+    ``GIE.Parameters.pass,
+    ``GIE.Parameters.valid_iff,
+    ``GIE.Parameters.root_iff,
+    ``GIE.Parameters.test_iff,
+    ``GIE.Parameters.Attempt.test,
+    ``GIE.Parameters.Attempt.send,
+    ``GIE.Parameters.Attempt.using_lists,
+    ``GIE.Parameters.Attempt.run,
+    ``GIE.Parameters.Attempt.implement,
+    ``GIE.Parameters.Attempt.implementation,
+    ``GIE.Parameters.max_degree,
+    ``GIE.Parameters.adjacent_limit,
+    ``GIE.Parameters.pair_reaches,
+    ``GIE.Parameters.full_reach,
+    ``GIE.Parameters.one_root,
+    ``GIE.Parameters.empty,
+    ``GIE.Parameters.Valid.accepts,
+    ``GIE.Parameters.Valid.rim,
+    ``GIE.Parameters.Valid.child,
+    ``GIE.Parameters.components,
+    ``GIE.Parameters.shrinks,
+    ``GIE.Parameters.root_eq,
+    ``GIE.Parameters.expansion_eq,
+    ``GIE.Parameters.pick_iff,
+    ``GIE.Parameters.scale_bounds,
+    ``GIE.Parameters.absorb,
+    ``GIE.Parameters.cheaper,
+    ``GIE.Parameters.saving,
+    ``GIE.Parameters.at_most,
+    ``GIE.Parameters.maximum,
+    ``GIE.Parameters.range_test,
+    ``GIE.Parameters.score_num,
+    ``GIE.Parameters.capacity,
+    ``GIE.Parameters.successful_test,
+    ``GIE.Race.split,
+    ``GIE.Race.screen,
+    ``GIE.Race.count_num,
+    ``GIE.Race.table,
+    ``GIE.Race.exists_test,
+    ``GIE.Race.chosen_num,
+    ``GIE.Race.included,
+    ``GIE.Race.terminates,
+    ``GIE.Race.at_stop,
+    ``GIE.Race.before,
+    ``GIE.Race.wins,
+    ``GIE.Race.best,
+    ``GIE.Race.success,
+    ``GIE.Race.exact_rank,
+    ``GIE.Race.fits,
+    ``GIE.Race.base,
+    ``GIE.Race.power,
+    ``GIE.Race.stages,
+    ``GIE.Race.sizes,
+    ``GIE.Race.search,
+    ``GIE.Race.implementation,
+    ``GIE.Race.convert,
+    ``GIE.Race.read,
+    ``GIE.Race.write,
+    ``GIE.Race.start,
+    ``GIE.Race.advance,
+    ``GIE.Race.finish,
+    ``GIE.Occurrences.Family.ancestor,
+    ``GIE.Lift.Live.ancestor,
+    ``GIE.Lift.Batch.ancestor,
+    ``GIE.Lift.Stage.ancestor,
+    ``GIE.Lift.read_stamp,
+    ``GIE.Restriction.SeedQuery.expand_maps,
+    ``GIE.Restriction.SeedQuery.inflate,
+    ``GIE.Restriction.SeedQuery.run,
+    ``GIE.Restriction.of_generator,
+    ``GIE.Restriction.Completion.equal_size,
+    ``GIE.Restriction.Completion.seed,
+    ``GIE.Restriction.Completion.off,
+    ``GIE.Restriction.Completion.ordered,
+    ``GIE.Restriction.entry_iff,
+    ``GIE.Restriction.complement,
+    ``GIE.Restriction.entry_test,
+    ``GIE.Restriction.expand,
+    ``GIE.Lift.Family.encodable,
+    ``GIE.Lift.Family.acts,
+    ``GIE.Lift.Family.allowed_iff,
+    ``GIE.Lift.Scene.colour_at,
+    ``GIE.Lift.Expansion.full_arc,
+    ``GIE.Lift.Expansion.keeps_color,
+    ``GIE.Lift.Expansion.exact_on_full,
+    ``GIE.Lift.Scene.plain_domain,
+    ``GIE.Lift.Scene.coloured_domain,
+    ``GIE.Lift.Scene.plain_matches,
+    ``GIE.Lift.Scene.coloured_matches,
+    ``GIE.Lift.Family.interpret,
+    ``GIE.RestrictionBound.family,
+    ``GIE.Restriction.Job.back,
+    ``GIE.Restriction.Job.test,
+    ``GIE.Restriction.Job.run,
+    ``GIE.Restriction.Job.guarded,
+    ``GIE.Lift.Expansion.project_word,
+    ``GIE.Lift.Expansion.project_service,
+    ``GIE.Lift.Expansion.projected_iff,
+    ``GIE.Lift.Expansion.projected_small,
+    ``GIE.Lift.Expansion.meets,
+    ``GIE.Lift.Scene.mark_back,
+    ``GIE.Lift.Scene.signature_back,
+    ``GIE.Lift.Expansion.honors,
+    ``GIE.Lift.Scene.stationary,
+    ``GIE.Lift.Expansion.preserves,
+    ``GIE.Lift.Expansion.restricts,
+    ``GIE.Selection.connected_test,
+    ``GIE.Selection.accepts_test,
+    ``GIE.Selection.core_known,
+    ``GIE.Selection.exists_chosen,
+    ``GIE.Selection.same_class,
+    ``GIE.Selection.sends,
+    ``GIE.Selection.good_map,
+    ``GIE.Selection.invariant,
+    ``GIE.Selection.good_test,
+    ``GIE.Selection.chosen_test,
+    ``GIE.Selection.class_mask,
+    ``GIE.Selection.whole_seen,
+    ``GIE.Selection.ordinary_domain,
+    ``GIE.Selection.whole_domain,
+    ``GIE.Selection.domain_covers,
+    ``GIE.Selection.connected_iff,
+    ``GIE.Selection.seeds_map,
+    ``GIE.Selection.whole_moves,
+    ``GIE.Selection.core_map,
+    ``GIE.Selection.pad,
+    ``GIE.Selection.interior_domain,
+    ``GIE.Selection.included,
+    ``GIE.Selection.bare_map,
+    ``GIE.Selection.initial_moves,
+    ``GIE.Selection.Request.Known.write,
+    ``GIE.Selection.Request.read,
+    ``GIE.Selection.Request.launch,
+    ``GIE.Selection.Request.routine,
+    ``GIE.Selection.bare_known,
+    ``GIE.Selection.dial_num,
+    ``GIE.Selection.pair_grid,
+    ``GIE.Selection.arc_grid,
+    ``GIE.Selection.initial_visible,
+    ``GIE.Selection.domain_mask,
+    ``GIE.Selection.Request.covers,
+    ``GIE.Selection.unpack,
+    ``GIE.Selection.pack,
+    ``GIE.Selection.good_iff,
+    ``GIE.Selection.exists_word,
+    ``GIE.Selection.reached,
+    ``GIE.Selection.witness_covers,
+    ``GIE.Selection.actual_tuple,
+    ``GIE.Selection.witness_num,
+    ``GIE.Trees.Settings.read,
+    ``GIE.Trees.Settings.Known.write,
+    ``GIE.Trees.Settings.Known.lift,
+    ``GIE.Trees.Settings.zero,
+    ``GIE.Triples.initial_num,
+    ``GIE.Triples.freq_num,
+    ``GIE.Triples.Probe.lift,
+    ``GIE.Triples.Probe.read,
+    ``GIE.Triples.earlier,
+    ``GIE.Triples.number,
+    ``GIE.Triples.update,
+    ``GIE.Triples.compute,
+    ``GIE.Triples.color,
+    ``GIE.Triples.Moved.freq,
+    ``GIE.Triples.Moved.key,
+    ``GIE.Triples.Moved.next,
+    ``GIE.Triples.moved,
+    ``GIE.Triples.pair_move,
+    ``GIE.Triples.dial_move,
+    ``GIE.Triples.bound,
+    ``GIE.Triples.ordered,
+    ``GIE.Triples.finer,
+    ``GIE.Triples.ranked,
+    ``GIE.Triples.split_or_done,
+    ``GIE.Triples.fixed,
+    ``GIE.Triples.series_bound,
+    ``GIE.Triples.table_size,
+    ``GIE.Triples.count_num,
+    ``GIE.Triples.width_num,
+    ``GIE.Triples.span_num,
+    ``GIE.Triples.At.lift,
+    ``GIE.Triples.At.coords,
+    ``GIE.Triples.Look.lift,
+    ``GIE.Triples.Look.get,
+    ``GIE.WL.flag,
+    ``GIE.WL.six,
+    ``GIE.WL.atomic,
+    ``GIE.WL.Agrees.eq,
+    ``GIE.WL.Agrees.advance,
+    ``GIE.WL.rounds_match,
+    ``GIE.WL.final_match,
+    ``GIE.WL.pair_order,
+    ``GIE.WL.pair_equal,
+    ``GIE.WL.paired_domain,
+    ``GIE.WL.test,
+    ``GIE.WL.chosen,
+    ``GIE.WL.halts,
+    ``GIE.WL.exists_stop,
+    ``GIE.WL.first_stable,
+    ``GIE.WL.least,
+    ``GIE.WL.cubic,
+    ``GIE.WL.after,
+    ``GIE.WL.entries,
+    ``GIE.WL.key_count,
+    ``GIE.WL.at_most,
+    ``GIE.WL.in_range,
+    ``GIE.WL.growth,
+    ``GIE.WL.dense_lt,
+    ``GIE.WL.dense_congr,
+    ``GIE.WL.step_order,
+    ``GIE.WL.pack_bound,
+    ``GIE.WL.decode,
+    ``GIE.WL.pack_lt,
+    ``GIE.WL.tied,
+    ``GIE.WL.pivot,
+    ``GIE.WL.change_rows,
+    ``GIE.WL.wins_iff,
+    ``GIE.WL.rows_length,
+    ``GIE.WL.rows_iff,
+    ``GIE.WL.count_rows,
+    ``GIE.WL.occurs,
+    ``GIE.WL.update_order,
+    ``GIE.WL.refines,
+    ``GIE.WL.stationary,
+    ``GIE.Lists.Job.read,
+    ``GIE.Lists.Job.Visible.write,
+    ``GIE.Lists.Job.count,
+    ``GIE.Lists.Job.fits_batches,
+    ``GIE.Lists.Job.answer,
+    ``GIE.Lists.Job.trials,
+    ``GIE.Pieces.Query.Visible.count,
+    ``GIE.Pieces.Query.Visible.job,
+    ``GIE.Pieces.Query.Load.index,
+    ``GIE.Pieces.Query.same_batches,
+    ``GIE.Cores.Compare.pack,
+    ``GIE.Cores.Compare.load,
+    ``GIE.Cores.Compare.length,
+    ``GIE.Tables.cell_le,
+    ``GIE.Tables.send,
+    ``GIE.Tables.count,
+    ``GIE.Tables.capacity,
+    ``GIE.Search.Ask.parse,
+    ``GIE.Search.Ask.send,
+    ``GIE.Search.Ask.order,
+    ``GIE.Search.pin_known,
+    ``GIE.Search.choose_num,
+    ``GIE.Search.Ask.read_page,
+    ``GIE.Search.Ask.count,
+    ``GIE.Search.Ask.send_item,
+    ``GIE.Search.Ask.pin_le,
+    ``GIE.Search.Ask.probe_all,
+    ``GIE.Search.Ask.step,
+    ``GIE.Search.Ask.length,
+    ``GIE.Search.finish_known,
+    ``GIE.Search.Ask.print_answer,
+    ``GIE.Groups.fix_board,
+    ``GIE.Groups.Side.side_le,
+    ``GIE.Groups.Side.read,
+    ``GIE.Groups.Side.Given.write,
+    ``GIE.Groups.Side.count,
+    ``GIE.Groups.Side.send,
+    ``GIE.Groups.Side.fill,
+    ``GIE.Groups.Packet.read,
+    ``GIE.Groups.Packet.equal_bit,
+    ``GIE.Groups.Packet.active_bit,
+    ``GIE.Groups.Packet.send,
+    ``GIE.Groups.Packet.value_live,
+    ``GIE.Groups.Packet.value_dead,
+    ``GIE.Groups.Packet.across_le,
+    ``GIE.Groups.Packet.run_with,
+    ``GIE.restriction,
+    ``GIE.anchors,
+    ``GIE.parameters,
+    ``GIE.race,
+    ``GIE.preliminary,
+    ``GIE.compact,
     ``GI.Equivalence.catalog,
     ``GI.Equivalence.exceptional,
     ``GI.Equivalence.listed_of_catalog,
@@ -1136,7 +1682,153 @@ run_cmd do
     (``GIE.incidence,
       [``GIE.incidence_of_cfsg, ``GI.Equivalence.classification]),
     (``GIE.hypergraph,
-      [``GIE.hypergraph_of_cfsg, ``GI.Equivalence.classification])]
+      [``GIE.hypergraph_of_cfsg, ``GI.Equivalence.classification]),
+    (``GIE.restriction_of_cfsg,
+      [``GIE.subsets_service, ``GIE.Restriction.Job.guarded, ``GIE.Lift.Expansion.project_service,
+       ``GIE.Lift.Expansion.meets, ``GIE.Lift.Expansion.exact_on_full]),
+    (``GIE.Restriction.Job.guarded,
+      [``GIE.Restriction.Job.run, ``GI.LogSquared.Feedback.standalone]),
+    (``GIE.Restriction.Job.run,
+      [``GIE.Restriction.Job.test, ``GIE.Machine.Routine.branch]),
+    (``GIE.Lift.Expansion.meets,
+      [``GIE.Lift.Expansion.projected_small, ``GIE.Lift.Expansion.projected_iff,
+       ``GIE.Lift.Expansion.restricts, ``GIE.Lift.Expansion.complete]),
+    (``GIE.Lift.Expansion.exact_on_full,
+      [``GIE.Lift.Expansion.keeps_color, ``GIE.Lift.Expansion.full_arc, ``GIE.Lift.Expansion.meets]),
+    (``GIE.Lift.Expansion.restricts,
+      [``GIE.Lift.Expansion.honors, ``GIE.Lift.Expansion.preserves]),
+    (``GIE.Lift.Expansion.honors,
+      [``GIE.Lift.Stage.ancestor, ``GIE.Lift.Scene.mark_back, ``GIE.Lift.Scene.signature_back]),
+    (``GIE.RestrictionBound.family,
+      [``GIE.Lift.Family.interpret]),
+    (``GIE.compact_of_cfsg,
+      [``GIE.Restriction.SeedQuery.run, ``GIE.Lift.Family.interpret,
+       ``GIE.Lift.Expansion.exact_on_full, ``GIE.Restriction.Job.guarded]),
+    (``GIE.Restriction.SeedQuery.run,
+      [``GIE.Restriction.SeedQuery.inflate, ``GIE.Lift.Expansion.project_service]),
+    (``GIE.Restriction.SeedQuery.inflate,
+      [``GIE.Restriction.SeedQuery.expand_maps]),
+    (``GIE.Restriction.SeedQuery.expand_maps,
+      [``GIE.Restriction.expand, ``GIE.Restriction.Completion.ordered]),
+    (``GIE.Restriction.expand,
+      [``GIE.Restriction.entry_iff, ``GIE.Machine.first_num]),
+    (``GIE.anchors_of_cfsg,
+      [``GIE.Anchors.Problem.implementation, ``GIE.Anchors.convert, ``GIE.Anchors.Problem.accepts,
+       ``GIE.Anchors.Problem.first, ``GIE.Anchors.Problem.second,
+       ``GI.LogSquared.Feedback.standalone]),
+    (``GIE.AnchorBound.roots,
+      [``GIE.Anchors.Roots.spans]),
+    (``GIE.Anchors.Problem.implementation,
+      [``GIE.Machine.Power.grow, ``GIE.Anchors.Problem.run]),
+    (``GIE.Anchors.Pair.send,
+      [``GIE.Anchors.Pair.Visible.source_num]),
+    (``GIE.Anchors.Pair.Visible.source_num,
+      [``GIE.Machine.first_num]),
+    (``GIE.Anchors.Pair.exact,
+      [``GIE.Anchors.Pair.sound, ``GIE.Anchors.Pair.complete]),
+    (``GIE.Anchors.Pair.sound,
+      [``GIE.Lift.Expansion.full_arc]),
+    (``GIE.WL.rounds_match,
+      [``GIE.WL.Agrees.advance, ``GIE.WL.atomic]),
+    (``GIE.WL.final_match,
+      [``GIE.WL.rounds_match, ``GIE.Triples.fixed, ``GIE.WL.after]),
+    (``GIE.WL.chosen,
+      [``GIE.WL.pair_order, ``GIE.WL.test, ``GIE.Selection.good_iff]),
+    (``GIE.Selection.witness_num,
+      [``GIE.Machine.first_num, ``GIE.Selection.class_mask]),
+    (``GIE.Selection.Request.launch,
+      [``GIE.Selection.witness_num]),
+    (``GIE.Selection.Request.covers,
+      [``GIE.Selection.witness_covers, ``GIE.Lift.Expansion.complete]),
+    (``GIE.Cores.Request.routine,
+      [``GIE.Selection.Request.routine]),
+    (``GIE.Parameters.valid_iff,
+      [``GIE.Parameters.pick_iff, ``GIE.Parameters.expansion_eq]),
+    (``GIE.Parameters.test_iff,
+      [``GIE.Parameters.root_iff, ``GIE.Parameters.works_iff]),
+    (``GIE.Parameters.fallback,
+      [``GIE.Parameters.root_iff, ``GIE.Parameters.by_degree]),
+    (``GIE.Parameters.successful_test,
+      [``GIE.Parameters.test_iff, ``GIE.Parameters.range_test]),
+    (``GIE.Parameters.Attempt.test,
+      [``GIE.Parameters.successful_test]),
+    (``GIE.parameters_of_cfsg,
+      [``GIE.Parameters.Attempt.implementation, ``GIE.Anchors.convert,
+       ``GIE.Groups.Packet.correct, ``GI.LogSquared.Feedback.standalone]),
+    (``GIE.ParameterBound.failed_iff,
+      [``GIE.ParameterBound.success, ``GIE.parameter_reply_nonempty, ``GI.RAM.RunsIn.unique]),
+    (``GIE.Parameters.Attempt.implementation,
+      [``GIE.Parameters.Attempt.implement, ``GIE.Parameters.Attempt.run]),
+    (``GIE.Parameters.Attempt.run,
+      [``GIE.Parameters.Attempt.using_lists, ``GIE.descent_of_cfsg, ``GIE.port_of_provider]),
+    (``GIE.Parameters.Attempt.using_lists,
+      [``GIE.Parameters.Attempt.test, ``GIE.Groups.Packet.run_with]),
+    (``GIE.Parameters.Attempt.implement,
+      [``GIE.Machine.Power.grow, ``GIE.Parameters.Attempt.exponent]),
+    (``GIE.preliminary_of_cfsg,
+      [``GIE.using_preliminary, ``GIE.port_of_provider]),
+    (``GIE.using_preliminary,
+      [``GIE.Parameters.Attempt.using_lists, ``GIE.Parameters.Attempt.implement,
+       ``GIE.Groups.Packet.correct, ``GI.LogSquared.Feedback.standalone]),
+    (``GIE.Groups.Packet.run_with,
+      [``GIE.Groups.Side.group, ``GIE.Groups.Packet.compare]),
+    (``GIE.Groups.Packet.compare,
+      [``GIE.Search.Ask.solve, ``GIE.Groups.Packet.across_le]),
+    (``GIE.Groups.Side.group,
+      [``GIE.Groups.Side.fill]),
+    (``GIE.Search.Ask.solve,
+      [``GIE.Search.Ask.build, ``GIE.Search.Ask.check]),
+    (``GIE.Search.Ask.probe_all,
+      [``GIE.Search.Ask.pin_le, ``GIE.Search.Ask.check]),
+    (``GIE.Search.Ask.check,
+      [``GIE.Tables.table]),
+    (``GIE.Tables.table,
+      [``GIE.Tables.advance]),
+    (``GIE.Tables.advance,
+      [``GIE.Cores.Compare.routine, ``GIE.Tables.cell_le]),
+    (``GIE.Cores.Compare.routine,
+      [``GIE.Pieces.Query.routine, ``GIE.Cores.Request.routine]),
+    (``GIE.Pieces.Query.routine,
+      [``GIE.Pieces.Query.trial]),
+    (``GIE.Pieces.Query.trial,
+      [``GIE.Lists.Job.routine]),
+    (``GIE.Lists.Job.routine,
+      [``GIE.Lists.Job.trials]),
+    (``GIE.Lists.Job.trials,
+      [``GIE.Lists.Job.answer]),
+    (``GIE.Lists.Job.answer,
+      [``GIE.Lists.Job.fits_batches]),
+    (``GIE.race_of_cfsg,
+      [``GIE.Race.implementation, ``GIE.Race.success, ``GIE.Race.convert,
+       ``GIE.Groups.Packet.correct, ``GI.LogSquared.Feedback.standalone]),
+    (``GIE.Race.implementation,
+      [``GIE.Race.search, ``GIE.Parameters.Attempt.run]),
+    (``GIE.Race.search,
+      [``GIE.Race.advance, ``GIE.Race.before, ``GIE.Race.finish, ``GIE.Machine.iterate]),
+    (``GIE.Race.terminates,
+      [``GIE.Parameters.fallback]),
+    (``GIE.Race.convert,
+      [``GIE.Race.best, ``GIE.Anchors.convert]),
+    (``GIE.RaceBound.execution,
+      [``GIE.Parameters.fallback, ``GI.RAM.Halts.run_eq, ``GI.RAM.Halts.unique]),
+    (``GIE.RaceBound.degree,
+      [``GIE.Parameters.fallback]),
+    (``GIE.Parameters.saving,
+      [``GIE.Parameters.cheaper]),
+    (``GIE.Crown.obstruction,
+      [``GIE.Crown.copy, ``GIE.Crown.too_large]),
+    (``GIE.restriction,
+      [``GIE.restriction_of_cfsg, ``GI.Equivalence.classification]),
+    (``GIE.compact,
+      [``GIE.compact_of_cfsg, ``GI.Equivalence.classification]),
+    (``GIE.anchors,
+      [``GIE.anchors_of_cfsg, ``GI.Equivalence.classification]),
+    (``GIE.parameters,
+      [``GIE.parameters_of_cfsg, ``GI.Equivalence.classification]),
+    (``GIE.preliminary,
+      [``GIE.preliminary_of_cfsg, ``GI.Equivalence.classification]),
+    (``GIE.race,
+      [``GIE.race_of_cfsg, ``GI.Equivalence.classification])]
   unless auditNames.eraseDups.length == auditNames.length do
     throwError "Duplicate theorem in the global audit"
   for (root, required) in checks do

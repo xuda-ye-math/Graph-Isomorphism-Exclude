@@ -57,9 +57,9 @@ theorem side (a : Known Γ f) {s : α → Fin 2} (h : Num Γ (fun i => (s i).val
 theorem trial (a : Known Γ f) (hb : Num Γ b) : Truth Γ (fun i => (f i).trial (b i)) := by
   let r := fun _ : α => 2
   apply Truth.all (Num.const _ 2)
-    (F := fun i s => ((f i).ink s).Pass (b i) (degree (b i)))
+    (F := fun i s => ((f i).ink s).Pass (b i) (degree (b i)) 0)
   exact ((a.lift r).side (s := Sigma.snd) (Num.finIndex Γ r)).test
-    (hb.liftFin r) ((degree_num hb).liftFin r)
+    (hb.liftFin r) ((degree_num hb).liftFin r) (.const _ 0) (Settings.zero _ _)
 
 theorem choice (a : Known Γ f) : Num Γ (fun i => (f i).choice.b) := by
   let r i := (f i).n+1
@@ -74,26 +74,29 @@ end PairInput
 
 namespace Round
 
-def input (u : Round) := Codec.nat.put u.b ++ u.toPairInput.input
+def input (u : Round) := pair (u.toSettings.word u.n) u.toPairInput.input
 
 variable {f : α → Round}
 
 structure Known (Γ : Context α) (f : α → Round) : Prop where
-  width : Num Γ (fun i => (f i).b)
+  plan : Settings.Known Γ (fun i => (f i).n) (fun i => (f i).toSettings)
   body : PairInput.Known Γ (fun i => (f i).toPairInput)
 
 theorem read (w : Word Γ (fun i => (f i).input)) : Known Γ f :=
-  ⟨(readNat w).1,PairInput.read (readNat w).2⟩
+  ⟨Settings.read (readPair w).1,PairInput.read (readPair w).2⟩
 
 theorem Known.write (a : Known Γ f) : Word Γ (fun i => (f i).input) :=
-  a.width.put.append a.body.write
+  writePair a.plan.write a.body.write
 
 theorem Known.lift (a : Known Γ f) (m : α → ℕ) :
     Known (Γ.bindFin m) (fun z => f z.1) :=
-  ⟨a.width.liftFin m,a.body.lift m⟩
+  ⟨a.plan.lift m,a.body.lift m⟩
 
 theorem choose : Transform PairInput.input (fun u => u.choice.input) :=
-  fun _ w => (PairInput.read w).choice.put.append w
+  fun f w => by
+    have x := (PairInput.read (f := f) w).choice
+    exact Known.write (f := fun i => (f i).choice)
+      ⟨⟨x,degree_num x,.const _ 0,Settings.zero _ _⟩,PairInput.read w⟩
 
 end Round
 

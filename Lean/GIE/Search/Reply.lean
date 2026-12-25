@@ -68,9 +68,12 @@ theorem print_answer {f : α → Ask} (n : Num Γ (fun i => (f i).size))
     rw [answer,dite_eq_right v]
     rfl
 
-include S in
-theorem solve (hr : SubsetProgram 20 R) : Routine c (fee L) input encoded := by
-  refine (((check (c := c+2) L R S hr).both (build L R S hr)).call (z := input) input
+variable (D : Schedule L)
+
+theorem solve (hr : SubsetProgram 20 R) : Routine c (fee L R S D) input encoded := by
+  have a := (check (c := c+2) L R S D hr).raise (e := fee L R S D)
+    (fun _ => D.raise _ _ (le_max_left ..))
+  refine ((a.both (build L R S D hr)).call (z := input) input
     (fun _ w => w) (fun _ w => w)).post ?_
   intro α Γ f w
   obtain ⟨v,a⟩ := readPair w

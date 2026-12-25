@@ -32,12 +32,11 @@ These formulas can be computed on the original generating permutations of $R$. I
 For a set $\cL$ of nonzero linear forms spanning $V^*$ and invariant under the dual action, regard each $\lambda\in\cL$ as a column. The equation $x\lambda=c$ has a name $(\lambda,c)$ in $\cL\times\F_p$.
 
 \begin{lemma}\label{lem:equations}
-The following formulas give a right action on the equations and an injective equivariant map from $V$ to subsets of the equation domain,
+The affine action \eqref{eq:affine} induces the following right action on the equation names. The indicated mark $Z$ has stabilizer $P_0$ in $K$.
 \begin{equation}\label{eq:equations}
       (\lambda,c)^g=(D_g^{-1}\lambda,c+a_gD_g^{-1}\lambda),
-      \qquad Z(x)=\{(\lambda,x\lambda):\lambda\in\cL\}.
+      \qquad Z=\{(\lambda,0):\lambda\in\cL\}.
 \end{equation}
-In particular $\Stab_K(Z(0))=P_0$.
 \end{lemma}
 \begin{proof}
 The transformed equation holds at $xD_g+a_g$ exactly when the old one holds at $x$. The first coordinate respects products by \eqref{eq:affine}. The total change of the right side under $g$ followed by $h$ is
@@ -45,7 +44,7 @@ The transformed equation holds at $xD_g+a_g$ exactly when the old one holds at $
      a_gD_g^{-1}\lambda+a_hD_h^{-1}D_g^{-1}\lambda
                        =(a_gD_h+a_h)D_{gh}^{-1}\lambda.
 \end{equation*}
-This proves the action law and $Z(x)^g=Z(xD_g+a_g)$. If $Z(x)=Z(y)$, then $x-y$ annihilates every form in the spanning set. Thus $x=y$. The stabilizer of $Z(0)$ is the stabilizer of the zero vector in the affine action, precisely $P_0$.
+Thus we have a right action. On the image of $Z$ the first coordinates still run through $\cL$. All right sides vanish exactly when $a_g$ annihilates $\cL$. Since the forms span $V^*$, this means $a_g=0$, or equivalently $g\in P_0$.
 \end{proof}
 
 % PP Pseudo-Proofs/3_labels/4_orbits.md#3_labels/4_orbits::def::chief
@@ -57,7 +56,7 @@ The orbit of any nonzero form spans the dual, since the annihilator of its span 
 
 \subsection{Orders of eigenvalues}\label{sec:eigenvalues}
 
-There is a useful restriction on the scalars that can occur in a conjugation action coming from permutations. The order of one permutation is the least common multiple of all its cycle lengths. For one eigenvalue in the following calculation we need only two lengths.
+There is a useful restriction on the scalars that can occur in a conjugation action coming from permutations. The order of one permutation is the least common multiple of all its cycle lengths. For one eigenvalue we shall need only the orbit of a single ordered pair.
 
 % PP Pseudo-Proofs/3_labels/3_eigenvalues.md#3_labels/3_eigenvalues::lem::eigen
 \begin{lemma}\label{lem:eigenvalues}
@@ -77,7 +76,7 @@ It takes products to sums, because the product of two differences lies in $I^{2j
 
 The images $U_jB/B$ filter $A/B$. Each successive quotient is a quotient of $U_j/U_{j+1}$. By \eqref{eq:augmentation} the latter is a subspace of a quotient of $s$-invariant matrix spaces, since additive subgroups over the prime field are subspaces. Characteristic polynomials multiply along invariant filtrations. Every eigenvalue on our section therefore occurs in the conjugation action on $\End_{\F_p}(W)$.
 
-This matrix action is a tensor product of the permutation action and its dual. Triangularizing over the algebraic closure shows that its eigenvalues are ratios of two eigenvalues on $W$, even when $p$ divides the order of $s$. A cycle of length $l$ contributes only roots of $X^l-1$. The order of a ratio divides the least common multiple of the two corresponding lengths, which is at most $b^2$. Passing to the dual inverts the eigenvalues and leaves their orders unchanged.
+In the original permutation basis, conjugation by $s$ permutes the $b^2$ matrix units $E_{ij}$. On the span of any cycle of length $l$ its $l$th power is the identity. Thus each eigenvalue has order dividing some $l\Le b^2$, even when $p$ divides $l$. The dual has the reciprocal eigenvalues, of the same orders.
 \end{proof}
 
 % PP Pseudo-Proofs/3_labels/3_eigenvalues.md#3_labels/3_eigenvalues::cor::scalar
@@ -94,7 +93,7 @@ Lemma~\ref{lem:eigenvalues} bounds its order by $b^2$. Thus the orbit of $f$ has
 
 \subsection{Following one summand}\label{sec:one-summand}
 
-We now find a line to which Corollary~\ref{cor:scalars} applies. We use the chief series construction of \citet[Section~7.2]{YCL}. For comparing two specified vectors one has to combine the comparisons on all summands. Here we may choose the form. Following just one summand loses the index of its stabilizer in the orbit estimate, and that index will be small.
+We now find a line to which Corollary~\ref{cor:scalars} applies. We use the chief series construction of \citet[Section~7.2]{YCL}. We can follow one summand through each split, paying for the index of its stabilizer in the orbit estimate. The same choice will serve a second purpose in Appendix~\ref{sec:nonmodular-vectors}. There the translates of one projection will determine an entire vector.
 
 A module is \emph{simple} if it is nonzero and has no proper nonzero invariant subspace. It is \emph{absolutely simple} if it remains simple over an algebraic closure. We use the deterministic field and matrix algebra algorithms of \citet[Proposition~5.13, Corollary~5.14 and Proposition~5.16]{YCL}. In particular, the decomposition of a semisimple algebra, the extraction of simple submodules and the conversion to coordinates over an endomorphism field are polynomial in the dimensions, the bit representation and the characteristic by value. The latter charge is permitted by \eqref{eq:dimension}.
 
@@ -138,7 +137,7 @@ A projective action records each invertible matrix up to a nonzero scalar. This 
 At a homogeneous leaf the space $X$ has computable tensor coordinates. Call a layer \emph{active} when $C_{\mathscr A_{\ell}}(\mathscr A_{\ell-1})$ has dimension greater than one. They give the following tensor factors.
 \begin{enumerate}
 \item For an active elementary abelian layer $M_{\ell}$, there is a space $X_{\ell}$ of dimension $d_{\ell}$. Its matrix algebra has a basis of lifts of the projective image of $M_{\ell}$, and $|M_{\ell}|=d_{\ell}^2$.
-\item For an active nonabelian layer, each simple direct factor $T_\nu$ has its own space $X_\nu$ of dimension $e_\nu\Ge2$. The projective representation of $T_\nu$ is faithful and absolutely simple, and its lifts span $\End_E(X_\nu)$.
+\item In an active nonabelian layer each simple factor $T_\nu$ acts projectively on a space $X_\nu$ of dimension $e_\nu\Ge2$. The action is faithful and absolutely simple, with lifts spanning $\End_E(X_\nu)$.
 \end{enumerate}
 The action of $Y$ respects these factors up to scalars and permutations of the simple factors within a layer. The stabilizer of each factor acts through the projective normalizer of the indicated group.
 \end{lemma}
@@ -205,7 +204,7 @@ Both terms of the initial section $R_i/R_{i-1}$ are normal in $R\Le S_b$. Passag
               E_0\otimes_{\F_p}V\longrightarrow V,\qquad
                               c\otimes x\longmapsto cx,
 \end{equation*}
-with the new scalar structure on the right. Each subsequent projection follows a scalar extension and is equivariant for the selected stabilizer. Hence $X$ still has a source on $b$ points. Apply the first estimate of \citet[Proposition~7.18]{YCL} once to $X$. Each active layer $T^r$ with $T$ nonabelian contributes $r\log\mu(T)$, exactly the contribution of its $r$ factors to \eqref{eq:source}. This argument allows $p$ to divide $|R|$.
+with the new scalar structure on the right. Each subsequent projection follows a scalar extension and is equivariant for the selected stabilizer. Hence $X$ still has a source on $b$ points. Apply the first estimate of \citet[Proposition~7.18]{YCL} once to $X$. An active nonabelian layer $T^r$ contributes $r\log\mu(T)$ to \eqref{eq:source}. The estimate allows $p$ to divide $|R|$.
 \end{proof}
 
 \subsection{A line with few images}\label{sec:line}
@@ -267,7 +266,7 @@ Traverse the orbit of this form under the dual generator matrices and keep each 
 For elementary abelian $M$ one can construct a mark as in \eqref{eq:mark} in time $(\mathfrak q_b N)^{O(1)}$.
 \end{corollary}
 \begin{proof}
-Use the orbit of Proposition~\ref{prop:orbit} in \eqref{eq:equations}. The domain has $p|\cL|$ points, which is at most $\mathfrak q_b^{O(1)}$. Compute the action on it from \eqref{eq:affine}. By Lemma~\ref{lem:equations} the marked set $Z(0)$ has stabilizer $P_0$ in $K$. Pulling back as in Lemma~\ref{lem:supplement} gives $J=\Theta R_{i-1}<R$.
+Use the orbit of Proposition~\ref{prop:orbit} in \eqref{eq:equations}. The domain has $p|\cL|$ points, which is at most $\mathfrak q_b^{O(1)}$. Compute the action on it from \eqref{eq:affine}. By Lemma~\ref{lem:equations} the marked set $Z$ has stabilizer $P_0$ in $K$. Pulling back as in Lemma~\ref{lem:supplement} gives $J=\Theta R_{i-1}<R$.
 \end{proof}
 
 The chief factor determines the prime here. Once the equations are listed, their comparison in Proposition~\ref{prop:step} uses only permutations of a finite set. Lemma~\ref{lem:common-prime} can therefore choose the characteristic for the incidence moments independently of this prime.

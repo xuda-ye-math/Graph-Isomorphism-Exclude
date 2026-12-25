@@ -83,8 +83,8 @@ theorem bare_known {g : ∀ i, Search.Graph (n i)} (h : Num Γ n)
   ⟨w,View.make h (Word.const _ [])⟩
 
 theorem Known.test (a : Known Γ f) (h : Num Γ b) : Truth Γ (fun i => (f i).works (b i)) :=
-  ((bare_known a.r a.A).test h (degree_num h)).both
-    ((bare_known a.s a.B).test h (degree_num h))
+  ((bare_known a.r a.A).test h (degree_num h) (.const _ 0) (Settings.zero _ _)).both
+    ((bare_known a.s a.B).test h (degree_num h) (.const _ 0) (Settings.zero _ _))
 
 theorem Known.first (a : Known Γ f) : Num Γ (fun i => (f i).packet.b) := by
   let m i := (f i).order+1
@@ -96,8 +96,8 @@ theorem Known.first (a : Known Γ f) : Num Γ (fun i => (f i).packet.b) := by
 theorem send : Transform word (fun i => i.packet.input) := by
   intro α Γ f w
   have h := read (f := f) w
-  have a : Side.Given Γ (fun i => (f i).packet.X) := ⟨h.first,h.r,h.A⟩
-  have b : Side.Given Γ (fun i => (f i).packet.Y) := ⟨h.first,h.s,h.B⟩
+  have a : Side.Given Γ (fun i => (f i).packet.X) := ⟨⟨h.first,degree_num h.first,.const _ 0,Settings.zero _ _⟩,h.r,h.A⟩
+  have b : Side.Given Γ (fun i => (f i).packet.Y) := ⟨⟨h.first,degree_num h.first,.const _ 0,Settings.zero _ _⟩,h.s,h.B⟩
   exact writePair a.write b.write
 
 def parameter (a : Input) := a.packet.cost L

@@ -19,7 +19,7 @@ The construction can be used when no structural class has been specified. Here t
 
 **Definition (A successful triple).**
 
-Fix $5\le t\le\max(5,n)$, $1\le b\le t$ and $1\le \kappa\le\max(1,n)$. Use the checked rule with the following selection on every connected remainder $W$. In the invariant order of diagonal classes, take the first class $X$ for which there exists an ordered tuple $\mathbf a$ of at most $\kappa$ distinct vertices of $W$ satisfying
+Fix $5\le t\le\max(5,n)$, $1\le b\le t$ and $1\le \kappa\le\max(1,n)$. Use the checked rule with the following selection on every connected interior $W=G-S$. In the invariant order of diagonal classes, take the first class $X$ for which there exists an ordered tuple $\mathbf a$ of at most $\kappa$ distinct vertices of $W$ satisfying
 $$
               X\subseteq\operatorname{cl}_t(W,\chi_W,\{\mathbf a\}).
 $$
@@ -39,11 +39,11 @@ deterministic bit operations. Without strict descent an additional $O(\min\{b,r_
 
 **Proof.**
 
-The set of qualifying diagonal classes is invariant by [stable](../2_closure/1_refinement.md#2_closure/1_refinement::lem::stable). The first such class is invariant even though the enumeration order of witnesses may depend on the input labels. Pad each tuple to length $\kappa$ with a symbol outside the vertex set. This gives at most $(n+1)^\kappa$ tuples per class, each tested in polynomial time. The checks and [invariant](1_cores.md#5_graphs/1_cores::lem::invariant) give the tree and its strict decreases. The same bounds apply to a failed attempt up to the point of failure.
+The set of qualifying diagonal classes is invariant by [stable](../2_closure/1_refinement.md#2_closure/1_refinement::lem::stable). The first such class is invariant even though the enumeration order of witnesses may depend on the input labels. Pad each tuple to length $\kappa$ with a symbol outside the vertex set. This gives at most $(n+1)^\kappa$ tuples per class, each tested in polynomial time. The checks and [invariant](1_cores.md#5_graphs/1_cores::lem::invariant) give the tree and strict decrease of the interior size. The same bounds apply to a failed attempt up to the point of failure.
 
-Use [trials](1_cores.md#5_graphs/1_cores::prop::trials) with one source witness in the last expansion and all possible ordered target images. Do not require agreement with the initially stored target witness. A genuine map sends the source witness to one of the tuples tried. Require $X$ to map onto $X'$ before projecting. A tuple may contain vertices lost in the projection, so two trials may cover the same restriction. Coverage suffices.
+Use [trials](1_cores.md#5_graphs/1_cores::prop::trials) with one source witness in the interior and all possible ordered target images. Do not require agreement with the initially stored target witness. A genuine map sends the source witness to one of the tuples tried. Require $X$ to map onto $X'$ before projecting. A tuple may contain vertices lost in the projection, so two trials may cover the same restriction. Coverage suffices.
 
-By [count](../4_pieces/3_trees.md#4_pieces/3_trees::lem::count) there are at most $n^2$ pieces per graph, so [decomposition](../4_pieces/3_trees.md#4_pieces/3_trees::def::decomposition) holds with $\alpha=\kappa\log(n+2)$. In [pasting](../4_pieces/3_trees.md#4_pieces/3_trees::thm::pasting) use $F(b)=\mathfrak q_b^{O(1)}$ from [descent](../3_labels/7_descent.md#3_labels/7_descent::thm::descent) or the preliminary choice of $F(b)$ given there. In both cases $b\le t$. This adds the costs of attempts in different pieces, including their tuple searches, without multiplying choices at different depths. $\blacksquare$
+By [count](../4_pieces/3_trees.md#4_pieces/3_trees::lem::count) there are at most $n$ pieces per graph, so [decomposition](../4_pieces/3_trees.md#4_pieces/3_trees::def::decomposition) holds with $\alpha=\kappa\log(n+2)$. In [pasting](../4_pieces/3_trees.md#4_pieces/3_trees::thm::pasting) use $F(b)=\mathfrak q_b^{O(1)}$ from [descent](../3_labels/7_descent.md#3_labels/7_descent::thm::descent) or the preliminary choice of $F(b)$ given there. In both cases $b\le t$. This adds the costs of attempts in different pieces, including their tuple searches, without multiplying choices at different depths. $\blacksquare$
 
 ---
 
@@ -61,7 +61,7 @@ is successful.
 
 Once a vertex is a singleton, every class containing one of its neighbors consists solely of neighbors of that vertex after a stable refinement. Each such class has size at most $d$. At joint stability all neighbors are therefore singletons when $t\ge d$. Iterating along paths in a connected graph gives full closure from one seed. This also holds with the complete pair coloring, since the arc color includes the adjacency bit.
 
-At a connected root the initial ordinary closure is thus empty or full. In the former case one seed certifies any diagonal class. The chosen class is nonempty and the next ordinary closure is full. No child is needed. Isolated vertices and empty inputs satisfy the same assertion directly.
+At each root the interior is the entire component. One seed certifies any diagonal class there. The chosen class is nonempty, so its ordinary closure is full. No child is needed. Isolated vertices and empty inputs satisfy the same assertion directly.
 
 There are only polynomially many triples. Simulate their attempts in deterministic round-robin order, including the selection costs. Drop an attempt on structural failure and accept the first completed comparison from a successful attempt, including a negative answer to the isomorphism question. All such answers are correct by [adaptive](#5_graphs/4_parameters::thm::adaptive). One attempt is guaranteed to finish by the degree argument. A direct interleaving of the bit computations has at most polynomial overhead in the number of attempts and the fastest successful running time. An absolute power of that time retains the displayed form. $\blacksquare$
 

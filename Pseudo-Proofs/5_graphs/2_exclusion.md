@@ -32,7 +32,7 @@ We use $h\ge3$ as an analysis parameter. If $h'\ge h$, any subdivision of $K_{h'
 For graphs satisfying the exclusion promise the following assertions hold.
 
 1. If $t\ge3h^3$, $D=\operatorname{cl}_t(G,A)$ in the ordinary graph and $Z$ is a component of $G-D$, then $|N_G(Z)|<h$.
-2. There is an absolute $c_*$ such that for $t\ge c_* h^5$ and every nonempty connected remainder $W$, some diagonal class $X$ satisfies
+2. There is an absolute $c_*$ such that for $t\ge c_* h^5$ and every nonempty connected interior $W$, some diagonal class $X$ satisfies
    $$
               X\subseteq\operatorname{cl}_t(W,\chi_W,\{v\})
                           \qquad\text{for every }v\in X .
@@ -58,19 +58,19 @@ The resulting decompositions are admissible with $\alpha=0$.
 
 **Proof.**
 
-On each connected remainder try the diagonal classes in color order. Choose the first class for which every member satisfies the single-vertex requirement in [structure](#5_graphs/2_exclusion::prop::structure). Any one of its members may serve as a witness. The class itself is invariant. If no class passes, abandon this attempt. The final closure on the whole piece is always an ordinary closure, even when the seeds were found by a pair-colored calculation.
+On each connected interior try the diagonal classes in color order. Choose the first class for which every member satisfies the single-vertex requirement in [structure](#5_graphs/2_exclusion::prop::structure). Any one of its members may serve as a witness. The class itself is invariant. If no class passes, abandon this attempt. The final closure on the whole piece is always an ordinary closure, even when the seeds were found by a pair-colored calculation.
 
-Starting with $b=2$, put $t=b^5$ and test both trees before doing any group computations. If either tree fails, discard both trees, double $b$ and try again. For $t\ge n$ the initial ordinary closure at each root is full since every nonsingleton class can be split. The empty graph has no roots. There are $O(\log(n+2))$ attempts. The first threshold is $32$ and after a failure we have $t<n$, so the next threshold $32t$ is also at most $32(n+1)$.
+Starting with $b=2$, put $t=b^5$ and test both trees before doing any group computations. If either tree fails, discard both trees, double $b$ and try again. For $t\ge n$ every nonsingleton class can be split, so every pair-colored closure is full. The first diagonal class qualifies at each root and the ordinary closure is full as well. The empty graph has no roots. There are $O(\log(n+2))$ attempts. The first threshold is $32$ and after a failure we have $t<n$, so the next threshold $32t$ is also at most $32(n+1)$.
 
-At an expansion the diagonal classes partition the current remainder $W$, so testing them all requires at most $|V(W)|$ single-seed closures. A piece has at most $n$ expansions. Check strict decrease before visiting a child. Even if a later check fails, the disjoint-interior argument of [count](../4_pieces/3_trees.md#4_pieces/3_trees::lem::count) bounds the work on the partial trees. This proves the polynomial search bound.
+At each piece the diagonal classes partition $V(W)$, so testing them all requires at most $|V(W)|$ single-seed closures. One ordinary closure and the boundary checks complete the expansion. Even if a later check fails, the disjoint-interior argument of [count](../4_pieces/3_trees.md#4_pieces/3_trees::lem::count) bounds the work on the partial trees. This proves the polynomial search bound.
 
 For the cost fix any common excluded order $h\ge3$. Choose $C_0\ge1$ with $C_0^5\ge\max(3,c_*)$ for the constant in [structure](#5_graphs/2_exclusion::prop::structure). The first power of two $b\ge C_0h$ satisfies
 $$
                 b<2C_0h,\qquad b^5\ge\max(3h^3,c_*h^5).
 $$
-At this value every connected remainder admits the required class. The ordinary closure on the whole piece gives $|U_Z|<h\le b$ for every child. By [invariant](1_cores.md#5_graphs/1_cores::lem::invariant) both trees therefore succeed. Earlier success suffices and only decreases the bounds on $b,t$. The proof needs no monotonicity of success and the algorithm needs no value for $C_0$.
+At this value every connected interior admits the required class. The ordinary closure on the whole piece gives $|U_Z|<h\le b$ for every child. By [invariant](1_cores.md#5_graphs/1_cores::lem::invariant) both trees therefore succeed. Earlier success suffices and only decreases the bounds on $b,t$. The proof needs no monotonicity of success and the algorithm needs no value for $C_0$.
 
-Use only the first common successful value for the comparisons. By [trials](1_cores.md#5_graphs/1_cores::prop::trials) there are at most $n+2$ trials per pair, and their cost is $2^{O(r_t^2)}(n+2)^{O(1)}$. This is admissibility with $\alpha=0$, since the count is polynomial. $\blacksquare$
+Use only the first common successful value for the comparisons. By [trials](1_cores.md#5_graphs/1_cores::prop::trials) there are at most $n$ trials per pair, and their cost is $2^{O(r_t^2)}(n+2)^{O(1)}$. This is admissibility with $\alpha=0$, since the count is polynomial. $\blacksquare$
 
 ---
 

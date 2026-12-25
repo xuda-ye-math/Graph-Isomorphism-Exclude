@@ -58,17 +58,23 @@ theorem Load.index (h : Load x u) (r : ι → ℕ) :
     Load (indexed x r) (fun z => u z.1) :=
   fun e w => h (fun i => (e i).1) (readNat w).2
 
-def cost (L : Port) (u : Query) := max u.t (L.price u.b)
+/-- A trial changes the seed coset, never the two boundary lists. -/
+def batches (u : Query) := (u.job none).batches
 
-variable {r : ι → ℕ} {d j l : ℕ} (L : Port) (S : Backend.Tables l) {R : CoprimeSolver}
+theorem same_batches (u : Query) (z : Candidate.Pool u.n u.t) :
+    (u.job z).batches = u.batches := rfl
+
+def cost (L : Port) (D : Schedule L) (u : Query) := D.cost u.t u.b u.batches
+
+variable {r : ι → ℕ} {d j l : ℕ} (L : Port) (D : Schedule L) (S : Backend.Tables l) {R : CoprimeSolver}
 
 theorem trial (h : SubsetProgram 20 R)
     (a : Load x u) {z : ∀ i, Candidate.Pool (u i).n (u i).t}
-    (s : Routine j (fun i => cost L (u i)) x (fun i => Candidate.word (z i))) :
-    Routine d (fun i => cost L (u i)) x
+    (s : Routine j (fun i => cost L D (u i)) x (fun i => Candidate.word (z i))) :
+    Routine d (fun i => cost L D (u i)) x
       (fun i => Candidate.record ((u i).image L R S (z i)).result) := by
-  have g := ((Job.routine (d := d+1) L S h).pull (fun i => (u i).job (z i)))
-  have v : Routine (d+1) (fun i => cost L (u i)) x (fun i => ((u i).job (z i)).input) := by
+  have g := ((Job.routine (d := d+1) L D S h).pull (fun i => (u i).job (z i)))
+  have v : Routine (d+1) (fun i => cost L D (u i)) x (fun i => ((u i).job (z i)).input) := by
     refine ((s.reserve (d+2)).call x (Transform.refl _) (Transform.refl _)).post ?_
     intro α Γ e w
     exact (a e (readPair w).1).job (z := fun i => z (e i)) (readPair w).2
@@ -80,16 +86,16 @@ theorem trial (h : SubsetProgram 20 R)
 
 theorem routine (h : SubsetProgram 20 R) (a : Load x u) (hr : Count x r)
     (pools : ∀ i, Fin (r i) → Candidate.Pool (u i).n (u i).t)
-    (s : Routine j (fun z : Positions r => cost L (u z.1)) (indexed x r)
+    (s : Routine j (fun z : Positions r => cost L D (u z.1)) (indexed x r)
       (fun z => Candidate.word (pools z.1 z.2))) :
-    Routine d (fun i => cost L (u i)) x
+    Routine d (fun i => cost L D (u i)) x
       (fun i => Candidate.record ((u i).answer L R S (pools i))) := by
   let v i k := ((u i).image L R S (pools i k)).result
-  have t : Routine (d+1) (fun i => cost L (u i)) x
+  have t : Routine (d+1) (fun i => cost L D (u i)) x
       (fun i => Arrays.code (fun k => Candidate.record (v i k))) :=
-    Routine.view (j := 0) (m := r) (d := fun i => cost L (u i)) (x := x)
+    Routine.view (j := 0) (m := r) (d := fun i => cost L D (u i)) (x := x)
       (f := fun i k => Candidate.record (v i k)) hr
-      (trial (u := fun z => u z.1) (x := indexed x r) (d := 0) L S h (a.index r) (z := fun z => pools z.1 z.2) s)
+      (trial (u := fun z => u z.1) (x := indexed x r) (d := 0) L D S h (a.index r) (z := fun z => pools z.1 z.2) s)
   refine (t.call x (Transform.refl _) (Transform.refl _)).post ?_
   intro α Γ e w
   have c := (readPair w).1

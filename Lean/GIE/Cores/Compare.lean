@@ -1,6 +1,6 @@
 module
 
-public import GIE.Cores.Launch
+public import GIE.Cores.Router
 
 @[expose] public section
 
@@ -15,17 +15,18 @@ variable {n b t : ℕ} {A B : Piece n} {x y : Fin n} {p : Maps n}
 
 open GIE.Lists GIE.Records GI.FiniteAlgebra.Transport
 
-structure Small (b t : ℕ) (A : Piece n) : Prop where
+structure Small (b t k : ℕ) (A : Piece n) : Prop where
   mark : amount A.mark ≤ b
-  rim : ∀ i, amount ((core A b t).rim i) ≤ b
+  rim : ∀ i, amount ((route A b t k).rim i) ≤ b
+  eligible : k = 0 ∨ Selection.accepts A t k
 
-structure Compare extends Test where
+structure Compare extends Selection.Request where
   pos : 0 < n
   m : ℕ
-  left : (core A b t).Directory m
-  right : (core B b t).Directory m
-  a : Small b t A
-  c : Small b t B
+  left : (route A b t k).Directory m
+  right : (route B b t k).Directory m
+  a : Small b t k A
+  c : Small b t k B
   T : Index m b
   law : T.Law
   readyA : left.Ready T
@@ -43,8 +44,8 @@ def query : Query where
   m := u.m
   bound := u.bound
   fits := u.fits
-  A := core u.A u.b u.t
-  B := core u.B u.b u.t
+  A := route u.A u.b u.t u.k
+  B := route u.B u.b u.t u.k
   left := u.left
   right := u.right
   T := u.T
@@ -56,11 +57,11 @@ def query : Query where
   smallA := u.a.rim
   smallB := u.c.rim
 
-theorem cover : u.query.Covers (u.pools R) :=
-  fun _ h => ⟨(core_map (A := u.A) (B := u.B) h u.b u.t).core,
-    u.toTest.covers R u.pos u.c.mark h⟩
+theorem cover : u.query.Covers (Request.pools u.toRequest R) :=
+  fun _ h => ⟨(route_map (A := u.A) (B := u.B) h u.b u.t u.k).core,
+    Request.cover u.toRequest R u.pos u.c.mark h⟩
 
-def answer := u.query.answer L R S (u.pools R)
+def answer := u.query.answer L R S (Request.pools u.toRequest R)
 
 theorem short : Short (u.answer L R S) := u.query.short L R S _
 

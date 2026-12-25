@@ -35,31 +35,32 @@ def cap (u : Round) := extent (size u) (extent (size u) ((u.b+2)^5))
 theorem capacity : Count Round.input cap := by
   intro α Γ f w
   have h := Round.read (f := f) w
-  exact extent_num (slots h) (extent_num (slots h) (degree_num (h.width.add (.const _ 2))))
+  exact extent_num (slots h) (extent_num (slots h) (degree_num (h.plan.width.add (.const _ 2))))
 
-theorem length : Limited (fun u => u.input.length) (fuel L) (fun u => u.n) (tape L R S) :=
+variable (D : Schedule L)
+
+theorem length : Limited (fun u => u.input.length) (fuel L R S D) (fun u => u.n) (tape L R S) :=
   limited (capacity.paid (.input _ _)) fun u j _ =>
     Grid.bound (x := fun i k => Candidate.record ((trace L R S u j).data i k))
       fun i k => short_cap ((trace L R S u j).short i k)
 
 theorem table (hr : SubsetProgram 20 R) :
-    Routine c (fuel L) Round.input (fun u => matrix (final L R S u)) := by
+    Routine c (fuel L R S D) Round.input (fun u => matrix (final L R S u)) := by
   apply Routine.loop (m := fun u : Round => u.n) (s := tape L R S)
   · exact fun e w => (Round.read (f := e) w).body.size
   · intro α Γ f w
     simp only [tape,trace]
     exact start (Round.read (f := f) w)
-  · exact length L R S
-  · exact advance L R S hr
+  · exact length L R S D
+  · exact advance L R S D hr
 
-def price (u : PairInput) := fuel L u.choice
+def price (u : PairInput) := fuel L R S D u.choice
 
-include S in
 theorem decide_pair (hr : SubsetProgram 20 R) :
-    Routine c (price L) PairInput.input (fun u => binary (iso u)) := by
-  have e := (table (c := c+1) L R S hr).call (z := Round.input) Round.input
+    Routine c (price L R S D) PairInput.input (fun u => binary (iso u)) := by
+  have e := (table (c := c+1) L R S D hr).call (z := Round.input) Round.input
     (fun _ w => w) (fun _ w => w)
-  have r : Routine c (fuel L) Round.input (fun u => binary (iso u.toPairInput)) := by
+  have r : Routine c (fuel L R S D) Round.input (fun u => binary (iso u.toPairInput)) := by
     apply e.post
     intro α Γ f w
     obtain ⟨y,t⟩ := readPair w

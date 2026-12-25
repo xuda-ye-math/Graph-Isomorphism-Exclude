@@ -43,7 +43,7 @@ def Solved.base (u : Round) : Solved u u.n where
   short _ _ z h := by cases h; exact Nat.zero_le _
 
 def Solved.compare (a : Solved u (d+1)) (hd : d < u.n) (i j : Key u) : Compare where
-  toTest := ⟨u.n,u.b,degree u.b,threshold u.lo,fits _,slot u d i,slot u d j⟩
+  toRequest := ⟨⟨u.n,u.b,u.t,u.bound,u.fits,slot u d i,slot u d j⟩,u.k⟩
   pos := u.pos
   m := size u
   left := folder u d i

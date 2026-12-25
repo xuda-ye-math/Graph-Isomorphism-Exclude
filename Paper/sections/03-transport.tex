@@ -48,7 +48,7 @@ Intersect a composition series of $\Gamma$ with a subgroup. Each resulting facto
 \end{proof}
 
 % PP Pseudo-Proofs/1_groups/1_actions.md#1_groups/1_actions::def::size
-Let $B$ count the input bits, including generators, their images, objects and multiplicities. Let $v$ be the cover degree including fixed points and $a$ the largest auxiliary degree, domain size or dimension. Charge the field characteristic $p$ by value, using $p=1$ outside field calculations. For $s\Ge0$ put
+Count generators, images, objects and multiplicities in the input length $B$. Let $v$ be the cover degree including fixed points and $a$ the largest auxiliary degree, domain size or dimension. Charge the characteristic $p$ by value, taking $p=1$ outside field calculations. For $s\Ge0$ put
 \begin{equation}\label{eq:size}
              N=\max\{16,B,v,a,t,p\},\quad r_s=\lceil\log(s+2)\rceil,\quad
              \mathfrak q_s=2^{r_s^2}.
@@ -91,19 +91,19 @@ For a nonempty answer $Ju$ the algorithm returns a lift of $u$ and at most $(v+1
 Apply \citet[Corollary~24.12]{YCL} with $d=t$ in their Definition~4.16. Counting all generator images and table entries gives $\max\{16,t,v,|\Lambda|,B\}\Le N$ by \eqref{eq:size}, with $\Lambda=\varnothing$ for intersection. For the linear parts of the internal affine tests, \citet[Lemmas~10.3 and~12.2]{YCL} supply permutation sources for nonempty sets of moving rows and for pairs acting on an elementary abelian chief factor, respectively. Short domains use \citet[Proposition~7.2]{HJ26}.
 \end{proof}
 
-On a small invariant set we can impose a condition without bounding the original group.
+When a map of a large set is required to agree with one of several maps on a smaller set, we can let the two maps act side by side. The diagonal records their agreement even when the smaller set is allowed to move.
 
 % PP Pseudo-Proofs/1_groups/2_algorithms.md#1_groups/2_algorithms::lem::restriction
 \begin{lemma}\label{lem:small-restriction}
-Let $\Pi$ act on $U$ by $\rho$ and let $z$ represent $\Pi z$ and induce a bijection $z_U:U\to U'$. Constraining the induced map to a given coset $K\sigma$ of maps $U\to U'$ costs $(\mathfrak q_b N)^{O(1)}$ for $b=|U|$.
+Let $\Pi\Le\Sym(D)$ belong to $\widehat\Gamma_t$ and let $U,V\subseteq D$ have the same size, at most $b$. Given a coset $K\sigma$ of bijections $U\to V$, one can find all $g\in\Pi$ with $g|_U\in K\sigma$ in $(\mathfrak q_t\mathfrak q_b N)^{O(1)}$ bit operations.
 \end{lemma}
-\Needspace{7\baselineskip}
 \begin{proof}
-Compute $\rho(\Pi)$ and intersect it with $K\sigma z_U^{-1}$ inside $\Sym(U)$ by Lemma~\ref{lem:sections} and Proposition~\ref{prop:explicit} with $t=\max(5,b)$. If the answer is $Jw$, lift $w$ to $\widetilde w\in \Pi$. The required family is
+Use a separate copy of $U$ in the second coordinate of $D\times U$. In the product action of $\Pi\times K$ carry the diagonal to the graph of $\sigma$,
 \begin{equation*}
-                        \rho^{-1}(J)\widetilde w z.
+                   \{(x,x):x\in U\}\quad\longrightarrow\quad
+                   \{(x^\sigma,x):x\in U\}.
 \end{equation*}
-In particular every element of the kernel is retained in the source group. An empty intersection rejects the condition. On the empty domain only the empty bijection is possible.
+A pair $(g,k)$ succeeds precisely when $x^g=(x^k)^\sigma$ for every $x\in U$. In particular $U^g=V$. By Lemma~\ref{lem:sections} the product belongs to $\widehat\Gamma_{\max(t,b)}$. Compare the two indicator strings by Proposition~\ref{prop:explicit}, presenting the group on the disjoint union of the two domains. Project the complete answer to $\Pi$. This retains all freedom off $U$ and gives the entire group when $U$ is empty.
 \end{proof}
 
 \subsection{Sets of objects that occur in the input}\label{sec:objects}
@@ -133,6 +133,7 @@ Compare each input with itself by Proposition~\ref{prop:subsets} and restrict th
 \end{proof}
 
 % PP Pseudo-Proofs/1_groups/6_records.md#1_groups/6_records::def::family
+\Needspace{10\baselineskip}
 % PP Pseudo-Proofs/1_groups/6_records.md#1_groups/6_records::prop::nested
 \begin{lemma}\label{lem:records}
 Let $\Pi\Le S_v$ belong to $\widehat\Gamma_t$ and act on a letter set and a marker set. A record $(c,Z)$ consists of a marker $c$ and a finite set $Z$ of ordered tuples of letters. Markers and letters move under their respective actions. Complete transport of multisets of these records in a candidate family $\Pi z$ takes $(\mathfrak q_t N)^{O(1)}$ bit operations.
@@ -150,4 +151,4 @@ For a successful comparison let $\Pi_1 u$ be the full answer and $T,T'$ the two 
 \end{proof}
 
 % PP Pseudo-Proofs/1_groups/2_algorithms.md#1_groups/2_algorithms::lem::accounting
-We shall use \eqref{eq:explicit} many times. For a parameter bounded by a fixed power of $t+2$, the corresponding factor in \eqref{eq:size} is at most a fixed power of $\mathfrak q_t$. Hence $(\mathfrak q_t N)^{O(1)}$ calls of size at most $(\mathfrak q_t N)^{O(1)}$ have the same total bound, provided these estimates refer to the \emph{original} $N$. We keep compressed permutations on the original points between calls. Auxiliary actions are evaluated again from these permutations. In particular we need no bound obtained by iterating a polynomial in the preceding call size.
+We use \eqref{eq:explicit} repeatedly. Replacing $t$ by a fixed power of $t+2$ costs at most a fixed power of $\mathfrak q_t$. Thus $(\mathfrak q_t N)^{O(1)}$ calls of size $(\mathfrak q_t N)^{O(1)}$ have the same total bound if both estimates use the \emph{original} $N$. Between calls we keep compressed permutations on the original points and obtain fresh auxiliary actions from them.

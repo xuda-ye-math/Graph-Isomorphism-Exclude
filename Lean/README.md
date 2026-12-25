@@ -25,6 +25,14 @@ import GIE.Integration.Classification
 #check GIE.exclusion_checked
 #check GIE.FullBound.short
 #check GIE.incidence
+#check GIE.restriction
+#check GIE.compact
+#check GIE.anchors
+#check GIE.AnchorBound.roots
+#check GIE.parameters
+#check GIE.preliminary
+#check GIE.race
+#check GIE.RaceBound.execution
 ```
 
 The recorded build uses the Lean compiler directly. To check this example, save it as `Client.lean` outside the project tree. In the verified `Lean` directory, set `CLIENT` to its absolute filename and run the following command with the pinned toolchain.
@@ -69,7 +77,34 @@ The [hypergraph result](GIE/Integration/Hypergraph.lean) allows empty edges and 
 | Sharp dependence on boundary size | [Abelian certificates](GIE/Affine/Plan.lean), [nonabelian certificates](GIE/Factors/Plan.lean) and [strict descent](GIE/Integration/Sharp.lean) |
 | From the actual search threshold to the promised running time | [Structure](GIE/Integration/Structure.lean), [boundary](GIE/Structure/Boundary.lean) and [seed](GIE/Structure/Seed.lean) |
 
-The [verification page](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/verification.html) describes the machine and theorem interfaces. The [paper](../Paper/main.pdf#page=44) and [proof outline](../Pseudo-Proofs/README.md) give the mathematical argument. The formalization covers Theorem 1 and Corollary 2.4. Other corollaries lie outside this verification.
+The [verification page](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/verification.html) describes the machine and theorem interfaces. The [paper](../Paper/main.pdf#page=44) and [proof outline](../Pseudo-Proofs/README.md) give the mathematical argument.
+
+## Closures and spanning tuples
+
+[Proposition 4.4](GIE/Restriction/Graphs.lean) applies to ordinary closure and closure with a fixed pair coloring. The seed coset is part of the input. The [compact program](GIE/Integration/Seeds.lean) receives only its generators and representative on the seed slots. It computes the two seed orders from the masks and [extends the representative](GIE/Restriction/Decode.lean) by pairing the remaining vertices in increasing order. The [ambient program](GIE/Integration/Restriction.lean) also accepts a representative already extended in any way on the complements. Each program rejects unequal orders before it inspects the body.
+
+Both formats give the same [answer guarantee](GIE/Restriction/Graphs.lean#L57). The reply gives the two masks and either a rejection or one coset in closure coordinates. The representative maps the second closure to the first. Its inverse has the forward direction used in the paper. Every returned map respects the seed constraint, and every genuine restriction occurs. A partial closure can admit extra candidates. [If either closure is full](GIE/Restriction/Full.lean), the coset describes exactly the genuine maps. If precisely one is full, the answer is empty.
+
+For [Corollary 4.5](GIE/Integration/Anchors.lean), the program receives the graph pair, $t$ and $\kappa$. It finds a spanning tuple on the source side and tries its possible images. One source promise suffices to describe every isomorphism by a witness and a generating set for the source automorphism group. With both promises it returns both groups even on a negative instance. The tuple code permits unused positions. Each trial loop fixes one source and examines at most $(n+1)^\kappa$ target codes.
+
+## Successful parameter choices
+
+Write $n$ for the larger order and $\ell(x)=\lceil\log_2(x+2)\rceil$. For every common successful triple the time bound is
+
+$$
+2^{a(\ell(t)^2+\kappa\ell(n))}(n+2)^c.
+$$
+
+| Paper statement | Lean interface | What is checked |
+|---|---|---|
+| Definition A.1 | [Success](GIE/Parameters/Degree.lean), [recursive test](GIE/Parameters/Forest.lean) | Both graphs pass for the same admissible triple. On each connected interior, the [first qualifying diagonal class](GIE/WL/Diagonal.lean) uses the joint 3-WL coloring. The [single expansion](GIE/Parameters/Rule.lean) uses the ordinary closure on the whole piece. |
+| Proposition A.2 | [Supplied parameters](GIE/Integration/Parameters.lean) | The program pays for testing the triple. The empty word means exactly that the test failed. A successful negative answer still contains both groups. |
+| Alternative estimate in A.2 | [Substitution](GIE/Integration/Preliminary.lean), [batch sizes](GIE/Labels/Profile.lean) | Any callable solver satisfying the [weaker list contract](GIE/Labels/Preliminary.lean) adds at most $O(\min\{b,\ell(m)^2\})$ to the exponent. The maximum batch size $m$ is taken over the submitted lists and never supplied to the machine. The sharper solver realizes this contract. The two alternative algorithms of Section 6 are not separately implemented. |
+| Corollary A.3 | [No supplied parameters](GIE/Integration/Race.lean) | One program receives only the original graph pair. Its actual instruction cost, final state and reply are fixed before quantifying over successful triples. The input length and output length count towards every bound. |
+
+The [program](GIE/Race/Program.lean) raises the affordable budget in stages. At each stage it tests only choices whose tuple enumeration fits that budget. This implements the simultaneous guarantee of the paper's interleaving argument. The [maximum-degree choice](GIE/Parameters/Degree.lean) proves termination even for empty or disconnected inputs. The [$3/2$ exponent](GIE/Parameters/Saving.lean) requires a sufficiently cheap common choice. The [crown example](GIE/Crown/Obstruction.lean) rules out covering every rooted automorphism by one small-section group on the full vertex set.
+
+The graph programs for Corollary 4.5 and Appendix A use the ordinary simple-graph adjacency-list encoding. They do not claim the separate extension to arbitrary input colors mentioned in the introduction.
 
 ## Classification and the trust boundary
 
@@ -81,13 +116,13 @@ The verification assumes that the pinned compiler and precompiled products are a
 
 ## Verification
 
-[The log](Build.log) records a **development verification with GI reuse**. The run on 25 December 2026 [passed](Build.log#L1397-L1398) in 496 seconds. A separate check after installation matched all 23,417 module names, import lists and products. Its denominator of 503 counts exactly the modules compiled in this run. A complete rebuild of the upstream libraries would require recompiling every non-Mathlib dependency, including Mathlib's prerequisites. No precompiled product is distributed in Git.
+[The log](Build.log) records a **development verification with GI reuse**. The run on 25 December 2026 [passed](Build.log#L2335-L2336) in 626.6 seconds with a peak service memory of 6.63 GiB. The verification covers 23,493 source modules including GI. All 3,474 newly compiled products matched the earlier development check byte for byte. The fixed denominator of 579 counts only the modules compiled during this run. A complete rebuild of the upstream libraries would require recompiling every non-Mathlib dependency, including Mathlib's prerequisites. No precompiled product is distributed in Git.
 
 | Scope | Modules | Handling |
 |---|---:|---|
-| GIE | 467 | Compiled from local sources, including tests and examples |
+| GIE | 543 | Compiled from local sources, including tests and examples |
 | GI classification comparison | 35 | Compiled from [the pinned sources](External/Graph-Isomorphism/Equivalence/) |
-| Global audit | 1 | Compiled last, with 560 theorem roots and 29 required proof dependencies |
+| Global audit | 1 | Compiled last, with 944 theorem roots and 174 required proof dependencies |
 | GI library and dependencies | 22,914 | Reused after checking the source inventory, imports and six products per module |
 | Mathlib | 8,713 | Reused at its pinned revision, excluding the `Cache` tool |
 | CFSG and Certificates | 60,782 | Supplied and checked separately |
@@ -127,4 +162,4 @@ fi
 ./Verification/guard --check-log
 ```
 
-Use `tail -F Build.log` to monitor progress. The first line fixes the denominator. The run checks every input before starting Lean and again after module 503. It compares source imports with compiler metadata and checks the six products of each fresh module against their hashes at compilation. The global audit permits only `propext`, `Classical.choice` and `Quot.sound`. The log is complete when its last two lines contain `PASS` and `Exit code: 0`. The final `--check-log` command checks the recorded coverage against the installed products without recompiling.
+Use `tail -F Build.log` to monitor progress. The first line fixes the denominator. The run checks every input before starting Lean and again after module 579. It compares source imports with compiler metadata and checks the six products of each fresh module against their hashes at compilation. The global audit permits only `propext`, `Classical.choice` and `Quot.sound`. The log is complete when its last two lines contain `PASS` and `Exit code: 0`. The final `--check-log` command checks the recorded coverage against the installed products without recompiling.

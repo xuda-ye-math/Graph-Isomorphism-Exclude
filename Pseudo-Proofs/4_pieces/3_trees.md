@@ -18,7 +18,7 @@ The dependence on the group parameter is paid per comparison. It would have a di
 
 Fix $b\ge0$, $t\ge5$ and $\alpha\ge0$. For the two input graphs on at most $n$ vertices each, suppose the following data are available.
 
-1. Each connected component has a tree of pieces as in [piece](1_boundaries.md#4_pieces/1_boundaries::def::piece). The rule for the core is invariant under marked isomorphisms, including those between pieces of different trees. Each child is strictly smaller than its parent and all child boundaries have size at most $b$.
+1. Each connected component has a tree of pieces as in [piece](1_boundaries.md#4_pieces/1_boundaries::def::piece). The rule for the core is invariant under marked isomorphisms, including those between pieces of different trees. Every core meets the interior and all child boundaries have size at most $b$.
 2. Each pair of pieces, including a piece with itself, admits a covering list as in [trial](2_pasting.md#4_pieces/2_pasting::def::trial) of size at most $2^{O(\alpha)}(n+2)^{O(1)}$. Each trial uses compressed permutations on the core. Constructing the trees and the lists takes at most $2^{O(\alpha+r_t^2)}(n+2)^{O(1)}$ time in total, or per pair for the lists.
 
 Write $m$ for the largest number of distinct boundary rows in any single batch at a boundary, zero if there are none. It is a size parameter of the instances produced in [lists](1_boundaries.md#4_pieces/1_boundaries::prop::lists) and need not be known in advance.
@@ -27,15 +27,20 @@ Write $m$ for the largest number of distinct boundary rows in any single batch a
 
 <a id="4_pieces/3_trees::lem::count"></a>`lem::count` << [def::decomposition](#4_pieces/3_trees::def::decomposition), [4_pieces/1_boundaries::def::piece](1_boundaries.md#4_pieces/1_boundaries::def::piece), [1_groups/1_actions::def::size](../1_groups/1_actions.md#1_groups/1_actions::def::size)
 
-**Lemma (A polynomial number of records).**
+**Lemma (A linear bound on the number of pieces).**
 
-Each input has at most $n^2$ pieces. The combined pool gives at most $4n^4$ ordered comparisons, all of which can be scheduled once independently of the core trials. The records of complete comparisons passed to larger pieces have total length polynomial in $n+2$.
+Each input has at most $n$ pieces. The combined pool gives at most $4n^2$ ordered comparisons, scheduled independently of the core trials. Their complete answers have polynomial total length in $n+2$.
 
 **Proof.**
 
-At every root the interior is the whole component. Each child interior is a nonempty subset of its parent's interior since $S\subseteq D$. Siblings have disjoint interiors. At fixed depth the interiors are therefore disjoint within each input, even though boundary vertices can be repeated. There are at most $n$ pieces at any depth in one graph. Counting roots as the first level, strict size decrease gives at most $n$ levels.
+At a piece $(G,S)$ with core $D$, partition its interior as
+$$
+             V(G)\setminus S=(D\setminus S)\ \sqcup\
+                    \bigsqcup_{Z\text{ component of }G-D} Z .
+$$
+The first part is nonempty. The remaining parts are exactly the child interiors, each strictly smaller than the parent interior. Iterating from the roots partitions the input vertices into the sets $D\setminus S$, one per piece. Repeated occurrences of boundary vertices make no contribution. The same bound holds in a partial forest by counting the unprocessed interiors at the frontier in place of their partitions.
 
-Compare all ordered pairs in increasing order of the greater piece size. At level $j$ compute the self comparisons of size $j$ first. For a pair with maximum size $j$, every child used on either side has size less than $j$. All their cross comparisons and self groups have already been recorded. In particular a common reference for each child type can be selected within the earlier pool. Reject immediately for unequal piece sizes or incompatible invariant data. Isomorphism classes are available from the stored positive comparisons.
+Compare all ordered pairs by increasing maximum of the two interior sizes, computing self comparisons first at each size. Reject unequal interior sizes or unequal boundary sizes immediately. For any remaining comparison all the children on either side have smaller interiors, so their self groups and all their mutual comparisons are available. This gives their types and a common reference for each type within the earlier pool. A child may have the same underlying graph as its parent when a single component touches the whole core. Its larger boundary still makes its interior smaller.
 
 Each answer is an empty flag or one witness with group generators on at most $n$ vertices, compressed by [calculus](../1_groups/2_algorithms.md#1_groups/2_algorithms::prop::calculus). Copies of original induced graphs, boundaries and these answers therefore have polynomial total size. The trial lists and their auxiliary records need not be passed to the next level. $\blacksquare$
 
@@ -60,6 +65,6 @@ Use the schedule of [count](#4_pieces/3_trees::lem::count). For each pair apply 
 
 For each trial perform [align](2_pasting.md#4_pieces/2_pasting::lem::align) and [table](2_pasting.md#4_pieces/2_pasting::lem::table). All explicit group calls now have parameter at most $\max(5,t,b)$ on records of polynomial length in $n+2$. Charging the group parameter by value is absorbed in $(\mathfrak q_t\mathfrak q_b)^{O(1)}$. Recover the complete self groups and the witnesses by [recover](2_pasting.md#4_pieces/2_pasting::prop::recover).
 
-A leaf has no boundary rows from children and the table there is vacuous. Induction on the maximum size proves correctness at all pieces. The time bound follows by multiplying the per-trial cost by the number of trials and summing over the polynomial pool. The list comparisons are made once per piece pair, outside the loop over trials. No trial is passed to a child, and the merged image is never used as a trial group.
+A leaf has no boundary rows from children and the table there is vacuous. Induction on the maximum interior size proves correctness at all pieces. The time bound follows by multiplying the per-trial cost by the number of trials and summing over the polynomial pool. The list comparisons are made once per piece pair, outside the loop over trials. No trial is passed to a child, and the merged image is never used as a trial group.
 
 Finally compare the multisets of types of connected components. Equal multiplicities yield a witness by pairing components and using the stored isomorphisms. For each input take the component automorphisms and exchanges of identical components, using any stored isomorphism and its inverse. These generate the full group since they realize every allowed permutation of components and generate the kernel on components. The same calculation gives the two groups independently if the multisets differ. For an empty graph take the trivial group on the empty set. This last work is polynomial. $\blacksquare$

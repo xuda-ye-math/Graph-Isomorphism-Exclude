@@ -63,17 +63,17 @@ If a table has solution set $S$ and $z\in S$, the rectangle law gives $gh^{-1}k\
 
 <a id="1_groups/2_algorithms::lem::restriction"></a>`lem::restriction` << [1_groups/1_actions::def::action](1_actions.md#1_groups/1_actions::def::action), [1_groups/1_actions::def::answer](1_actions.md#1_groups/1_actions::def::answer), [1_groups/1_actions::def::size](1_actions.md#1_groups/1_actions::def::size)
 
-**Lemma (A constraint in a second permutation domain).**
+**Lemma (A prescribed restriction by diagonal transport).**
 
-Suppose a current family is $\Pi z$ and on a subdomain $U$ the elements of $\Pi$ induce a homomorphism $\rho:\Pi\to\operatorname{Sym}(U)$. The map $z$ induces a given bijection $z_U:U\to U'$. Requiring the induced map to lie in a coset $K\sigma$ from $U$ to $U'$ takes $(\mathfrak q_b N)^{O(1)}$ bit operations for $b=|U|$. No restriction on the composition factors of $\Pi$ is needed here.
+Let $\Pi\le\operatorname{Sym}(D)$ lie in $\widehat\Gamma_t$ and let $U,V\subseteq D$ have equal size at most $b$. Given a coset $K\sigma$ of bijections $U\to V$, compute all $g\in\Pi$ with $g|_U\in K\sigma$ in $(\mathfrak q_t\mathfrak q_b N)^{O(1)}$ bit operations.
 
 **Proof.**
 
-Compute $\rho(\Pi)$ by [calculus](#1_groups/2_algorithms::prop::calculus). Intersect
+Use a separate copy of $U$ in the second coordinate of $D\times U$. In the product action of $\Pi\times K$ transport
 $$
-                  \rho(\Pi)\ \cap\ K\sigma z_U^{-1}
+         \{(x,x):x\in U\}\quad\text{to}\quad\{(x^\sigma,x):x\in U\}.
 $$
-inside $\operatorname{Sym}(U)$ by [explicit](#1_groups/2_algorithms::prop::explicit) and [sections](#1_groups/2_algorithms::lem::sections). Use $t=\max(5,b)$, so $\mathfrak q_t$ differs from $\mathfrak q_b$ by at most an absolute factor. The intersection is empty or $Jw$ with $J\le\rho(\Pi)$. Lift $w$ to $\widetilde w$ and $J$ to its full preimage, retaining $\ker\rho$. The required answer is $\rho^{-1}(J)\widetilde w z$. If $U$ is empty the only restriction map is the empty bijection. $\blacksquare$
+A pair $(g,k)$ succeeds precisely when $x^g=(x^k)^\sigma$ for every $x\in U$. This forces $U^g=V$ as well. The product belongs to $\widehat\Gamma_{\max(t,b)}$ by [sections](#1_groups/2_algorithms::lem::sections). Apply [explicit](#1_groups/2_algorithms::prop::explicit) to the two indicator strings, with the group given on the disjoint union of its two domains. Project its complete answer to the first factor by [calculus](#1_groups/2_algorithms::prop::calculus). This retains all freedom off $U$, including the whole group if $U$ is empty. $\blacksquare$
 
 ---
 

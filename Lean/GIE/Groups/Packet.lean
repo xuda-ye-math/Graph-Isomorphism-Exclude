@@ -11,7 +11,7 @@ namespace GIE.Groups
 
 open GI GI.FiniteAlgebra.Transport GIE.Boundary GIE.Pieces GIE.Cores GIE.Closure Equiv GIE.Trees GIE.Arrays GIE.Machine
 
-variable {n b t : ℕ}
+variable {n t : ℕ}
 open GIE.Search GI.Recovery
 
 structure Packet where
@@ -19,20 +19,21 @@ structure Packet where
   s : ℕ
   G : Graph r
   H : Graph s
-  b : ℕ
-  lo : 2 ≤ b
-  left : Works G b
-  right : Works H b
+  plan : Settings
+  left : (bare G).Pass plan.b plan.t plan.k
+  right : (bare H).Pass plan.b plan.t plan.k
 
 namespace Packet
 
 variable (a : Packet)
 
-def X : Side := ⟨a.r,a.G,a.b,a.lo,a.left⟩
-def Y : Side := ⟨a.s,a.H,a.b,a.lo,a.right⟩
+abbrev b := a.plan.b
+
+def X : Side := ⟨a.r,a.G,a.plan,a.left⟩
+def Y : Side := ⟨a.s,a.H,a.plan,a.right⟩
 
 def diag (v : Room) : Packet :=
-  ⟨v.n,v.n,v.G,v.H,v.b,v.lo,v.left,v.right⟩
+  ⟨v.n,v.n,v.G,v.H,v.plan,v.left,v.right⟩
 
 abbrev equal (a : Packet) := a.r = a.s
 abbrev active (a : Packet) := a.r = a.s ∧ 0 < a.r
@@ -42,17 +43,16 @@ def unpack (i : Subtype active) : Room where
   pos := i.property.2
   G := i.val.G
   H := cast (congrArg Search.Graph i.property.1.symm) i.val.H
-  b := i.val.b
-  lo := i.val.lo
+  plan := i.val.plan
   left := i.val.left
   right := by
-    rcases i with ⟨⟨r,s,_,_,_,_,_,h⟩,e⟩
+    rcases i with ⟨⟨r,s,_,_,_,_,h⟩,e⟩
     have v : r = s := e.1
     subst s
     exact h
 
 theorem unpack_diag (i : Subtype active) : diag (unpack i) = i.val := by
-  rcases i with ⟨⟨r,s,G,H,w,a,h,l⟩,e⟩
+  rcases i with ⟨⟨r,s,G,H,w,h,l⟩,e⟩
   have v : r = s := e.1
   subst s
   rfl
@@ -78,7 +78,7 @@ theorem valid : GIE.Correct a.G a.H a.witness := by
       rw [live]
       exact (fullCorrect_self ((free v).output,(diag v).X.generators,
         (diag v).Y.generators)).mpr ⟨cross v,(diag v).X.full,(diag v).Y.full⟩ |>.1
-    · rcases a with ⟨r,s,G,H,w,lo,x,y⟩
+    · rcases a with ⟨r,s,G,H,w,x,y⟩
       change r = s at e
       change ¬0 < r at p
       subst s

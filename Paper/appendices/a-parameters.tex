@@ -1,6 +1,6 @@
 \section{Bounds from successful parameter choices}\label{sec:parameters}
 
-The excluded order in Theorem~\ref{thm:main} guarantees that a particular construction will succeed. The tests themselves only refer to the graphs. Here we allow several vertices of a remainder to supply a diagonal class, and count the choices needed to find their images. The order of the class and the order of a tuple play quite different roles.
+The excluded order in Theorem~\ref{thm:main} guarantees that a particular construction will succeed. The tests themselves only refer to the graphs. Here we allow several vertices of an interior to supply a diagonal class, and count the choices needed to find their images. The order of the class and the order of a tuple play quite different roles.
 
 \subsection{Selecting a class by the existence of a tuple}\label{sec:tuple-rule}
 
@@ -11,7 +11,7 @@ Take $n$ to be the larger graph order. For integers
           5\Le t\Le\max(5,n),\qquad
           1\Le b\Le t,\qquad 1\Le\kappa\Le\max(1,n),
 \end{equation*}
-use Definition~\ref{def:rule} with the following change. In a connected remainder $W$ choose the first diagonal class $X$ in color order for which there exists an ordered tuple $\mathbf a$ of at most $\kappa$ distinct vertices of $W$ with
+use Definition~\ref{def:rule} with the following change. In the connected interior $W=G-S$ choose the first diagonal class $X$ in color order for which there exists an ordered tuple $\mathbf a$ of at most $\kappa$ distinct vertices of $W$ with
 \begin{equation}\label{eq:tuple}
                          X\subseteq\cl_t(W,\chi_W,\{\mathbf a\}),
 \end{equation}
@@ -29,11 +29,11 @@ For every successful choice the bit complexity of finding both automorphism grou
 including the cost of checking the choice. Using only Proposition~\ref{prop:baseline} for the lists adds at most $O(\min\{b,r_m^2\})$ to the exponent, where $m$ is the largest batch size encountered.
 \end{proposition}
 \begin{proof}
-For each class test existence by enumerating tuples and computing the corresponding closures. The number of tuples of length at most $\kappa$ is at most $(n+1)^\kappa$, by padding with a symbol outside the vertex set. Each test is polynomial. The arguments of Lemmas~\ref{lem:cores} and~\ref{lem:pool} give invariant cores and at most $n^2$ pieces per graph, since the rule checks decrease before going to the children. The same count applies to the part of the trees visited in a failed attempt.
+For each class test existence by enumerating tuples and computing the corresponding closures. The number of tuples of length at most $\kappa$ is at most $(n+1)^\kappa$, by padding with a symbol outside the vertex set. Each test is polynomial. The arguments of Lemmas~\ref{lem:cores} and~\ref{lem:pool} give invariant cores and at most $n$ pieces per graph. Indeed \eqref{eq:interior-partition} still removes the nonempty class $X$ from the interior. The same count applies to the part of the trees visited in a failed attempt.
 
-In a comparison with a last expansion choose one source witness $\mathbf a$ for \eqref{eq:tuple}. Try every ordered tuple of distinct target vertices of that length in the corresponding remainder. We cannot require the image to be the witness found when constructing the target tree. For each trial the seed map is prescribed. Apply Proposition~\ref{prop:closure} and discard a rejection or a target closure missing any point of $X'$. Require $X$ to map onto $X'$ before projecting, as in Proposition~\ref{prop:trials}. This retains every genuine restriction for the trial containing the actual image of $\mathbf a$. The tuple may include vertices forgotten by the projection, so the returned cosets can overlap. Only coverage is used in Proposition~\ref{prop:recover}.
+For a comparison choose one source witness $\mathbf a$ for \eqref{eq:tuple}. Try every ordered tuple of distinct target vertices of that length in the target interior $W'$. We cannot require the image to be the witness found when constructing the target tree. For each trial the seed map is prescribed. Apply Proposition~\ref{prop:closure} and discard a rejection or a target closure missing any point of $X'$. Require $X$ to map onto $X'$ before projecting, as in Proposition~\ref{prop:trials}. This retains every genuine restriction for the trial containing the actual image of $\mathbf a$. The tuple may include vertices forgotten by the projection, so the returned cosets can overlap. Only coverage is used in Proposition~\ref{prop:recover}.
 
-Taking the product with the maps on the old core and returning to the whole piece gives at most $(n+2)^\kappa$ trials per pair. Each uses the same time per trial as before. In Proposition~\ref{prop:assembly} the order and number of piece comparisons are unchanged. Take $\alpha=\kappa\log(n+2)$ in the observation following \eqref{eq:assembly}. Since $b\Le t$, the list cost in \eqref{eq:descent} is absorbed by $\mathfrak q_t^{O(1)}$. Substituting \eqref{eq:baseline} instead gives the stated extra term.
+Taking the product with all bijections of the old boundaries and returning to the whole piece gives at most $(n+2)^\kappa$ trials per pair. Each uses the same time per trial as before. In Proposition~\ref{prop:assembly} the order and number of piece comparisons are unchanged. Take $\alpha=\kappa\log(n+2)$ in the observation following \eqref{eq:assembly}. Since $b\Le t$, the list cost in \eqref{eq:descent} is absorbed by $\mathfrak q_t^{O(1)}$. Substituting \eqref{eq:baseline} instead gives the stated extra term.
 \end{proof}
 
 \subsection{A common choice without a supplied parameter}\label{sec:race}
@@ -45,7 +45,7 @@ One deterministic algorithm achieves \eqref{eq:adaptive} for every successful tr
 \begin{proof}
 Let $t\Ge d$ and suppose a vertex has become a singleton in a connected graph. At stability a class containing a neighbor consists solely of neighbors of that vertex, by the count at its singleton name. Hence the class has size at most $d$ and must itself be a singleton. This argument also applies to the pair coloring, because its arc colors include the adjacency bit. Induction along paths gives full closure from any one seed.
 
-At a connected root the ordinary closure is therefore empty or full. In the former case one seed certifies any diagonal class. Expanding with the first such class gives full ordinary closure, so there are no children. Isolated vertices and the empty graph cause no exception.
+At a root the interior is the whole component. One seed certifies any diagonal class. The selected class is nonempty, so its ordinary closure is full and there are no children. Isolated vertices and the empty graph cause no exception.
 
 There are polynomially many triples in Definition~\ref{def:success}. Interleave their deterministic computations in a fixed cyclic order, starting each with its structural checks. Discard a failed attempt. Return the first completed answer from a successful one, including a negative comparison with the two automorphism groups. At least the degree choice succeeds. Every completed answer is correct by Proposition~\ref{prop:adaptive}. Direct simulation costs at most a polynomial in the number of attempts and in the time of any successful computation, which preserves the form of \eqref{eq:adaptive}.
 \end{proof}

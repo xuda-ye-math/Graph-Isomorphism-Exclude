@@ -35,7 +35,7 @@ theorem read_slot (h : Round.Known Γ f) (a : Num Γ (fun x => (i x).val)) (c : 
     Piece.Known Γ (fun x => slot (f x) (d x) (i x)) := by
   obtain ⟨v,w⟩ := Columns.digits (m := fun _ => 2) (j := i) h.body.size a
   exact (h.body.side (s := fun x => (i x).divNat) v).piece
-    (x := fun x => (i x).modNat) h.width (degree_num h.width) c w
+    (x := fun x => (i x).modNat) h.plan.width h.plan.degree h.plan.length h.plan.cap c w
 
 theorem names (h : Round.Known Γ f) (a : Num Γ (fun x => (i x).val)) :
     Cut.Known.Names Γ (fun x => folder (f x) (d x) (i x)) := by
@@ -58,7 +58,7 @@ theorem start (h : Round.Known Γ f) :
     Word Γ (fun x => matrix (Solved.base (f x))) := by
   have p : Word Γ (fun x => Candidate.record (unitCell (f x).b)) :=
     Candidate.write (z := fun x => ⟨[],(1 : Maps (f x).b)⟩)
-      ⟨PermList.empty _,Scan.Table.identity h.width⟩
+      ⟨PermList.empty _,Scan.Table.identity h.plan.width⟩
   apply Grid.make (slots h) (slots h)
   exact (p.liftFin _).liftFin _
 

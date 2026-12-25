@@ -66,11 +66,11 @@ theorem structural (a : BoundaryBound h b t) (s : SeedClass h t)
 
 theorem large (G : Ink n) (b : ℕ) (ht : n ≤ t) : G.Drops b t := by
   intro d _
-  have e (x : Fin n) : ¬ (d.hull G b t).first x := by
+  have e (x : Fin n) : ¬ (d.hull G b t 0).first x := by
     intro u
-    exact u.1.2 (by rw [Area.hull,full _ _ ht]; exact u.1.1)
+    exact u.1.2 (by rw [Area.hull,route_zero,full _ _ ht]; exact u.1.1)
   refine ⟨fun i => ?_,fun i v => (e i v).elim⟩
-  have a : (d.hull G b t).rim i = fun _ => False :=
+  have a : (d.hull G b t 0).rim i = fun _ => False :=
     funext fun _ => propext (iff_of_false (fun r => e i (Cut.rim_live r)) id)
   rw [a]
   simp [amount]

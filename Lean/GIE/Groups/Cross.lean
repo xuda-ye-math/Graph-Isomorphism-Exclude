@@ -32,7 +32,7 @@ variable (L : Port) (R : CoprimeSolver) {l c : ℕ} (S : Backend.Tables l)
 namespace Packet
 
 def input (a : Packet) := pair a.X.input a.Y.input
-def cost (a : Packet) := max (degree a.b) (L.price a.b)
+def cost (a : Packet) := max a.plan.t (L.price a.plan.b)
 def value (a : Packet) := (bijection a.r a.s).option.put a.witness
 
 theorem read {f : α → Packet} (h : Word Γ (fun i => (f i).input)) :
@@ -55,7 +55,7 @@ theorem send : Transform (fun i : Subtype active => i.val.input)
   have v : Word Γ (fun i => (diag (unpack (f i))).input) :=
     w.congr (fun i => congrArg input (unpack_diag (f i)).symm)
   obtain ⟨a,b⟩ := read (f := fun i => diag (unpack (f i))) v
-  have h : Search.Known Γ (fun i => unpack (f i)) := ⟨a.width,a.size,a.edge,b.edge⟩
+  have h : Search.Known Γ (fun i => unpack (f i)) := ⟨a.plan,a.size,a.edge,b.edge⟩
   refine writePair h.write (Board.make h.size h.size ?_)
   exact (Num.const _ 0).congr fun _ => (bit_false id).symm
 
@@ -68,7 +68,7 @@ theorem value_live (u : Room) : (diag u).value = (free u).encoded := by
 theorem value_dead (q : Packet) (h : ¬active q) :
     q.value = if equal q then (Codec.answer 0).put (some 1) else [false] := by
   by_cases e : equal q
-  · rcases q with ⟨r,s,G,H,b,p,x,y⟩
+  · rcases q with ⟨r,s,G,H,p,x,y⟩
     change r = s at e
     subst s
     have v : r = 0 := Nat.eq_zero_of_not_pos fun j => h ⟨rfl,j⟩
@@ -76,10 +76,30 @@ theorem value_dead (q : Packet) (h : ¬active q) :
     rfl
   · rw [value,witness,dite_eq_right e,ite_eq_right e]; rfl
 
-include S in
-theorem compare (h : SubsetProgram 20 R) : Routine c (cost L) input value := by
+/-- The cross call is absent on unequal orders and on the empty pair.
+Both group calls are still made. No maximum is passed to the machine. -/
+def across (a : Packet) :=
+  if e : active a then Ask.batches L R S (free (unpack ⟨a,e⟩)) else 0
+
+def batches (a : Packet) := max (across L R S a)
+  (max (Side.batches L R S a.X) (Side.batches L R S a.Y))
+
+theorem across_le (i : Subtype active) :
+    Ask.batches L R S (free (unpack i)) ≤ batches L R S i.val := by
+  apply le_max_of_le_left
+  rw [across,dite_eq_left i.property]
+
+variable (D : Schedule L)
+
+def measured (a : Packet) := D.cost a.plan.t a.plan.b (batches L R S a)
+
+theorem compare (h : SubsetProgram 20 R) : Routine c (measured L R S D) input value := by
   apply Routine.branch active active_bit
-  · refine (((Ask.solve (c := c) L R S h).pull (fun i => free (unpack i))).pre send).congr ?_
+  · let f (i : Subtype active) := free (unpack i)
+    have a := (Ask.solve (c := c) L R S D h).pull f
+    have g := a.pre (x := fun i : Subtype active => i.val.input) send
+    apply (g.raise (e := fun i : Subtype active => measured L R S D i.val)
+      (fun i => D.raise _ _ (across_le L R S i))).congr
     intro i
     exact (value_live (unpack i)).symm.trans (congrArg value (unpack_diag i))
   · apply Routine.poly
@@ -90,12 +110,20 @@ theorem compare (h : SubsetProgram 20 R) : Routine c (cost L) input value := by
 
 def result (a : Packet) := (GIE.reply a.r a.s).put a.output
 
-include S in
-theorem run (h : SubsetProgram 20 R) : Routine c (cost L) input result := by
-  have g := Side.group (c := c+2) L R S h
+theorem run_with (h : SubsetProgram 20 R) :
+    Routine c (measured L R S D) input result := by
+  have g := Side.group (c := c+2) L R S D h
   have x := (g.pull X).pre (x := input) (fun _ w => (readPair w).1)
   have y := (g.pull Y).pre (x := input) (fun _ w => (readPair w).2)
-  exact (compare (c := c+1) L R S h).concat (x.concat y)
+  have u := x.raise (e := measured L R S D)
+    (fun _ => D.raise _ _ (le_max_of_le_right (le_max_left ..)))
+  have v := y.raise (e := measured L R S D)
+    (fun _ => D.raise _ _ (le_max_of_le_right (le_max_right ..)))
+  exact (compare (c := c+1) L R S D h).concat (u.concat v)
+
+include S in
+theorem run (h : SubsetProgram 20 R) : Routine c (cost L) input result :=
+  run_with L R S (Schedule.flat L) h
 
 end Packet
 

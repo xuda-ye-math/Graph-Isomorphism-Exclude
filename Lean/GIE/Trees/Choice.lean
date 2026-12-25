@@ -1,6 +1,6 @@
 module
 
-public import GIE.Trees.Pass
+public import GIE.Trees.Settings
 
 @[expose] public section
 
@@ -27,16 +27,14 @@ theorem fits (b : ℕ) : b ≤ degree b := Nat.le_self_pow (by decide) b
 theorem threshold {b : ℕ} (h : 2 ≤ b) : 5 ≤ degree b :=
   le_trans (by decide : 5 ≤ 2^5) (Nat.pow_le_pow_left h 5)
 
-structure Round extends PairInput where
-  b : ℕ
-  lo : 2 ≤ b
-  pass : ∀ s, (ink s).Pass b (degree b)
+structure Round extends PairInput, Settings where
+  pass : ∀ s, (ink s).Pass b t k
 
 namespace PairInput
 
 variable (u : PairInput)
 
-def trial (b : ℕ) := ∀ s, (u.ink s).Pass b (degree b)
+def trial (b : ℕ) := ∀ s, (u.ink s).Pass b (degree b) 0
 
 theorem top (h : u.n ≤ degree b) : u.trial b := fun _ => Ink.pass (large _ _ h)
 
@@ -46,7 +44,10 @@ theorem exists_trial : ∃ i : Fin (u.n+1), u.trial (i.val+2) :=
 def choice : Round where
   toPairInput := u
   b := (Machine.first u.exists_trial).val + 2
-  lo := Nat.le_add_left ..
+  t := degree ((Machine.first u.exists_trial).val + 2)
+  k := 0
+  bound := threshold (Nat.le_add_left ..)
+  fits := Trees.fits _
   pass := first_hit u.exists_trial
 
 theorem least (a : 2 ≤ b) (c : u.trial b) : u.choice.b ≤ b := by
@@ -62,7 +63,7 @@ theorem small : u.choice.b ≤ u.n+2 :=
   u.least (by omega) (u.top ((Nat.le_add_right u.n 2).trans (fits _)))
 
 theorem linear : degree u.choice.b ≤ 32*(u.n+1) := by
-  have w := u.choice.lo
+  have w : 2 ≤ u.choice.b := Nat.le_add_left ..
   by_cases e : u.choice.b = 2
   · rw [e]
     exact (Nat.le_mul_of_pos_right _ (Nat.succ_pos u.n))

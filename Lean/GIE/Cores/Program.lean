@@ -30,16 +30,16 @@ open GIE.Lists
 
 namespace Compare
 
-variable {l d : ℕ} (L : Port) (S : Backend.Tables l) {R : CoprimeSolver}
+variable {l d : ℕ} (L : Port) (D : Schedule L) (S : Backend.Tables l) {R : CoprimeSolver}
 
-def price (u : Compare) := max u.t (L.price u.b)
+def price (u : Compare) := Query.cost L D u.query
 
-def input (u : Compare) := pair u.toTest.input (pair u.T.word
+def input (u : Compare) := pair u.toRequest.input (pair u.T.word
   (pair (Arrays.code fun x => Codec.nat.put (u.left.name x).val)
     (Arrays.code fun x => Codec.nat.put (u.right.name x).val)))
 
 theorem pack {f : α → Compare}
-    (v : Test.Known Γ (fun i => (f i).toTest)) (a : Index.Visible Γ (fun i => (f i).T))
+    (v : Selection.Request.Known Γ (fun i => (f i).toRequest)) (a : Index.Visible Γ (fun i => (f i).T))
     (p : Cut.Known.Names Γ (fun i => (f i).left))
     (q : Cut.Known.Names Γ (fun i => (f i).right)) :
     Word Γ (fun i => (f i).input) := writePair v.write (writePair a.write (writePair p q))
@@ -47,25 +47,27 @@ theorem pack {f : α → Compare}
 theorem load : Query.Load input query := by
   intro α Γ f w
   obtain ⟨v,r⟩ := readPair w
-  have h := Test.read (f := fun i => (f i).toTest) v
+  have h := Selection.Request.read (f := fun i => (f i).toRequest) v
   obtain ⟨a,p⟩ := readPair r
-  exact ⟨h.degree,h.width,core_known h.left h.width h.degree,core_known h.right h.width h.degree,
+  exact ⟨h.basic.degree,h.basic.width,
+    route_known h.basic.left h.basic.width h.basic.degree h.length h.cap,
+    route_known h.basic.right h.basic.width h.basic.degree h.length h.cap,
     (readPair p).1,(readPair p).2,Index.read a⟩
 
-def count (u : Compare) := u.toTest.width
+def count (u : Compare) := Request.trials u.toRequest
 
 theorem length : Count input count := by
   intro α Γ f w
-  have v := Test.read (f := fun i => (f i).toTest) (readPair w).1
-  exact v.size.mul v.size
+  have v := Selection.Request.read (f := fun i => (f i).toRequest) (readPair w).1
+  exact (Truth.num v.length (.const _ 0)).number (v.basic.size.mul v.basic.size) v.cap
 
 theorem routine (h : SubsetProgram 20 R) :
-    Routine d (price L) input (fun u => Candidate.record (u.answer L R S)) := by
-  refine Query.routine (x := input) (u := query) (r := count) (d := d) (j := 0) L S h load length (fun u => u.pools R) ?_
-  let f (z : Positions count) : Test.Tests := ⟨z.1.toTest,z.2⟩
-  have r := (Test.routine (d := 0) h).pull f
-  have v : Routine 0 (fun z : Positions count => Query.cost L z.1.query)
-      (Test.tape ∘ f) (fun z => Candidate.word ((f z).1.pools R (f z).2)) :=
+    Routine d (price L D) input (fun u => Candidate.record (u.answer L R S)) := by
+  refine Query.routine (x := input) (u := query) (r := count) (d := d) (j := 0) L D S h load length (fun u => Request.pools u.toRequest R) ?_
+  let f (z : Positions count) : Request.Jobs := ⟨z.1.toRequest,z.2⟩
+  have r := (Request.routine (d := 0) h).pull f
+  have v : Routine 0 (fun z : Positions count => Query.cost L D z.1.query)
+      (Request.tape ∘ f) (fun z => Candidate.word (Request.pools (f z).1 R (f z).2)) :=
     r.raise (fun _ => le_max_left _ _)
   apply v.pre
   intro α Γ e w

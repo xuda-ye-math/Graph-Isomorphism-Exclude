@@ -1,10 +1,11 @@
+\Needspace{11\baselineskip}
 \section{Simple factors and the end of the descent}\label{sec:simple}
 
 Return to the groups in \eqref{eq:layer}. Suppose now that the minimal normal subgroup is a product of nonabelian simple groups,
 \begin{equation}\label{eq:product}
                         M=\prod_{i\in I}T_i,\qquad I=\{1,\ldots,r\}.
 \end{equation}
-The intersection $L_0=M\cap P_0$ can be proper for two quite different reasons. A coordinate may take only a few values. Even when every value is possible in every coordinate, two of the values may have to determine one another. We shall record such a dependence by a relation on letters.
+The intersection $L_0=M\cap P_0$ can be proper for two reasons. A projection may miss elements of its factor. Even when every projection is onto, one coordinate may determine another. We look for an orbit of $P_0$ on pairs of letters or on orderings of a single block. If neither search gives a mark, we will know that $L_0$ is trivial.
 
 \subsection{Actions on letters}\label{sec:letters}
 
@@ -16,15 +17,19 @@ Compatibility with composition makes this a $K$-action. Each $T_i$ acts faithful
 
 % PP Pseudo-Proofs/3_labels/6_simple.md#3_labels/6_simple::lem::projection
 \begin{lemma}\label{lem:projection}
-Write $L_i$ for the projection of $L_0$ to $T_i$. The group $P_0$ acts transitively on the factors of $M$. Either all $L_i$ are trivial, all are full, or all are proper and nontrivial. The actions on letters and the projections of $L_0$ onto one or two factors are computable in $(\mathfrak q_b N)^{O(1)}$ bit operations.
+Write $L_i$ for the projection of $L_0$ to $T_i$. The group $P_0$ acts transitively on the factors of $M$. Either all $L_i$ are trivial, all are full, or all are proper and nontrivial. The actions on letters are computable in $(\mathfrak q_b N)^{O(1)}$ bit operations.
 \end{lemma}
 \begin{proof}
 The factors are precisely the minimal normal subgroups of $M$ itself. Indeed a normal subgroup with nontrivial projection to $T_i$ has a nontrivial commutator with $T_i$ since $T_i$ is centerless. This commutator lies in the intersection with $T_i$, so that intersection equals $T_i$ by simplicity. It follows that conjugation by $K$ permutes the factors. The product over a proper nonempty orbit would contradict minimal normality of $M$ in $K$. Since $M$ fixes all factor names, $K=P_0M$ gives transitivity already for $P_0$. The group $P_0$ normalizes $L_0$ and therefore carries its projections to one another.
 
-Use Section~\ref{sec:permutation} on $M$ as a section in its own right. Its solvable radical is trivial, so the simple direct factors are available by generators. Conjugate their generators and identify the factors by membership. These same images specify the isomorphisms for Lemma~\ref{lem:letters}. To project an element of $M$, express it in the combined generating list of the direct factors, modulo the denominator, and evaluate the expression after setting generators of the omitted factors to the identity. Apply this to the generators of $L_0$. Orders distinguish the three cases. There are at most $\log(b!)$ factors and each domain has size $\mathfrak q_b^{O(1)}$, giving the cost bound.
+Use Section~\ref{sec:permutation} on $M$ as a section in its own right. Its solvable radical is trivial, so the simple direct factors are available by generators. Conjugate their generators and identify the factors by membership. These same images specify the isomorphisms for Lemma~\ref{lem:letters}. There are at most $\log(b!)$ factors and each domain has size $\mathfrak q_b^{O(1)}$, giving the cost bound.
 \end{proof}
 
-We construct in each case an object fixed by $P_0$ and moved by some element of $M$. Lemma~\ref{lem:supplement} will then give the required proper subgroup of $R$.
+Every $P_0$-orbit of tuples is fixed as a set by $P_0$. We want one that some element of $M$ moves. Start with all ordered pairs of letters, allowing the two letters to coincide. If none of their orbits works, we learn something precise. For every $m\in M$ and every pair $(x,y)$ there exists $p\in P_0$ with
+\begin{equation}\label{eq:pair-images}
+                         (x^m,y^m)=(x^p,y^p).
+\end{equation}
+The element $p$ may depend on the pair. We examine this freedom using Lemma~\ref{lem:projection}.
 
 \subsection{Trivial projections}\label{sec:trivial}
 
@@ -43,10 +48,10 @@ With full projections we compare actions of different factors. For example, the 
 
 % PP Pseudo-Proofs/3_labels/6_simple.md#3_labels/6_simple::lem::links
 \begin{lemma}\label{lem:diagonal}
-If $L_i=T_i$ for every $i$, a set of ordered pairs of letters in $\Omega$ gives a mark satisfying \eqref{eq:mark} after pullback.
+If $L_i=T_i$ for every $i$, some $P_0$-orbit on $\Omega^2$ is moved by $M$.
 \end{lemma}
 \begin{proof}
-Let $\pi_i:L_0\to T_i$ be the projection and put $N_i=\ker\pi_i$. Call distinct indices $i,j$ \emph{linked} if $N_i=N_j$. Then both projections identify the same quotient, so their joint image is the graph of the isomorphism $\phi_{ij}:T_i\to T_j$ given by $\phi_{ij}(\pi_i(x))=\pi_j(x)$. Otherwise $\pi_i(N_j)=T_i$, since $N_i,N_j$ are distinct maximal normal subgroups and $T_i$ is simple. The joint image is then the full product.
+Let $\pi_i:L_0\to T_i$ be the projection and put $N_i=\ker\pi_i$. Call distinct indices $i,j$ \emph{linked} if $N_i=N_j$. Then both projections identify the same quotient, so their joint image is the graph of the isomorphism $\phi_{ij}:T_i\to T_j$ given by $\phi_{ij}(\pi_i(x))=\pi_j(x)$. Otherwise $\pi_i(N_j)=T_i$, since $N_i,N_j$ are distinct maximal normal subgroups and $T_i$ is simple.
 
 Suppose no link occurs. Fix $i$ and intersect the $N_j$ for $j\ne i$, starting with $L_0$. At each step the current intersection $U$ and $N_j$ are normal in $L_0$ and both project onto $T_i$. Hence
 \begin{equation*}
@@ -54,52 +59,44 @@ Suppose no link occurs. Fix $i$ and intersect the $N_j$ for $j\ne i$, starting w
 \end{equation*}
 The final intersection is supported only at $i$, so $L_0$ contains the entire factor $T_i$. This holds for every $i$, contradicting $L_0<M$.
 
-For each linked pair $i,j$ take the induced bijection $\bar\phi_{ij}:\Omega_i\to\Omega_j$. Mark the union in both orders
-\begin{equation}\label{eq:link}
-       Z=\bigcup_{i,j\ \mathrm{linked}}
-                    \{(x,x^{\bar\phi_{ij}}):x\in\Omega_i\}.
-\end{equation}
-Conjugation by an element of $P_0$ sends each two-factor projection to that on the new indices, intertwining the corresponding isomorphisms. By compatibility of the letter maps it carries the graph in \eqref{eq:link} to the graph for the new pair. Thus $P_0$ fixes $Z$.
-
-For one linked pair $i,j$ a nonidentity element of $T_j$ alone fixes the first coordinate and moves some value of the second. It changes the graph in the block $\Omega_i\times\Omega_j$. The other blocks are disjoint and their names are fixed by $M$, so the mark moves.
-
-To find the links compute the orders of the two-factor projections by Lemma~\ref{lem:projection}. They are $|T_i|$ in the linked case and $|T_i|^2$ otherwise. In the first case the paired generators specify $\phi_{ij}$. If images on different generators are needed, express them in the first coordinates and evaluate the expressions on the second. Lemma~\ref{lem:letters} then supplies the graph on the letters. All graphs together use at most $|\Omega|^2$ ordered pairs.
+Fix one link $i,j$. By Lemma~\ref{lem:letters}, $\phi_{ij}$ induces a bijection $\bar\phi_{ij}:\Omega_i\to\Omega_j$. Choose $x\in\Omega_i$ so that $y=x^{\bar\phi_{ij}}$ is moved by some $m\in T_j$. This is possible by faithfulness. If \eqref{eq:pair-images} holds for this pair, then $p$ preserves both blocks and fixes $x$. Since $p$ normalizes $L_0$, it preserves the graph of $\phi_{ij}$ on the two factors. Compatibility with composition gives
+\begin{equation*}
+                       y^p=(x^p)^{\bar\phi_{ij}}=y,
+\end{equation*}
+contrary to $y^m\ne y$. Thus the orbit of this one pair suffices. We never have to locate the link in order to find such an orbit.
 \end{proof}
 
+\Needspace{10\baselineskip}
 \subsection{Proper nontrivial projections}\label{sec:proper}
 
-We must distinguish a proper subgroup of one simple factor in a way preserved by the factor stabilizer in $P_0$. When the letters are group elements, the subgroup itself gives the required subset. Replacing $a$ natural letters by the elements of $A_a$ would be too costly.
+On the element domain of a factor, a single letter can stand for an element of a proper projection. In the natural action of $A_a$ we have only $a$ letters. Here we may have to use all of them in one tuple.
 
 % PP Pseudo-Proofs/3_labels/6_simple.md#3_labels/6_simple::lem::proper
 \begin{lemma}\label{lem:proper}
-If $1<L_i<T_i$ for every $i$, a subset of $\Omega$ or a set of ordered tuples of its letters gives a mark of total size $(\mathfrak q_b N)^{O(1)}$.
+Suppose $1<L_i<T_i$ for every $i$ and $M$ preserves every $P_0$-orbit on $\Omega^2$. Then the domains are natural alternating domains. Under these hypotheses any ordering of the letters of one block has a $P_0$-orbit of size at most $r\mathfrak q_b^{512}$, and $M$ moves this orbit.
 \end{lemma}
 \begin{proof}
-On element domains take the union of $L_i\subset T_i$ on the different copies. Membership tests on the enumerated elements give this set. It is preserved by $P_0$ because $P_0$ normalizes $L_0$. A nontrivial proper subgroup of a simple group cannot be normal. Thus conjugation by some element of $T_i$ moves the set in its own copy. This includes the cases of $A_5$ and $A_6$.
+On an element domain take $x\in L_i$ and apply \eqref{eq:pair-images} to $(x,x)$ and any $m\in T_i$. The element $p$ preserves the block, so it normalizes $L_i$ and $x^m=x^p\in L_i$. This would make $L_i$ normal in $T_i$, a contradiction. This also treats $A_5$ and $A_6$.
 
-Suppose instead that $T_i\simeq A_a$ with $a\Ge7$, in its natural action. Fix one index $i$. Let $D\Le S_a$ be the group induced on $\Omega_i$ by the stabilizer of $i$ in $P_0$. This group normalizes the permutation image of $L_i$. If $D$ contained $A_a$, then $L_i$ would be normal in $T_i$, a contradiction. We seek a set of tuples $Z_i$ fixed by $D$ and moved by $A_a$.
-
-If $D$ is not doubly transitive, choose one orbit on the ordered pairs of distinct letters. This is a nonempty proper subset of those pairs. Transitivity of $A_a$ on these pairs precludes invariance.
-
-If $D$ is doubly transitive it is primitive, since the pairs within nontrivial blocks and those between blocks could not belong to one orbit. We claim that
+We are left with $T_i\simeq A_a$ on $a\Ge7$ letters. Fix a block $i$ and let $D\Le S_a$ be the group induced on $\Omega_i$ by its stabilizer in $P_0$. It normalizes the permutation image of $L_i$, so it cannot contain $A_a$. But $T_i$ can send any pair of distinct letters in this block to any other such pair. In \eqref{eq:pair-images} the element $p$ must then preserve this block. Thus $D$ is doubly transitive, hence primitive. We claim that
 \begin{equation}\label{eq:primitive}
                               \log|D|\Le512\log^2 a .
 \end{equation}
 Apply the primitive group bound of \citet[Lemma~4.10]{YCL}, based on \citet[Theorem~1.1]{Maroti02}. Outside the order bound the action is on $\ell$-tuples of $k$-subsets of a set of size $v$, with $1\Le k\Le v/2$, and the group is between $A_v^\ell$ and $S_v\wr S_\ell$ in the product action. The four exceptional Mathieu actions already satisfy the order bound, even using $24!$. If $\ell\Ge2$, the number of coordinates in which two tuples differ is preserved and takes at least two positive values. If $\ell=1$ and $k\Ge2$, two distinct $k$-subsets can have different intersection sizes, again distinguishing ordered pairs. The remaining case $\ell=k=1$ contains $A_a$. This proves \eqref{eq:primitive}.
 
-Choose an ordering of the $a$ letters, viewed as one ordered tuple, and let $Z_i$ be its orbit under $D$. The setwise stabilizer of $Z_i$ in $S_a$ is exactly $D$. Indeed any element preserving the orbit takes the chosen ordering to the same tuple as some element of $D$, and agreement on the entire ordering forces equality. Thus some element of $A_a$ moves $Z_i$. Listing this orbit requires only $|D|$ tuples of length $a$, within the required bound by \eqref{eq:primitive} and $a\Le b$.
-
-In either case, for each $j$ choose $p_j\in P_0$ carrying $i$ to $j$, using transitivity in Lemma~\ref{lem:projection}, and put $Z_j=Z_i^{p_j}$. Two choices differ on the source by an element of the stabilizer of $i$, whose action lies in $D$. Hence they give the same $Z_j$. In particular $Z_j^p=Z_{j^p}$ for every $p\in P_0$. Their union on the disjoint letter domains is fixed by $P_0$. An element of $T_i$ moving $Z_i$ fixes the other domains pointwise and so moves the union. The number of domains is polynomial in $b$.
+An ordering of the letters in $\Omega_i$ has exactly $|D|$ images within this block. By transitivity on the blocks it has equally many in each of the $r$ blocks. The total is at most $r\mathfrak q_b^{512}$ by \eqref{eq:primitive} and $a\Le b$. Now take an even permutation outside $D$. It sends the ordering outside its orbit under $P_0$, since matching the entire ordering would force agreement on every letter of the block.
 \end{proof}
-
-The ordering in the proof is used only after the bound on the group acting on it has been established. Even in this case the tuple set need not be closed under the full group $K$. Lemma~\ref{lem:records} compares lists of such sets without forming the orbit of a tuple under $K$.
 
 % PP Pseudo-Proofs/3_labels/6_simple.md#3_labels/6_simple::prop::nonabelian
 \begin{corollary}\label{cor:nonabelian}
 For nonabelian $M$ one can construct a mark as in \eqref{eq:mark} in time $(\mathfrak q_b N)^{O(1)}$.
 \end{corollary}
 \begin{proof}
-Lemma~\ref{lem:projection} determines the case. For trivial projections use the pairs of Section~\ref{sec:trivial}, and for full projections use Lemma~\ref{lem:diagonal}. Both sizes are polynomial in the total number of letters. Lemma~\ref{lem:proper} gives the bound otherwise. The actions and marks pull back to $R$ by Lemma~\ref{lem:supplement}. Their stabilizers may properly contain the inverse image of $P_0$, but each misses an element of $R$.
+Enumerate the $P_0$-orbits on $\Omega^2$. Test each orbit for invariance under the generators of $M$. A failed test gives the desired mark by Lemma~\ref{lem:supplement}. If all tests pass and the domains are natural alternating domains, choose one ordering of one block. Follow its orbit by generators of $P_0$, stopping if the number of distinct tuples exceeds $r\mathfrak q_b^{512}$. Discard an incomplete orbit without testing it.
+
+If neither search gives a mark, Lemma~\ref{lem:diagonal} excludes full projections. Lemma~\ref{lem:proper} excludes proper nontrivial projections, even when the search on orderings exceeded its limit. By Lemma~\ref{lem:projection} the projections must all be trivial. The two copies of Section~\ref{sec:trivial} now give the mark.
+
+The pair orbits together contain $|\Omega|^2$ pairs. Each ordering has length at most $b$, and at most one tuple beyond the limit is visited. The mark on two copies has $|\Omega|$ pairs. These bounds give the stated cost. Lemma~\ref{lem:records} compares the resulting sets without forming any tuple orbit under $K$.
 \end{proof}
 
 \Needspace{15\baselineskip}

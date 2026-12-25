@@ -57,18 +57,33 @@ theorem send_item : Transform (Machine.indexed page amount) (fun z => (item z).i
 
 def batch (z : Step) := mask (test z.1.room (z.1.rows z.2.val) z.2.val)
 
-include S in
+/-- First the unconstrained test for this request, then each pinned
+query actually made along the greedy traversal. -/
+def batches (a : Ask) := max (Tables.batches L R S a.probe)
+  (Labels.peak fun i : Fin a.size => Labels.peak fun j : Fin a.size =>
+    Tables.batches L R S (item ⟨⟨a,i⟩,j⟩).probe)
+
+theorem pin_le (v : Positions amount) :
+    Tables.batches L R S (item v).probe ≤ batches L R S v.1.1 := by
+  let f (i j : Fin v.1.1.size) := Tables.batches L R S (item ⟨⟨v.1.1,i⟩,j⟩).probe
+  exact le_max_of_le_right ((below_peak (f v.1.2) v.2).trans
+    (below_peak (fun i => Labels.peak (f i)) v.1.2))
+
+variable (D : Schedule L)
+
+def fee (a : Ask) := D.cost a.room.plan.t a.room.plan.b (batches L R S a)
+
 theorem probe_all (hr : SubsetProgram 20 R) :
-    Routine c (fun z : Step => fee L z.1) page batch := by
+    Routine c (fun z : Step => fee L R S D z.1) page batch := by
   refine Routine.view (j := 0) (m := amount)
     (f := fun z i => binary (test z.1.room (z.1.rows z.2.val) z.2.val i)) count ?_
-  exact ((check (c := 0) L R S hr).pull item).pre send_item
+  exact (((check (c := 0) L R S D hr).pull item).pre send_item).raise
+    (fun v => D.raise _ _ (pin_le L R S v))
 
-include S in
 theorem step (hr : SubsetProgram 20 R) :
-    Routine c (fun z : Step => fee L z.1) page
+    Routine c (fun z : Step => fee L R S D z.1) page
       (fun z => z.1.tape (z.2.val+1)) := by
-  refine ((probe_all (c := c+1) L R S hr).call (z := page) page
+  refine ((probe_all (c := c+1) L R S D hr).call (z := page) page
     (fun _ w => w) (fun _ w => w)).post ?_
   intro α Γ f w
   obtain ⟨v,y⟩ := readPair w
@@ -80,15 +95,14 @@ theorem step (hr : SubsetProgram 20 R) :
   exact pin_known (x := fun i => choose (u i) (A i) (k i)) h.size s j e
 
 theorem length :
-    Limited (fun a => a.input.length) (fee L) size tape := by
+    Limited (fun a => a.input.length) (fee L R S D) size tape := by
   have bound : Count input (fun a => extent a.size (extent a.size 2)) :=
     fun f h => extent_num (order f h) (extent_num (order f h) (.const _ 2))
   exact limited (bound.paid (.input _ _)) fun a j _ => Board.size (a.rows j)
 
-include S in
 theorem build (hr : SubsetProgram 20 R) :
-    Routine c (fee L) input (fun a => a.tape a.size) :=
-  Routine.loop (s := tape) order (fun _ w => (readPair w).2) (length L) (step L R S hr)
+    Routine c (fee L R S D) input (fun a => a.tape a.size) :=
+  Routine.loop (s := tape) order (fun _ w => (readPair w).2) (length L R S D) (step L R S D hr)
 
 end Ask
 

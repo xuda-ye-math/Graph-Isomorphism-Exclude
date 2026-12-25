@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>排除拓扑子式的图同构问题</title>
-<meta name="description" content="Lean 4 已验证排除完全图细分的图同构定理，包括比特复杂度、同构时的见证和两图完整自同构群的生成集。">
+<meta name="description" content="Lean 4 已验证图与超图同构的复杂度、闭包与元组结果，以及同一次运行对所有成功参数选择的时间上界。">
 <meta name="theme-color" content="#104940">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="icon" sizes="32x32" href="assets/icon-32.png">
@@ -25,7 +25,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="排除拓扑子式的图同构问题">
-<meta property="og:description" content="Lean 4 已验证排除完全图细分的图同构定理，包括比特复杂度、同构时的见证和两图完整自同构群的生成集。">
+<meta property="og:description" content="Lean 4 已验证图与超图同构的复杂度、闭包与元组结果，以及同一次运行对所有成功参数选择的时间上界。">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -101,7 +101,7 @@ window.MathJax = {
     </a>
   </div>
   <nav class="links" aria-label="项目资源">
-    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>论文 <small>PDF · 57 页</small></a>
+    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>论文 <small>PDF · 56 页</small></a>
     <a class="secondary" href="Pseudo-Proofs/dependencies.html?lang=zh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>证明提纲</a>
     <a class="secondary" href="verification-zh.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean 形式化</a>
     <a class="secondary" href="#guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4q5-2 10 1 5-3 10-1v16q-5-2-10 1-5-3-10-1zM12 5v16"/></svg>阅读路线</a>
@@ -119,8 +119,10 @@ window.MathJax = {
 </section>
 <section class="status" aria-labelledby="formal">
   <h2 class="label" id="formal">Lean 4 形式化验证已完成 <a href="verification-zh.html">计算模型与定理接口 →</a></h2>
-  <p><strong><a href="verification-zh.html#theorem">1. 图与超图同构。</a></strong>Lean 已验证<a href="Paper/main.pdf#page=3">定理 1</a> 和<a href="verification-zh.html#hypergraphs">推论 2.4</a> 的比特复杂度及全部输出。即使两图顶点数不同，程序也须返回两个完整自同构群各自的生成集。</p>
-  <p><strong><a href="verification-zh.html#classification">2. 有限单群分类定理。</a></strong>图算法的证明显式列出前提 <code>GI.CFSG</code>。最终定理通过最大度项目的 Lean 库代入 <a href="https://github.com/AxiomMath/CFSG">AxiomMath 的分类定理证明</a>，消去了这一前提。</p>
+  <p><strong><a href="verification-zh.html#theorem">1. 图与超图同构。</a></strong>Lean 已验证<a href="Paper/main.pdf#page=3">定理 1</a> 和<a href="verification-zh.html#hypergraphs">推论 2.4</a> 的比特复杂度及全部输出。即使两图顶点数不同，程序也返回两个完整自同构群各自的生成集。</p>
+  <p><strong><a href="verification-zh.html#closures">2. 闭包与元组。</a></strong><a href="Paper/main.pdf#page=16">命题 4.4</a> 给出的候选集覆盖所有满足种子约束的同构在闭包上的限制。在<a href="Paper/main.pdf#page=17">推论 4.5</a> 中，只要第一张图存在闭包覆盖全图的元组，程序就能自行找到。</p>
+  <p><strong><a href="verification-zh.html#parameters">3. 参数选择。</a></strong><a href="Paper/main.pdf#page=45">命题 A.2</a> 将检验参数三元组的费用计入时间上界。在<a href="Paper/main.pdf#page=46">推论 A.3</a> 中，程序只接收两张图。对每个在两图上均成功的三元组，同一次运行都满足相应的上界。</p>
+  <p><strong><a href="verification-zh.html#classification">4. 有限单群分类定理。</a></strong>最大度项目的 Lean 库从 <a href="https://github.com/AxiomMath/CFSG">AxiomMath 的分类定理证明</a>推出 <code>GI.CFSG</code>。最终定理已代入这一证明。</p>
 </section>
 <h2 id="guide">同一个边界上的许多分支</h2>
 <p>从<a href="Paper/main.pdf#page=2">图 1</a> 的任意一个图中删去两个菱形顶点，都会剩下四条一模一样的路径。只看一条路径时，只要允许交换两个菱形顶点，就能把它匹配到另一幅图中的任意一条路径。同一种端点对应能同时匹配四条路径吗？</p>
@@ -136,12 +138,12 @@ window.MathJax = {
 <h2 id="paper">论文阅读路线</h2>
 <nav class="reading" aria-label="论文章节">
   <a href="Paper/main.pdf#page=2"><span class="part">第 1–2 节</span><span><strong>主定理与适用范围</strong>表 2 从最大度、树宽、亏格或顶点删除集给出可用的排除阶数。推论 2.4 处理允许重边的超图。</span><span class="pages">第 2–10 页</span></a>
-  <a href="Paper/main.pdf#page=10"><span class="part">第 3–5 节</span><span><strong>从连通分支到映射集合</strong>构造不变的核心，记录各个分支允许的边界标号，判定哪些核心映射能延拓到整个子图。</span><span class="pages">第 10–25 页</span></a>
+  <a href="Paper/main.pdf#page=10"><span class="part">第 3–5 节</span><span><strong>从连通分支到映射集合</strong>每个子图块只做一次核心扩张。记录各个分支允许的边界标号，判定哪些核心映射能延拓到整个子图块。</span><span class="pages">第 10–25 页</span></a>
   <a href="Paper/main.pdf#page=25"><span class="part">第 6–8 节</span><span><strong>比较标号陪集</strong>边界有 $b$ 个点时，群计算的代价为 $2^{O(\log^2(b+2))}$ 乘以输入长度的固定次多项式。列表长度没有额外限制。</span><span class="pages">第 25–41 页</span></a>
   <a href="Paper/main.pdf#page=42"><span class="part">第 9–10 节</span><span><strong>合并复杂度估计</strong>在未知 $h$ 时逐步增大边界上界，恢复所有自同构，包括相同分支之间的置换。</span><span class="pages">第 42–44 页</span></a>
   <a href="Paper/main.pdf#page=45"><span class="part">附录 A</span><span><strong>由输入确定的局部参数</strong>利用在两个输入图上均通过检验的参数组合估计运行时间。</span><span class="pages">第 45–46 页</span></a>
-  <a href="Paper/main.pdf#page=47"><span class="part">附录 B</span><span><strong>子集族与关联矩</strong>在矩的阶数翻倍前压缩关联矩阵的行。命题 B.6 处理域的特征与群阶互素时的向量匹配。</span><span class="pages">第 47–55 页</span></a>
-  <a href="Paper/main.pdf#page=56"><span class="part">参考文献</span><span><strong>证明引用的主要结果</strong>Neuen 的结构定理控制边界大小。Ye、Chu、Lin 的算法用于比较显式群作用下的对象。</span><span class="pages">第 56–57 页</span></a>
+  <a href="Paper/main.pdf#page=47"><span class="part">附录 B</span><span><strong>子集族与关联矩</strong>在矩的阶数翻倍前压缩关联矩阵的行。命题 B.6 处理域的特征与群阶互素时的向量匹配。</span><span class="pages">第 47–54 页</span></a>
+  <a href="Paper/main.pdf#page=55"><span class="part">参考文献</span><span><strong>证明引用的主要结果</strong>Neuen 的结构定理控制边界大小。Ye、Chu、Lin 的算法用于比较显式群作用下的对象。</span><span class="pages">第 55–56 页</span></a>
 </nav>
 <section class="proof" aria-labelledby="proof-title">
   <a href="Pseudo-Proofs/dependencies.html?lang=zh"><img src="assets/proof-graph-zh.webp?v=20261223" width="936" height="622" alt="带有章节目录、搜索框和论文链接的证明阅读器" loading="lazy"></a>
@@ -163,11 +165,13 @@ window.MathJax = {
   <a href="verification-zh.html#graphs"><img src="assets/lean-verification-zh.webp" width="936" height="622" alt="顶点数不同的路径和三角形，以及两图的自同构群" loading="lazy"></a>
   <div>
     <h2 id="lean">阅读 Lean 证明</h2>
-    <p>切换<a href="verification-zh.html#words">三组图例</a>，查看输入和输出的每一位，再逐步计算一次访存的开销。<a href="Paper/main.pdf#page=44">论文第 44 页</a>概述了形式化结果。本次验证使用 Lean 4.36.0 编译了 503 个模块，复用 GI 和 Mathlib 库，并核对了单独提供的分类定理编译产物。</p>
+    <p>切换<a href="verification-zh.html#words">三组图例</a>，查看输入和输出的每一位，再逐步计算一次访存的开销。<a href="Paper/main.pdf#page=44">论文第 44 页</a>概述了形式化结果。本次验证使用 Lean 4.36.0 从源码编译了 579 个模块，复用 GI 和 Mathlib，并核对了单独提供的分类定理编译产物的摘要。</p>
     <nav aria-label="Lean 形式化验证">
       <a href="verification-zh.html#words">输入与输出 ↗</a>
       <a href="verification-zh.html#cost">比特计费 ↗</a>
       <a href="verification-zh.html#interfaces">定理接口 ↗</a>
+      <a href="verification-zh.html#closures">闭包与元组 ↗</a>
+      <a href="verification-zh.html#parameters">参数选择 ↗</a>
       <a href="verification-zh.html#build">验证记录 ↗</a>
       <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/README.md#verification">复核指南 ↗</a>
       <a href="Lean/Build.log">构建日志 ↗</a>

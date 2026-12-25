@@ -1,6 +1,7 @@
 module
 
 public import GIE.Lists.Job
+public import GIE.Labels.Profile
 public import GIE.Machine.Arrays
 
 @[expose] public section
@@ -59,14 +60,23 @@ def size (u : Job) := u.q.n
 theorem count : Count input size :=
   fun _ w => (readNat (readPair w).1).1
 
-variable (L : Port) {d : ℕ}
+/-- The grid contains the actual lists for each boundary pair. Its
+maximum is used in the cost proof, with no change in the input. -/
+def batches (u : Job) := Labels.peak fun i => Labels.peak fun j => (u.task i j).peak
+
+theorem fits_batches (u : Job) (i j : Fin u.q.n) : (u.task i j).peak ≤ u.batches :=
+  (below_peak (fun y => (u.task i y).peak) j).trans
+    (below_peak (fun x => Labels.peak (fun y => (u.task x y).peak)) i)
+
+variable (L : Port) (D : Schedule L) {d : ℕ}
 
 def result (u : Job) := grid fun i j => Candidate.record (u.allowed L i j)
 
-theorem answer : Routine d (fun u => L.price u.b) input (result L) := by
-  refine Routine.grid (j := 0) (n := size) (m := size) (x := input) (d := fun u => L.price u.b)
+theorem answer : Routine d (fun u => D.rate u.b u.batches) input (result L) := by
+  refine Routine.grid (j := 0) (n := size) (m := size) (x := input) (d := fun u => D.rate u.b u.batches)
      (f := fun u : Job => fun i j => Candidate.record (u.allowed L i j)) count count ?_
-  refine (L.run.pull (fun z : Machine.Cells size size => z.1.1.task z.1.2 z.2)).pre ?_
+  refine ((D.run.pull (fun z : Machine.Cells size size => z.1.1.task z.1.2 z.2)).raise
+    (fun z => D.mono z.1.1.b (z.1.1.fits_batches z.1.2 z.2))).pre ?_
   intro α Γ e w
   obtain ⟨j,w⟩ := readNat w
   obtain ⟨i,w⟩ := readNat w
@@ -77,19 +87,19 @@ theorem answer : Routine d (fun u => L.price u.b) input (result L) := by
     (h.table.batch_word h.count h.width (A := fun a => (e a).1.1.Y (e a).2)
       (Grid.row h.right (x := fun a => (e a).2) j)))
 
-theorem trials : Routine d (fun u => L.price u.b) input (fun u => (u.trial L).input) := by
-  refine ((answer (d := d+1) L).call input (Transform.refl _) (Transform.refl _)).post ?_
+theorem trials : Routine d (fun u => D.rate u.b u.batches) input (fun u => (u.trial L).input) := by
+  refine ((answer (d := d+1) L D).call input (Transform.refl _) (Transform.refl _)).post ?_
   intro α Γ e w
   obtain ⟨w,z⟩ := readPair w
   have h := read (f := e) w
   exact writePair h.stage (Pasting.Given.write (c := fun i => (e i).build L)
     ⟨h.width,h.first,h.second,z⟩)
 
-def price (u : Job) := max u.q.t (L.price u.b)
+def price (u : Job) := D.cost u.q.t u.b u.batches
 
 theorem routine {l : ℕ} (S : Backend.Tables l) {R : CoprimeSolver} (h : SubsetProgram 20 R) :
-    Routine d (price L) input (fun u => Candidate.record ((u.trial L).run R S)) := by
-  refine Routine.trans ((trials L).raise (fun _ => le_max_right _ _)) ?_
+    Routine d (price L D) input (fun u => Candidate.record ((u.trial L).run R S)) := by
+  refine Routine.trans ((trials L D).raise (fun _ => le_max_right _ _)) ?_
   exact ((Pasting.Trial.routine S h).pull (fun u : Job => u.trial L)).raise
     (fun _ => le_max_left _ _)
 

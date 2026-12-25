@@ -40,21 +40,32 @@ theorem fix_board {x y : ∀ i, Fin (n i)} (h : Num Γ n)
 
 namespace Side
 
-def price (s : Side) := max (degree s.b) (L.price s.b)
-def input (s : Side) := Codec.nat.put s.b ++ (Codec.nat.put s.n ++ board s.G.Adj)
+def batches (s : Side) :=
+  Labels.peak fun x => Labels.peak fun y => Ask.batches L R S (s.prescribe x y)
+
+theorem side_le (s : Side) (x y : Fin s.n) :
+    Ask.batches L R S (s.prescribe x y) ≤ batches L R S s := by
+  let f (x y : Fin s.n) := Ask.batches L R S (s.prescribe x y)
+  exact (below_peak (f x) y).trans (below_peak (fun i => Labels.peak (f i)) x)
+
+variable (D : Schedule L)
+
+def price (s : Side) := D.cost s.plan.t s.plan.b (batches L R S s)
+
+def input (s : Side) := pair (s.plan.word s.n) (Codec.nat.put s.n ++ board s.G.Adj)
 def output (s : Side) := (Codec.permutation s.n).list.put s.generators
 
 structure Given (Γ : Context α) (f : α → Side) : Prop where
-  width : Num Γ (fun i => (f i).b)
+  plan : Settings.Known Γ (fun i => (f i).n) (fun i => (f i).plan)
   size : Num Γ (fun i => (f i).n)
   edge : Board Γ (fun i => (f i).G.Adj)
 
 theorem read {f : α → Side} (w : Word Γ (fun i => (f i).input)) : Given Γ f := by
-  obtain ⟨b,v⟩ := readNat w
-  exact ⟨b,(readNat v).1,(readNat v).2⟩
+  obtain ⟨b,v⟩ := readPair w
+  exact ⟨Settings.read b,(readNat v).1,(readNat v).2⟩
 
 theorem Given.write {f : α → Side} (h : Given Γ f) : Word Γ (fun i => (f i).input) :=
-  h.width.put.append (h.size.put.append h.edge)
+  writePair h.plan.write (h.size.put.append h.edge)
 
 theorem count : Count input Side.n := fun f w => (read (f := f) w).size
 
@@ -67,18 +78,17 @@ theorem send :
   obtain ⟨y,w⟩ := readNat w
   obtain ⟨x,w⟩ := readNat w
   have v := read (f := fun i => (f i).1.1) w
-  have h : Search.Known Γ (fun i => (job (f i)).room) := ⟨v.width,v.size,v.edge,v.edge⟩
+  have h : Search.Known Γ (fun i => (job (f i)).room) := ⟨v.plan,v.size,v.edge,v.edge⟩
   exact writePair h.write (fix_board (x := fun i => (f i).1.2) (y := fun i => (f i).2) v.size x y)
 
-include S in
-theorem fill (hr : SubsetProgram 20 R) : Routine c (price L) input (fun s => matrix s.trials) := by
+theorem fill (hr : SubsetProgram 20 R) : Routine c (price L R S D) input (fun s => matrix s.trials) := by
   apply Routine.grid (n := Side.n) (m := Side.n) (j := 0)
     (f := fun s i j => (s.prescribe i j).encoded) count count
-  exact ((Ask.solve (c := 0) L R S hr).pull job).pre send
+  exact (((Ask.solve (c := 0) L R S D hr).pull job).pre send).raise
+    (fun v => D.raise _ _ (side_le L R S v.1.1 v.1.2 v.2))
 
-include S in
-theorem group (hr : SubsetProgram 20 R) : Routine c (price L) input output := by
-  refine ((fill (c := c+1) L R S hr).call (z := input) input
+theorem group (hr : SubsetProgram 20 R) : Routine c (price L R S D) input output := by
+  refine ((fill (c := c+1) L R S D hr).call (z := input) input
     (fun _ w => w) (fun _ w => w)).post ?_
   intro α Γ f w
   exact read_trials (s := fun i => (f i).trials) (count f (readPair w).1) (readPair w).2

@@ -17,17 +17,17 @@ def size (u : Round) := 2*u.n
 abbrev Key (u : Round) := Fin (size u)
 
 def slot (u : Round) (d : ℕ) (i : Key u) :=
-  (u.ink i.divNat).piece u.b (degree u.b) d i.modNat
+  (u.ink i.divNat).piece u.b u.t u.k d i.modNat
 
 def address (i : Key u) (x : Fin u.n) : Key u := finProdFinEquiv (i.divNat,x)
 
 def folder (u : Round) (d : ℕ) (i : Key u) :
-    (core (slot u d i) u.b (degree u.b)).Directory (size u) :=
+    (route (slot u d i) u.b u.t u.k).Directory (size u) :=
   ⟨address i,fun _ _ h => (Prod.mk.inj (finProdFinEquiv.injective h)).2⟩
 
 theorem child {i : Key u} {x : Fin u.n}
-    (h : (core (slot u d i) u.b (degree u.b)).first x) :
-    slot u (d+1) (address i x) = (core (slot u d i) u.b (degree u.b)).child x := by
+    (h : (route (slot u d i) u.b u.t u.k).first x) :
+    slot u (d+1) (address i x) = (route (slot u d i) u.b u.t u.k).child x := by
   have p : ((address i x).divNat,(address i x).modNat) = (i.divNat,x) :=
     finProdFinEquiv.symm_apply_apply _
   rw [slot,(Prod.mk.inj p).1,(Prod.mk.inj p).2]
