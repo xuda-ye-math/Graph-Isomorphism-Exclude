@@ -1,0 +1,10 @@
+name = "importGraph"
+defaultTargets = ["ImportGraph"]
+
+[[require]]
+name = "Cli"
+path = "../Cli"
+
+[[lean_lib]]
+name = "ImportGraph"
+globs = ["ImportGraph.+"]

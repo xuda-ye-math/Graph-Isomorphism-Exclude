@@ -1,0 +1,1398 @@
+[0/503] START GIE 467   Equivalence 35   Verification 1   GI cache 22914 2026-12-25T19:55:58+00:00
+Development replay with GI reuse. No external inputs are counted as rebuilt.
+Limits: 3 slots, 12 GiB each, 32 GiB total, 12 GiB host reserve.
+Build driver SHA-256: 0877091126e08c923c6a7c38b10e0ccb479ef831fa05936fe5ae8be3efbd478c
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+GIE source and configuration SHA-256: b7256a476baf8e48cc79cdf1f65033fc91b84f2de78d3e0bf76b99b516d88f87
+GI revision 9e749ecf3ff5f4bfbb83c4759cb27442e3762acf Mathlib revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842 CFSG revision b78a4e29973b8eaa19bd9f951f597338d80ff356
+Mathlib 8713 modules. Six products SHA-256: 22362ef75a1718d4036d5d3832691523f76d3fbdb781727e51407942b84d2a60
+Modules to verify 503 names SHA-256: f3c5572672ba96317b6f64ceaebecce431f6fdc2154e8f72660585480d0c74a5
+GI cache source group Cli 3
+GI cache source group Graph-Isomorphism 17793
+GI cache source group GraphIsomorphismLog2 2379
+GI cache source group LeanSearchClient 4
+GI cache source group MarotiOrdersOfPrimitiveGroups 95
+GI cache source group Qq 14
+GI cache source group aesop 132
+GI cache source group batteries 187
+GI cache source group graph-iso-lean 299
+GI cache source group importGraph 38
+GI cache source group plausible 13
+GI cache source group proofwidgets 16
+GI cache source group tau-ceti 1941
+Checked sources and import closure, Mathlib, toolchain and visibility.
+External source SHA-256: de2b1d9d3feada423f9ad487059ea385ea5ed197d2717e57dbc2cb221e98bc4f Mathlib SHA-256: 7fc920e589d7fe29ee6261e15333c9c757ee339ff4fefdd06031e91108b3d05a
+GI core 22914 classification bridge 35 available interfaces 166 actual root closure 23417
+2026-12-25T19:56:08+00:00 Verifying the isolated CFSG and Certificates input.
+Checked supplied input: CFSG 48958 modules
+Checked supplied input: Certificates 11824 modules
+Verified CFSG input SHA-256: dbe98ac18bfe3dc2e9dca842316bd5171132b6702659ddd7004f639af1f57cd1
+2026-12-25T19:57:35+00:00 Verified six products, names and imports for 22914 modules. Products SHA-256: 023b52392a2d86c7f6cafa800502d29bfe9c00a2981e1b30e3e44ea06cf720fb
+Verified GI cache SHA-256: 023b52392a2d86c7f6cafa800502d29bfe9c00a2981e1b30e3e44ea06cf720fb
+Development verification. GI and Mathlib are reused. CFSG and Certificates are supplied inputs.
+Building from source with -j2 -s131072 -DwarningAsError=true. Initial GIE and bridge products: 0.
+[1/503] OK GIE.Transport.Separation (0.44s) 2026-12-25T19:57:36+00:00
+[2/503] OK GIE.Transport.Projection (0.70s) 2026-12-25T19:57:36+00:00
+[3/503] OK GIE.Transport.PrimeBound (0.77s) 2026-12-25T19:57:36+00:00
+[4/503] OK GIE.Transport.Detect (0.45s) 2026-12-25T19:57:36+00:00
+[5/503] OK GIE.Slots.Index (0.71s) 2026-12-25T19:57:37+00:00
+[6/503] OK GIE.Transport.Moments (0.67s) 2026-12-25T19:57:37+00:00
+[7/503] OK GIE.Transport.Gram (0.85s) 2026-12-25T19:57:37+00:00
+[8/503] OK GIE.Backend.Refine (0.47s) 2026-12-25T19:57:37+00:00
+[9/503] OK GIE.Transport.Coordinates (0.53s) 2026-12-25T19:57:37+00:00
+[10/503] OK GIE.Transport.CommonPrime (0.74s) 2026-12-25T19:57:38+00:00
+[11/503] OK GIE.Slots.Independence (0.64s) 2026-12-25T19:57:38+00:00
+[12/503] OK GIE.Backend.Acting (0.67s) 2026-12-25T19:57:38+00:00
+[13/503] OK GIE.Transport.Spans (0.84s) 2026-12-25T19:57:38+00:00
+[14/503] OK GIE.Slots.Powers (0.29s) 2026-12-25T19:57:39+00:00
+[15/503] OK GIE.Slots.Classical (1.64s) 2026-12-25T19:57:39+00:00
+[16/503] OK GIE.Transport.Pivots (0.74s) 2026-12-25T19:57:39+00:00
+[17/503] OK GIE.Slots.Field (0.62s) 2026-12-25T19:57:39+00:00
+[18/503] OK GIE.Transport.Square (0.80s) 2026-12-25T19:57:40+00:00
+[19/503] OK GIE.Machine.Loop (1.00s) 2026-12-25T19:57:40+00:00
+[20/503] OK GIE.Slots.Forms (1.63s) 2026-12-25T19:57:41+00:00
+[21/503] OK GIE.Transport.Names (0.80s) 2026-12-25T19:57:41+00:00
+[22/503] OK GIE.Backend.Cover (0.64s) 2026-12-25T19:57:41+00:00
+[23/503] OK GIE.Transport.Levels (0.78s) 2026-12-25T19:57:42+00:00
+[24/503] OK GIE.Machine.Routine (0.96s) 2026-12-25T19:57:42+00:00
+[25/503] OK GIE.Slots.Catalog (1.52s) 2026-12-25T19:57:42+00:00
+[26/503] OK GIE.Backend.Tables (0.72s) 2026-12-25T19:57:42+00:00
+[27/503] OK GIE.Vectors.Average (0.81s) 2026-12-25T19:57:43+00:00
+[28/503] OK GIE.Transport.Restriction (0.83s) 2026-12-25T19:57:43+00:00
+[29/503] OK GIE.Machine.Records (0.77s) 2026-12-25T19:57:44+00:00
+[30/503] OK GIE.Machine.For (0.92s) 2026-12-25T19:57:44+00:00
+[31/503] OK GIE.Slots.Projective (1.71s) 2026-12-25T19:57:44+00:00
+[32/503] OK GIE.Backend.Translate (0.62s) 2026-12-25T19:57:44+00:00
+[33/503] OK GIE.Vectors.Range (0.85s) 2026-12-25T19:57:45+00:00
+[34/503] OK GIE.Vectors.Induced (0.96s) 2026-12-25T19:57:45+00:00
+[35/503] OK GIE.Transport.Action (0.82s) 2026-12-25T19:57:46+00:00
+[36/503] OK GIE.Backend.Ports (2.27s) 2026-12-25T19:57:46+00:00
+[37/503] OK GIE.Machine.First (0.82s) 2026-12-25T19:57:47+00:00
+[38/503] OK GIE.Machine.Collect (0.96s) 2026-12-25T19:57:47+00:00
+[39/503] OK GIE.Slots.Leaf (2.21s) 2026-12-25T19:57:47+00:00
+[40/503] OK GIE.Machine.Vector (0.93s) 2026-12-25T19:57:48+00:00
+[41/503] OK GIE.Vectors.Select (1.28s) 2026-12-25T19:57:48+00:00
+[42/503] OK GIE.Backend.Dispatch (2.41s) 2026-12-25T19:57:49+00:00
+[43/503] OK GIE.Columns.Set (0.74s) 2026-12-25T19:57:49+00:00
+[44/503] OK GIE.Backend.Shift (0.80s) 2026-12-25T19:57:49+00:00
+[45/503] OK GIE.Machine.Branch (0.86s) 2026-12-25T19:57:50+00:00
+[46/503] OK GIE.Columns.Roster (0.81s) 2026-12-25T19:57:50+00:00
+[47/503] OK GIE.Backend.Space (0.63s) 2026-12-25T19:57:51+00:00
+[48/503] OK GIE.Backend.Diagonal (0.84s) 2026-12-25T19:57:51+00:00
+[49/503] OK GIE.Vectors.Simple (2.23s) 2026-12-25T19:57:51+00:00
+[50/503] OK GIE.Machine.RecordsFilter (0.72s) 2026-12-25T19:57:52+00:00
+[51/503] OK GIE.Columns.Support (0.99s) 2026-12-25T19:57:53+00:00
+[52/503] OK GIE.Backend.Array (2.22s) 2026-12-25T19:57:53+00:00
+[53/503] OK GIE.Vectors.Query (2.30s) 2026-12-25T19:57:53+00:00
+[54/503] OK GIE.Vectors.ArrowWord (0.88s) 2026-12-25T19:57:53+00:00
+[55/503] OK GIE.Vectors.Read (2.25s) 2026-12-25T19:57:55+00:00
+[56/503] OK GIE.Backend.Simultaneous (2.18s) 2026-12-25T19:57:56+00:00
+[57/503] OK GIE.Vectors.Screen (2.55s) 2026-12-25T19:57:56+00:00
+[58/503] OK GIE.Transport.Representation (0.82s) 2026-12-25T19:57:56+00:00
+[59/503] OK GIE.Vectors.Positive (2.11s) 2026-12-25T19:57:57+00:00
+[60/503] OK GIE.Columns.Trim (0.87s) 2026-12-25T19:57:57+00:00
+[61/503] OK GIE.Transport.Step (0.81s) 2026-12-25T19:57:58+00:00
+[62/503] OK GIE.Columns.Compact (0.77s) 2026-12-25T19:57:58+00:00
+[63/503] OK GIE.Vectors.All (2.19s) 2026-12-25T19:57:58+00:00
+[64/503] OK GIE.Transport.Pair (0.78s) 2026-12-25T19:57:59+00:00
+[65/503] OK GIE.Columns.Array (0.74s) 2026-12-25T19:57:59+00:00
+[66/503] OK GIE.Transport.Series (0.78s) 2026-12-25T19:57:59+00:00
+[67/503] OK GIE.Machine.RecordLists (0.72s) 2026-12-25T19:58:00+00:00
+[68/503] OK GIE.Records.Blocks (0.82s) 2026-12-25T19:58:00+00:00
+[69/503] OK GIE.Vectors.Visible (2.20s) 2026-12-25T19:58:00+00:00
+[70/503] OK GIE.Machine.Unique (0.78s) 2026-12-25T19:58:01+00:00
+[71/503] OK GIE.Columns.Basis (0.78s) 2026-12-25T19:58:02+00:00
+[72/503] OK GIE.Vectors.Minimal (2.07s) 2026-12-25T19:58:02+00:00
+[73/503] OK GIE.Records.Join (0.73s) 2026-12-25T19:58:03+00:00
+[74/503] OK GIE.Machine.Weights (0.71s) 2026-12-25T19:58:03+00:00
+[75/503] OK GIE.Records.Mass (0.77s) 2026-12-25T19:58:04+00:00
+[76/503] OK GIE.Columns.Test (5.25s) 2026-12-25T19:58:05+00:00
+[77/503] OK GIE.Vectors.Selected (2.31s) 2026-12-25T19:58:05+00:00
+[78/503] OK GIE.Records.Pack (0.75s) 2026-12-25T19:58:05+00:00
+[79/503] OK GIE.Records.Totals (0.72s) 2026-12-25T19:58:06+00:00
+[80/503] OK GIE.Closure.Count (0.36s) 2026-12-25T19:58:06+00:00
+[81/503] OK GIE.Vectors.Advance (2.72s) 2026-12-25T19:58:08+00:00
+[82/503] OK GIE.Columns.Prime (3.24s) 2026-12-25T19:58:08+00:00
+[83/503] OK GIE.Backend.Second (2.12s) 2026-12-25T19:58:08+00:00
+[84/503] OK GIE.Columns.Shift (0.91s) 2026-12-25T19:58:09+00:00
+[85/503] OK GIE.Records.Encode (0.80s) 2026-12-25T19:58:09+00:00
+[86/503] OK GIE.Closure.Iteration (0.42s) 2026-12-25T19:58:09+00:00
+[87/503] OK GIE.Vectors.Iterate (2.05s) 2026-12-25T19:58:10+00:00
+[88/503] OK GIE.Columns.Indices (0.76s) 2026-12-25T19:58:10+00:00
+[89/503] OK GIE.Records.Recode (0.71s) 2026-12-25T19:58:10+00:00
+[90/503] OK GIE.Closure.Refine (0.39s) 2026-12-25T19:58:10+00:00
+[91/503] OK GIE.Closure.Stable (0.39s) 2026-12-25T19:58:11+00:00
+[92/503] OK GIE.Columns.Units (1.31s) 2026-12-25T19:58:11+00:00
+[93/503] OK GIE.Occurrences.Rank (0.40s) 2026-12-25T19:58:11+00:00
+[94/503] OK GIE.Arrays.Basic (0.83s) 2026-12-25T19:58:12+00:00
+[95/503] OK GIE.Vectors.Program (2.11s) 2026-12-25T19:58:12+00:00
+[96/503] OK GIE.Labels.Rows (0.43s) 2026-12-25T19:58:12+00:00
+[97/503] OK GIE.Closure.Equivariance (0.36s) 2026-12-25T19:58:12+00:00
+[98/503] OK GIE.Occurrences.Lifts (0.47s) 2026-12-25T19:58:13+00:00
+[99/503] OK GIE.Arrays.Predicates (0.80s) 2026-12-25T19:58:13+00:00
+[100/503] OK GIE.Model.Graphs (0.40s) 2026-12-25T19:58:13+00:00
+[101/503] OK GIE.Labels.Weights (0.43s) 2026-12-25T19:58:13+00:00
+[102/503] OK GIE.Closure.Histogram (0.37s) 2026-12-25T19:58:13+00:00
+[103/503] OK GIE.Columns.Packet (2.06s) 2026-12-25T19:58:14+00:00
+[104/503] OK GIE.Arrays.Grid (0.82s) 2026-12-25T19:58:14+00:00
+[105/503] OK GIE.Occurrences.Kernel (0.76s) 2026-12-25T19:58:14+00:00
+[106/503] OK GIE.Labels.Reply (0.44s) 2026-12-25T19:58:14+00:00
+[107/503] OK GIE.Closure.Graphs (0.44s) 2026-12-25T19:58:15+00:00
+[108/503] OK GIE.Candidates.Base (0.86s) 2026-12-25T19:58:16+00:00
+[109/503] OK GIE.Columns.Two (2.25s) 2026-12-25T19:58:16+00:00
+[110/503] OK GIE.Columns.Four (2.21s) 2026-12-25T19:58:16+00:00
+[111/503] OK GIE.Arrays.Index (0.79s) 2026-12-25T19:58:17+00:00
+[112/503] OK GIE.Occurrences.Numbered (0.85s) 2026-12-25T19:58:17+00:00
+[113/503] OK GIE.Labels.Input (0.72s) 2026-12-25T19:58:17+00:00
+[114/503] OK GIE.Closure.Formula (0.85s) 2026-12-25T19:58:18+00:00
+[115/503] OK GIE.Occurrences.Split (0.80s) 2026-12-25T19:58:18+00:00
+[116/503] OK GIE.Labels.Enumeration (0.47s) 2026-12-25T19:58:18+00:00
+[117/503] OK GIE.Subsets.Input (2.15s) 2026-12-25T19:58:18+00:00
+[118/503] OK GIE.Labels.Compare (0.70s) 2026-12-25T19:58:19+00:00
+[119/503] OK GIE.Closure.Update (0.88s) 2026-12-25T19:58:19+00:00
+[120/503] OK GIE.Occurrences.Lookup (0.90s) 2026-12-25T19:58:20+00:00
+[121/503] OK GIE.Records.Binary (2.15s) 2026-12-25T19:58:20+00:00
+[122/503] OK GIE.Labels.Program (0.87s) 2026-12-25T19:58:21+00:00
+[123/503] OK GIE.Subsets.Live (2.10s) 2026-12-25T19:58:21+00:00
+[124/503] OK GIE.Occurrences.Swaps (0.91s) 2026-12-25T19:58:22+00:00
+[125/503] OK GIE.Nested.Letters (2.06s) 2026-12-25T19:58:22+00:00
+[126/503] OK GIE.Arrays.Packing (0.84s) 2026-12-25T19:58:23+00:00
+[127/503] OK GIE.Subsets.Build (2.10s) 2026-12-25T19:58:23+00:00
+[128/503] OK GIE.Nested.Induced (2.26s) 2026-12-25T19:58:25+00:00
+[129/503] OK GIE.Tuples.Positions (2.15s) 2026-12-25T19:58:25+00:00
+[130/503] OK GIE.Subsets.Run (2.17s) 2026-12-25T19:58:25+00:00
+[131/503] OK GIE.Nested.Compare (2.14s) 2026-12-25T19:58:27+00:00
+[132/503] OK GIE.Tuples.Records (2.18s) 2026-12-25T19:58:27+00:00
+[133/503] OK GIE.Records.Coset (2.17s) 2026-12-25T19:58:27+00:00
+[134/503] OK GIE.Nested.Request (2.25s) 2026-12-25T19:58:29+00:00
+[135/503] OK GIE.Subsets.State (2.17s) 2026-12-25T19:58:29+00:00
+[136/503] OK GIE.Records.Translate (2.16s) 2026-12-25T19:58:29+00:00
+[137/503] OK GIE.Actions.Product (0.85s) 2026-12-25T19:58:30+00:00
+[138/503] OK GIE.Nested.Read (1.99s) 2026-12-25T19:58:31+00:00
+[139/503] OK GIE.Candidates.Read (2.00s) 2026-12-25T19:58:31+00:00
+[140/503] OK GIE.Machine.Reserve (0.98s) 2026-12-25T19:58:31+00:00
+[141/503] OK GIE.Machine.Relocate (0.81s) 2026-12-25T19:58:32+00:00
+[142/503] OK GIE.Actions.Encode (2.00s) 2026-12-25T19:58:33+00:00
+[143/503] OK GIE.Tuples.Encode (2.09s) 2026-12-25T19:58:33+00:00
+[144/503] OK GIE.Backend.Strings (2.05s) 2026-12-25T19:58:34+00:00
+[145/503] OK GIE.Machine.Init (0.84s) 2026-12-25T19:58:35+00:00
+[146/503] OK GIE.Actions.Action (2.11s) 2026-12-25T19:58:35+00:00
+[147/503] OK GIE.Lift.Batch (2.19s) 2026-12-25T19:58:35+00:00
+[148/503] OK GIE.Machine.Scale (0.41s) 2026-12-25T19:58:35+00:00
+[149/503] OK GIE.Pasting.Incidence (2.11s) 2026-12-25T19:58:37+00:00
+[150/503] OK GIE.Lift.Refinement (2.16s) 2026-12-25T19:58:37+00:00
+[151/503] OK GIE.Actions.Projection (2.98s) 2026-12-25T19:58:38+00:00
+[152/503] OK GIE.Boundary.Frame (1.96s) 2026-12-25T19:58:39+00:00
+[153/503] OK GIE.Lift.Words (1.99s) 2026-12-25T19:58:39+00:00
+[154/503] OK GIE.Lift.Stamp (2.06s) 2026-12-25T19:58:40+00:00
+[155/503] OK GIE.Pasting.Entry (2.09s) 2026-12-25T19:58:41+00:00
+[156/503] OK GIE.Lift.Request (2.04s) 2026-12-25T19:58:41+00:00
+[157/503] OK GIE.Lift.Signature (2.16s) 2026-12-25T19:58:43+00:00
+[158/503] OK GIE.Pasting.Write (2.01s) 2026-12-25T19:58:43+00:00
+[159/503] OK GIE.Lift.Output (2.08s) 2026-12-25T19:58:44+00:00
+[160/503] OK GIE.Lift.Move (2.07s) 2026-12-25T19:58:45+00:00
+[161/503] OK GIE.Boundary.Restriction (2.02s) 2026-12-25T19:58:45+00:00
+[162/503] OK GIE.Lift.Routine (2.04s) 2026-12-25T19:58:46+00:00
+[163/503] OK GIE.Lift.Sequence (2.05s) 2026-12-25T19:58:47+00:00
+[164/503] OK GIE.Pasting.Paid (2.04s) 2026-12-25T19:58:47+00:00
+[165/503] OK GIE.Lift.Stage (2.06s) 2026-12-25T19:58:48+00:00
+[166/503] OK GIE.Boundary.Projection (2.06s) 2026-12-25T19:58:49+00:00
+[167/503] OK GIE.Labels.Forward (0.43s) 2026-12-25T19:58:49+00:00
+[168/503] OK GIE.Pasting.Box (2.08s) 2026-12-25T19:58:49+00:00
+[169/503] OK GIE.Lift.Cells (2.11s) 2026-12-25T19:58:50+00:00
+[170/503] OK GIE.Labels.Expansion (0.86s) 2026-12-25T19:58:50+00:00
+[171/503] OK GIE.Graphs.Threshold (0.42s) 2026-12-25T19:58:51+00:00
+[172/503] OK GIE.Labels.Boundary (0.85s) 2026-12-25T19:58:51+00:00
+[173/503] OK GIE.Pasting.Data (2.00s) 2026-12-25T19:58:51+00:00
+[174/503] OK GIE.Graphs.Padding (0.42s) 2026-12-25T19:58:52+00:00
+[175/503] OK GIE.Lift.Matrix (2.05s) 2026-12-25T19:58:52+00:00
+[176/503] OK GIE.Labels.Port (2.06s) 2026-12-25T19:58:54+00:00
+[177/503] OK GIE.Lift.Run (2.60s) 2026-12-25T19:58:54+00:00
+[178/503] OK GIE.Pasting.Matrix (3.68s) 2026-12-25T19:58:55+00:00
+[179/503] OK GIE.Integration.Services (2.22s) 2026-12-25T19:58:56+00:00
+[180/503] OK GIE.Boundary.Read (1.99s) 2026-12-25T19:58:56+00:00
+[181/503] OK GIE.Pasting.Link (2.10s) 2026-12-25T19:58:57+00:00
+[182/503] OK GIE.Boundary.Project (2.04s) 2026-12-25T19:58:58+00:00
+[183/503] OK GIE.Subsets.Program (2.45s) 2026-12-25T19:58:59+00:00
+[184/503] OK GIE.Pasting.Trial (2.06s) 2026-12-25T19:58:59+00:00
+[185/503] OK GIE.Integration.Coprime (1.96s) 2026-12-25T19:59:00+00:00
+[186/503] OK GIE.Boundary.Merge (2.01s) 2026-12-25T19:59:00+00:00
+[187/503] OK GIE.Pasting.Constraints (2.07s) 2026-12-25T19:59:01+00:00
+[188/503] OK GIE.Integration.Subsets (1.86s) 2026-12-25T19:59:02+00:00
+[189/503] OK GIE.Pieces.Piece (1.89s) 2026-12-25T19:59:02+00:00
+[190/503] OK GIE.Lists.Index (2.01s) 2026-12-25T19:59:03+00:00
+[191/503] OK GIE.Pieces.Cut (1.96s) 2026-12-25T19:59:04+00:00
+[192/503] OK GIE.Lists.Matching (1.96s) 2026-12-25T19:59:05+00:00
+[193/503] OK GIE.Pasting.Play (3.92s) 2026-12-25T19:59:06+00:00
+[194/503] OK GIE.Pieces.Transport (1.95s) 2026-12-25T19:59:06+00:00
+[195/503] OK GIE.Machine.Arrays (0.77s) 2026-12-25T19:59:07+00:00
+[196/503] OK GIE.Lists.Read (2.05s) 2026-12-25T19:59:07+00:00
+[197/503] OK GIE.Arrays.Paths (0.85s) 2026-12-25T19:59:08+00:00
+[198/503] OK GIE.Pieces.Patch (2.05s) 2026-12-25T19:59:08+00:00
+[199/503] OK GIE.Arrays.Choose (0.79s) 2026-12-25T19:59:09+00:00
+[200/503] OK GIE.Flow.Tight (0.39s) 2026-12-25T19:59:09+00:00
+[201/503] OK GIE.Lists.Job (1.97s) 2026-12-25T19:59:09+00:00
+[202/503] OK GIE.Flow.Spread (0.37s) 2026-12-25T19:59:09+00:00
+[203/503] OK GIE.Flow.Obstacle (0.40s) 2026-12-25T19:59:10+00:00
+[204/503] OK GIE.Flow.Loss (0.36s) 2026-12-25T19:59:10+00:00
+[205/503] OK GIE.Pieces.Paste (1.97s) 2026-12-25T19:59:10+00:00
+[206/503] OK GIE.Lists.Run (2.02s) 2026-12-25T19:59:11+00:00
+[207/503] OK GIE.Flow.Matching (0.36s) 2026-12-25T19:59:12+00:00
+[208/503] OK GIE.Flow.Band (0.36s) 2026-12-25T19:59:12+00:00
+[209/503] OK GIE.Nested.Lookup (1.98s) 2026-12-25T19:59:12+00:00
+[210/503] OK GIE.Pieces.Fibers (2.01s) 2026-12-25T19:59:12+00:00
+[211/503] OK GIE.Flow.Transfer (0.39s) 2026-12-25T19:59:13+00:00
+[212/503] OK GIE.Flow.Paths (0.39s) 2026-12-25T19:59:13+00:00
+[213/503] OK GIE.Closure.Compute (0.81s) 2026-12-25T19:59:14+00:00
+[214/503] OK GIE.Packing.Assembly (0.39s) 2026-12-25T19:59:14+00:00
+[215/503] OK GIE.Nested.Visible (2.02s) 2026-12-25T19:59:14+00:00
+[216/503] OK GIE.Pieces.Label (2.05s) 2026-12-25T19:59:14+00:00
+[217/503] OK GIE.Packing.Classes (0.38s) 2026-12-25T19:59:14+00:00
+[218/503] OK GIE.Packing.Stem (0.40s) 2026-12-25T19:59:15+00:00
+[219/503] OK GIE.Packing.Branch (0.41s) 2026-12-25T19:59:15+00:00
+[220/503] OK GIE.Packing.Split (0.41s) 2026-12-25T19:59:16+00:00
+[221/503] OK GIE.Packing.Forest (0.40s) 2026-12-25T19:59:16+00:00
+[222/503] OK GIE.Nested.Second (2.02s) 2026-12-25T19:59:16+00:00
+[223/503] OK GIE.Pieces.Reindex (2.03s) 2026-12-25T19:59:16+00:00
+[224/503] OK GIE.Packing.Clique (0.38s) 2026-12-25T19:59:17+00:00
+[225/503] OK GIE.Nested.Program (2.05s) 2026-12-25T19:59:18+00:00
+[226/503] OK GIE.Pieces.Directory (2.05s) 2026-12-25T19:59:18+00:00
+[227/503] OK GIE.Integration.Expansion (2.09s) 2026-12-25T19:59:19+00:00
+[228/503] OK GIE.Density.Edges (0.41s) 2026-12-25T19:59:19+00:00
+[229/503] OK GIE.Density.Deletion (0.43s) 2026-12-25T19:59:19+00:00
+[230/503] OK GIE.Density.Arithmetic (0.52s) 2026-12-25T19:59:20+00:00
+[231/503] OK GIE.Tuples.Program (2.05s) 2026-12-25T19:59:20+00:00
+[232/503] OK GIE.Model.Encoding (0.45s) 2026-12-25T19:59:20+00:00
+[233/503] OK GIE.Pieces.Query (2.01s) 2026-12-25T19:59:20+00:00
+[234/503] OK GIE.Density.Cohesion (0.48s) 2026-12-25T19:59:21+00:00
+[235/503] OK GIE.Model.Answers (0.44s) 2026-12-25T19:59:21+00:00
+[236/503] OK GIE.Density.Linkage (0.42s) 2026-12-25T19:59:22+00:00
+[237/503] OK GIE.Tuples.Coset (2.06s) 2026-12-25T19:59:22+00:00
+[238/503] OK GIE.Pieces.Trials (1.99s) 2026-12-25T19:59:22+00:00
+[239/503] OK GIE.Hypergraph.Edges (2.01s) 2026-12-25T19:59:24+00:00
+[240/503] OK GIE.Density.Fork (0.49s) 2026-12-25T19:59:24+00:00
+[241/503] OK GIE.Pieces.Known (1.99s) 2026-12-25T19:59:24+00:00
+[242/503] OK GIE.Tuples.Translate (2.03s) 2026-12-25T19:59:24+00:00
+[243/503] OK GIE.Density.Bags (0.44s) 2026-12-25T19:59:25+00:00
+[244/503] OK GIE.Density.Merge (0.42s) 2026-12-25T19:59:25+00:00
+[245/503] OK GIE.Density.Cost (0.46s) 2026-12-25T19:59:26+00:00
+[246/503] OK GIE.Density.Reduced (0.49s) 2026-12-25T19:59:26+00:00
+[247/503] OK GIE.Pieces.Child (1.92s) 2026-12-25T19:59:26+00:00
+[248/503] OK GIE.Descent.Totals (2.00s) 2026-12-25T19:59:26+00:00
+[249/503] OK GIE.Machine.Pair (0.71s) 2026-12-25T19:59:27+00:00
+[250/503] OK GIE.Density.Thick (0.48s) 2026-12-25T19:59:27+00:00
+[251/503] OK GIE.Backend.Identity (0.74s) 2026-12-25T19:59:28+00:00
+[252/503] OK GIE.Pieces.Names (1.97s) 2026-12-25T19:59:28+00:00
+[253/503] OK GIE.Routes.Charges (0.43s) 2026-12-25T19:59:28+00:00
+[254/503] OK GIE.Descent.Parents (2.07s) 2026-12-25T19:59:29+00:00
+[255/503] OK GIE.Routes.Line (0.41s) 2026-12-25T19:59:29+00:00
+[256/503] OK GIE.Descent.Stamp (2.16s) 2026-12-25T19:59:31+00:00
+[257/503] OK GIE.Descent.Indices (2.14s) 2026-12-25T19:59:31+00:00
+[258/503] OK GIE.Routes.Family (0.42s) 2026-12-25T19:59:31+00:00
+[259/503] OK GIE.Routes.Occupied (0.39s) 2026-12-25T19:59:32+00:00
+[260/503] OK GIE.Pieces.Select (3.36s) 2026-12-25T19:59:32+00:00
+[261/503] OK GIE.Routes.FreeEnd (0.41s) 2026-12-25T19:59:32+00:00
+[262/503] OK GIE.Packing.Partition (0.40s) 2026-12-25T19:59:32+00:00
+[263/503] OK GIE.Routes.Redirect (0.42s) 2026-12-25T19:59:33+00:00
+[264/503] OK GIE.Descent.Local (2.12s) 2026-12-25T19:59:33+00:00
+[265/503] OK GIE.Packing.Domain (0.38s) 2026-12-25T19:59:33+00:00
+[266/503] OK GIE.Routes.Clean (0.44s) 2026-12-25T19:59:34+00:00
+[267/503] OK GIE.Pieces.Inputs (2.00s) 2026-12-25T19:59:34+00:00
+[268/503] OK GIE.Packing.Boundary (0.40s) 2026-12-25T19:59:34+00:00
+[269/503] OK GIE.Routes.Initial (0.42s) 2026-12-25T19:59:34+00:00
+[270/503] OK GIE.Packing.Stable (0.37s) 2026-12-25T19:59:35+00:00
+[271/503] OK GIE.Packing.Chain (0.38s) 2026-12-25T19:59:35+00:00
+[272/503] OK GIE.Descent.Code (2.18s) 2026-12-25T19:59:35+00:00
+[273/503] OK GIE.Routes.Select (0.51s) 2026-12-25T19:59:36+00:00
+[274/503] OK GIE.Saturation.Rank (2.08s) 2026-12-25T19:59:36+00:00
+[275/503] OK GIE.Packing.Integrity (0.39s) 2026-12-25T19:59:36+00:00
+[276/503] OK GIE.Scalars.Levels (0.55s) 2026-12-25T19:59:37+00:00
+[277/503] OK GIE.Routes.Tubes (0.42s) 2026-12-25T19:59:37+00:00
+[278/503] OK GIE.Descent.Packets (2.02s) 2026-12-25T19:59:37+00:00
+[279/503] OK GIE.Scalars.Difference (0.49s) 2026-12-25T19:59:38+00:00
+[280/503] OK GIE.Saturation.Stable (2.05s) 2026-12-25T19:59:38+00:00
+[281/503] OK GIE.Routes.Middle (0.43s) 2026-12-25T19:59:38+00:00
+[282/503] OK GIE.Scalars.Orbit (0.58s) 2026-12-25T19:59:39+00:00
+[283/503] OK GIE.Routes.Subdivision (0.41s) 2026-12-25T19:59:39+00:00
+[284/503] OK GIE.Positions.Numbers (0.38s) 2026-12-25T19:59:39+00:00
+[285/503] OK GIE.Descent.Step (2.06s) 2026-12-25T19:59:39+00:00
+[286/503] OK GIE.Saturation.Algebra (2.09s) 2026-12-25T19:59:40+00:00
+[287/503] OK GIE.Descent.Lookup (2.06s) 2026-12-25T19:59:41+00:00
+[288/503] OK GIE.Positions.Index (2.23s) 2026-12-25T19:59:42+00:00
+[289/503] OK GIE.Saturation.Invariant (2.05s) 2026-12-25T19:59:42+00:00
+[290/503] OK GIE.Descent.Visible (2.13s) 2026-12-25T19:59:44+00:00
+[291/503] OK Equivalence.Coverage (2.11s) 2026-12-25T19:59:44+00:00
+[292/503] OK GIE.Saturation.Class (2.12s) 2026-12-25T19:59:44+00:00
+[293/503] OK GIE.Scalars.Eigen (0.54s) 2026-12-25T19:59:44+00:00
+[294/503] OK GIE.Descent.PacketRead (2.04s) 2026-12-25T19:59:46+00:00
+[295/503] OK GIE.Saturation.Palette (1.98s) 2026-12-25T19:59:46+00:00
+[296/503] OK GIE.Positions.Plain (2.37s) 2026-12-25T19:59:47+00:00
+[297/503] OK GIE.Descent.Program (2.10s) 2026-12-25T19:59:48+00:00
+[298/503] OK GIE.Saturation.Access (2.02s) 2026-12-25T19:59:48+00:00
+[299/503] OK GIE.Descent.Refine (2.00s) 2026-12-25T19:59:50+00:00
+[300/503] OK GIE.Saturation.Update (1.97s) 2026-12-25T19:59:50+00:00
+[301/503] OK GIE.Descent.State (2.04s) 2026-12-25T19:59:52+00:00
+[302/503] OK GIE.Saturation.Compute (2.16s) 2026-12-25T19:59:52+00:00
+[303/503] OK GIE.Layers.Choose (2.02s) 2026-12-25T19:59:54+00:00
+[304/503] OK GIE.Cores.Growth (1.99s) 2026-12-25T19:59:54+00:00
+[305/503] OK GIE.Layers.Read (2.02s) 2026-12-25T19:59:56+00:00
+[306/503] OK GIE.Cores.Transfer (1.96s) 2026-12-25T19:59:56+00:00
+[307/503] OK GIE.Layers.Retract (2.21s) 2026-12-25T19:59:58+00:00
+[308/503] OK GIE.Cores.Compute (2.02s) 2026-12-25T19:59:58+00:00
+[309/503] OK GIE.Layers.Bridge (1.97s) 2026-12-25T20:00:00+00:00
+[310/503] OK GIE.Cores.Scenes (2.01s) 2026-12-25T20:00:00+00:00
+[311/503] OK GIE.Layers.Points (2.06s) 2026-12-25T20:00:02+00:00
+[312/503] OK GIE.Cores.Cover (2.02s) 2026-12-25T20:00:02+00:00
+[313/503] OK GIE.Cores.Launch (2.00s) 2026-12-25T20:00:04+00:00
+[314/503] OK GIE.Positions.Direction (18.86s) 2026-12-25T20:00:05+00:00
+[315/503] OK GIE.Layers.Change (3.54s) 2026-12-25T20:00:06+00:00
+[316/503] OK GIE.Positions.Characters (0.62s) 2026-12-25T20:00:06+00:00
+[317/503] OK GIE.Cores.Compare (1.91s) 2026-12-25T20:00:06+00:00
+[318/503] OK GIE.Drawing.Trace (0.45s) 2026-12-25T20:00:06+00:00
+[319/503] OK GIE.Layers.Write (2.07s) 2026-12-25T20:00:08+00:00
+[320/503] OK GIE.Cores.Program (2.01s) 2026-12-25T20:00:08+00:00
+[321/503] OK Equivalence.Roots (2.41s) 2026-12-25T20:00:09+00:00
+[322/503] OK GIE.Scalars.Indices (0.62s) 2026-12-25T20:00:10+00:00
+[323/503] OK GIE.Layers.Duplicate (2.05s) 2026-12-25T20:00:10+00:00
+[324/503] OK GIE.Trees.Layer (2.03s) 2026-12-25T20:00:10+00:00
+[325/503] OK GIE.Orbits.Orbit (2.14s) 2026-12-25T20:00:12+00:00
+[326/503] OK GIE.Trees.Tree (2.01s) 2026-12-25T20:00:12+00:00
+[327/503] OK GIE.Orbits.Read (1.94s) 2026-12-25T20:00:14+00:00
+[328/503] OK GIE.Trees.Drop (1.96s) 2026-12-25T20:00:14+00:00
+[329/503] OK GIE.Trees.Read (2.00s) 2026-12-25T20:00:16+00:00
+[330/503] OK GIE.Positions.Select (6.67s) 2026-12-25T20:00:16+00:00
+[331/503] OK GIE.Trees.Build (1.95s) 2026-12-25T20:00:18+00:00
+[332/503] OK GIE.Structure.Boundary (1.91s) 2026-12-25T20:00:18+00:00
+[333/503] OK GIE.Trees.Pass (1.87s) 2026-12-25T20:00:20+00:00
+[334/503] OK GIE.Seeds.Setup (1.90s) 2026-12-25T20:00:20+00:00
+[335/503] OK GIE.Orbits.Test (6.45s) 2026-12-25T20:00:20+00:00
+[336/503] OK GIE.Trees.Choice (2.04s) 2026-12-25T20:00:22+00:00
+[337/503] OK GIE.Seeds.Blocks (2.02s) 2026-12-25T20:00:22+00:00
+[338/503] OK GIE.Orbits.Select (2.06s) 2026-12-25T20:00:22+00:00
+[339/503] OK GIE.Seeds.Cells (1.96s) 2026-12-25T20:00:24+00:00
+[340/503] OK GIE.Trees.Find (1.96s) 2026-12-25T20:00:24+00:00
+[341/503] OK GIE.Seeds.Walk (2.04s) 2026-12-25T20:00:24+00:00
+[342/503] OK GIE.Tables.State (1.94s) 2026-12-25T20:00:26+00:00
+[343/503] OK GIE.Seeds.Region (1.97s) 2026-12-25T20:00:26+00:00
+[344/503] OK GIE.Orbits.Pairs (2.11s) 2026-12-25T20:00:26+00:00
+[345/503] OK GIE.Tables.Base (1.95s) 2026-12-25T20:00:28+00:00
+[346/503] OK GIE.Seeds.Maximal (1.92s) 2026-12-25T20:00:28+00:00
+[347/503] OK GIE.Seeds.Leg (2.05s) 2026-12-25T20:00:28+00:00
+[348/503] OK GIE.Tables.Trace (1.93s) 2026-12-25T20:00:30+00:00
+[349/503] OK GIE.Positions.Elementary (2.00s) 2026-12-25T20:00:30+00:00
+[350/503] OK GIE.Drawing.Lift (0.45s) 2026-12-25T20:00:30+00:00
+[351/503] OK GIE.Orbits.PairTest (1.98s) 2026-12-25T20:00:30+00:00
+[352/503] OK GIE.Tables.Root (2.03s) 2026-12-25T20:00:32+00:00
+[353/503] OK Equivalence.Strings (2.40s) 2026-12-25T20:00:33+00:00
+[354/503] OK GIE.Simple.Coordinates (2.38s) 2026-12-25T20:00:33+00:00
+[355/503] OK GIE.Scalars.Sylow (0.59s) 2026-12-25T20:00:33+00:00
+[356/503] OK GIE.Tables.Access (2.06s) 2026-12-25T20:00:34+00:00
+[357/503] OK GIE.Positions.Tensor (0.58s) 2026-12-25T20:00:34+00:00
+[358/503] OK GIE.Positions.Packing (0.51s) 2026-12-25T20:00:34+00:00
+[359/503] OK GIE.Seeds.Roles (2.01s) 2026-12-25T20:00:35+00:00
+[360/503] OK GIE.Drawing.Bound (0.41s) 2026-12-25T20:00:35+00:00
+[361/503] OK GIE.Tables.Advance (2.02s) 2026-12-25T20:00:36+00:00
+[362/503] OK Equivalence.Positive (2.72s) 2026-12-25T20:00:38+00:00
+[363/503] OK GIE.Tables.Decide (2.03s) 2026-12-25T20:00:38+00:00
+[364/503] OK GIE.Positions.Combine (4.73s) 2026-12-25T20:00:39+00:00
+[365/503] OK GIE.Search.Colors (1.97s) 2026-12-25T20:00:40+00:00
+[366/503] OK GIE.Simple.Projection (2.12s) 2026-12-25T20:00:40+00:00
+[367/503] OK GIE.Scalars.Origin (0.88s) 2026-12-25T20:00:41+00:00
+[368/503] OK GIE.Seeds.Gates (2.06s) 2026-12-25T20:00:41+00:00
+[369/503] OK GIE.Search.Pins (1.99s) 2026-12-25T20:00:42+00:00
+[370/503] OK GIE.Positions.Budget (2.05s) 2026-12-25T20:00:43+00:00
+[371/503] OK GIE.Flow.Complete (0.36s) 2026-12-25T20:00:44+00:00
+[372/503] OK GIE.Search.Greedy (1.99s) 2026-12-25T20:00:44+00:00
+[373/503] OK GIE.Positions.Operator (4.01s) 2026-12-25T20:00:45+00:00
+[374/503] OK GIE.Search.Read (1.97s) 2026-12-25T20:00:46+00:00
+[375/503] OK Equivalence.Negative (2.39s) 2026-12-25T20:00:46+00:00
+[376/503] OK GIE.Simple.Letters (2.11s) 2026-12-25T20:00:47+00:00
+[377/503] OK GIE.Search.Ask (2.03s) 2026-12-25T20:00:48+00:00
+[378/503] OK GIE.Scalars.Image (0.89s) 2026-12-25T20:00:48+00:00
+[379/503] OK GIE.Seeds.Layers (2.05s) 2026-12-25T20:00:48+00:00
+[380/503] OK GIE.Search.Rows (1.97s) 2026-12-25T20:00:50+00:00
+[381/503] OK GIE.Positions.Bound (2.23s) 2026-12-25T20:00:50+00:00
+[382/503] OK GIE.Directions.Entries (2.27s) 2026-12-25T20:00:50+00:00
+[383/503] OK Equivalence.Adjoint (2.22s) 2026-12-25T20:00:52+00:00
+[384/503] OK GIE.Simple.Diagonals (2.10s) 2026-12-25T20:00:52+00:00
+[385/503] OK GIE.Seeds.Zone (2.14s) 2026-12-25T20:00:53+00:00
+[386/503] OK GIE.Model.Bound (0.42s) 2026-12-25T20:00:53+00:00
+[387/503] OK GIE.Drawing.Arms (0.47s) 2026-12-25T20:00:53+00:00
+[388/503] OK GIE.Search.Reply (1.99s) 2026-12-25T20:00:54+00:00
+[389/503] OK GIE.Positions.Row (3.09s) 2026-12-25T20:00:55+00:00
+[390/503] OK GIE.Directions.Corner (2.23s) 2026-12-25T20:00:56+00:00
+[391/503] OK GIE.Simple.Local (2.04s) 2026-12-25T20:00:57+00:00
+[392/503] OK GIE.Seeds.Fans (2.05s) 2026-12-25T20:00:58+00:00
+[393/503] OK GIE.Groups.Trials (2.02s) 2026-12-25T20:00:59+00:00
+[394/503] OK GIE.Directions.Slot (3.19s) 2026-12-25T20:01:01+00:00
+[395/503] OK GIE.Seeds.Reserve (0.51s) 2026-12-25T20:01:01+00:00
+[396/503] OK GIE.Simple.Orders (2.10s) 2026-12-25T20:01:01+00:00
+[397/503] OK GIE.Groups.Collect (2.09s) 2026-12-25T20:01:04+00:00
+[398/503] OK GIE.Seeds.Capacity (2.20s) 2026-12-25T20:01:04+00:00
+[399/503] OK GIE.Simple.Natural (2.23s) 2026-12-25T20:01:06+00:00
+[400/503] OK GIE.Directions.Component (4.00s) 2026-12-25T20:01:08+00:00
+[401/503] OK GIE.Simple.Elements (2.04s) 2026-12-25T20:01:08+00:00
+[402/503] OK GIE.Seeds.Hinge (2.09s) 2026-12-25T20:01:10+00:00
+[403/503] OK GIE.Groups.Chain (2.04s) 2026-12-25T20:01:10+00:00
+[404/503] OK GIE.Seeds.Requests (2.00s) 2026-12-25T20:01:12+00:00
+[405/503] OK GIE.Directions.Product (3.42s) 2026-12-25T20:01:13+00:00
+[406/503] OK GIE.Groups.Packet (1.93s) 2026-12-25T20:01:14+00:00
+[407/503] OK GIE.Factors.Input (2.10s) 2026-12-25T20:01:15+00:00
+[408/503] OK GIE.Directions.Read (2.19s) 2026-12-25T20:01:16+00:00
+[409/503] OK Equivalence.Split (22.29s) 2026-12-25T20:01:16+00:00
+[410/503] OK GIE.Descent.Iterate (2.00s) 2026-12-25T20:01:17+00:00
+[411/503] OK GIE.Seeds.Optimal (1.99s) 2026-12-25T20:01:18+00:00
+[412/503] OK Equivalence.Ree.Rows (2.30s) 2026-12-25T20:01:19+00:00
+[413/503] OK GIE.Groups.Cross (2.66s) 2026-12-25T20:01:20+00:00
+[414/503] OK GIE.Factors.Assembly (2.12s) 2026-12-25T20:01:20+00:00
+[415/503] OK Equivalence.Ree.Frame (2.21s) 2026-12-25T20:01:21+00:00
+[416/503] OK GIE.Directions.Move (2.31s) 2026-12-25T20:01:22+00:00
+[417/503] OK GIE.Descent.Storage (2.04s) 2026-12-25T20:01:22+00:00
+[418/503] OK Equivalence.Ree.Edges (2.55s) 2026-12-25T20:01:23+00:00
+[419/503] OK GIE.Seeds.Routing (2.00s) 2026-12-25T20:01:24+00:00
+[420/503] OK Equivalence.Ree.Words (2.12s) 2026-12-25T20:01:24+00:00
+[421/503] OK Equivalence.Ree.Mirror (2.14s) 2026-12-25T20:01:26+00:00
+[422/503] OK GIE.Integration.Records (1.96s) 2026-12-25T20:01:26+00:00
+[423/503] OK GIE.Hypergraph.Pairs (2.04s) 2026-12-25T20:01:26+00:00
+[424/503] OK Equivalence.Ree.SmallFrame (2.14s) 2026-12-25T20:01:28+00:00
+[425/503] OK GIE.Groups.Input (2.04s) 2026-12-25T20:01:28+00:00
+[426/503] OK GIE.Factors.Rule (2.28s) 2026-12-25T20:01:29+00:00
+[427/503] OK GIE.Counting.Uniform (0.40s) 2026-12-25T20:01:29+00:00
+[428/503] OK GIE.Directions.Deck (2.10s) 2026-12-25T20:01:30+00:00
+[429/503] OK Equivalence.Ree.SmallPins (2.09s) 2026-12-25T20:01:31+00:00
+[430/503] OK GIE.Descent.Transition (3.54s) 2026-12-25T20:01:32+00:00
+[431/503] OK Equivalence.Ree.SmallOperators (2.42s) 2026-12-25T20:01:32+00:00
+[432/503] OK Equivalence.Ree.LargeFrame (2.37s) 2026-12-25T20:01:33+00:00
+[433/503] OK GIE.Seeds.Drawing (2.08s) 2026-12-25T20:01:34+00:00
+[434/503] OK GIE.Hypergraph.Input (2.00s) 2026-12-25T20:01:34+00:00
+[435/503] OK GIE.Groups.Parse (2.05s) 2026-12-25T20:01:36+00:00
+[436/503] OK GIE.Factors.Small (2.14s) 2026-12-25T20:01:36+00:00
+[437/503] OK GIE.Factors.Cutoff (2.00s) 2026-12-25T20:01:36+00:00
+[438/503] OK GIE.Directions.Visit (2.08s) 2026-12-25T20:01:38+00:00
+[439/503] OK GIE.Counting.Coordinates (0.34s) 2026-12-25T20:01:38+00:00
+[440/503] OK GIE.Directions.Planes (2.29s) 2026-12-25T20:01:38+00:00
+[441/503] OK GIE.Descent.Loop (2.44s) 2026-12-25T20:01:39+00:00
+[442/503] OK GIE.Affine.Factor (2.31s) 2026-12-25T20:01:40+00:00
+[443/503] OK Equivalence.Ree.LargePins (2.10s) 2026-12-25T20:01:41+00:00
+[444/503] OK Equivalence.Ree.SmallWeyl (2.71s) 2026-12-25T20:01:41+00:00
+[445/503] OK GIE.Seeds.Orbits (2.05s) 2026-12-25T20:01:43+00:00
+[446/503] OK GIE.Integration.Adaptive (2.05s) 2026-12-25T20:01:43+00:00
+[447/503] OK Equivalence.Ree.LargeOperators (3.37s) 2026-12-25T20:01:44+00:00
+[448/503] OK GIE.Hypergraph.Extraction (1.99s) 2026-12-25T20:01:45+00:00
+[449/503] OK GIE.Factors.Large (2.24s) 2026-12-25T20:01:45+00:00
+[450/503] OK GIE.Directions.Write (2.22s) 2026-12-25T20:01:46+00:00
+[451/503] OK GIE.Descent.Batch (2.02s) 2026-12-25T20:01:47+00:00
+[452/503] OK GIE.Affine.Translation (3.40s) 2026-12-25T20:01:49+00:00
+[453/503] OK Equivalence.Ree.SmallMatrices (3.27s) 2026-12-25T20:01:49+00:00
+[454/503] OK Equivalence.Ree.LargeWeyl (3.49s) 2026-12-25T20:01:50+00:00
+[455/503] OK GIE.Seeds.Triangles (2.01s) 2026-12-25T20:01:51+00:00
+[456/503] OK GIE.Seeds.Reject (2.08s) 2026-12-25T20:01:51+00:00
+[457/503] OK GIE.Hypergraph.Price (0.43s) 2026-12-25T20:01:52+00:00
+[458/503] OK GIE.Integration.Structure (2.02s) 2026-12-25T20:01:52+00:00
+[459/503] OK GIE.Hypergraph.Program (2.00s) 2026-12-25T20:01:53+00:00
+[460/503] OK GIE.Factors.Implementation (2.21s) 2026-12-25T20:01:54+00:00
+[461/503] OK GIE.Descent.Combine (2.48s) 2026-12-25T20:01:55+00:00
+[462/503] OK GIE.Affine.Input (2.45s) 2026-12-25T20:01:55+00:00
+[463/503] OK Equivalence.Ree.Generation (2.08s) 2026-12-25T20:01:57+00:00
+[464/503] OK Equivalence.Ree.LargeMatrices (2.50s) 2026-12-25T20:01:57+00:00
+[465/503] OK Equivalence.Ree.SmallUnipotent (4.89s) 2026-12-25T20:01:59+00:00
+[466/503] OK GIE.Seeds.Marginals (2.10s) 2026-12-25T20:01:59+00:00
+[467/503] OK Equivalence.Diagram (2.33s) 2026-12-25T20:02:00+00:00
+[468/503] OK GIE.Seeds.Collisions (2.02s) 2026-12-25T20:02:01+00:00
+[469/503] OK GIE.Labels.Complete (2.01s) 2026-12-25T20:02:01+00:00
+[470/503] OK GIE.Integration.Descent (1.97s) 2026-12-25T20:02:02+00:00
+[471/503] OK GIE.Hypergraph.Size (2.03s) 2026-12-25T20:02:03+00:00
+[472/503] OK GIE.Factors.Plan (1.98s) 2026-12-25T20:02:03+00:00
+[473/503] OK GIE.Affine.Images (2.38s) 2026-12-25T20:02:04+00:00
+[474/503] OK Equivalence.Ree.SmallGeneration (2.17s) 2026-12-25T20:02:05+00:00
+[475/503] OK Equivalence.Ree.LargeGeneration (2.21s) 2026-12-25T20:02:06+00:00
+[476/503] OK GIE.Model.Short (0.42s) 2026-12-25T20:02:06+00:00
+[477/503] OK Equivalence.Fields (2.29s) 2026-12-25T20:02:06+00:00
+[478/503] OK GIE.Seeds.Escape (2.03s) 2026-12-25T20:02:07+00:00
+[479/503] OK GIE.Backend.Explicit (0.46s) 2026-12-25T20:02:07+00:00
+[480/503] OK GIE.Integration.Strict (1.98s) 2026-12-25T20:02:08+00:00
+[481/503] OK GIE.Hypergraph.Incidence (1.96s) 2026-12-25T20:02:08+00:00
+[482/503] OK GIE.Affine.Plan (2.02s) 2026-12-25T20:02:09+00:00
+[483/503] OK Equivalence.Suzuki (2.13s) 2026-12-25T20:02:10+00:00
+[484/503] OK Equivalence.Twist (2.38s) 2026-12-25T20:02:10+00:00
+[485/503] OK Equivalence.Ree.Small (2.10s) 2026-12-25T20:02:12+00:00
+[486/503] OK Equivalence.Ree.Large (2.13s) 2026-12-25T20:02:12+00:00
+[487/503] OK Equivalence.Classical (2.31s) 2026-12-25T20:02:13+00:00
+[488/503] OK GIE.Model.Literal (0.42s) 2026-12-25T20:02:13+00:00
+[489/503] OK GIE.Structure.Seed (2.01s) 2026-12-25T20:02:14+00:00
+[490/503] OK GIE.Example.Book (0.45s) 2026-12-25T20:02:14+00:00
+[491/503] OK GIE.Integration.Sharp (1.81s) 2026-12-25T20:02:15+00:00
+[492/503] OK GIE.Backend.Cells (0.53s) 2026-12-25T20:02:15+00:00
+[493/503] OK GIE.Integration.Hypergraph (2.00s) 2026-12-25T20:02:15+00:00
+[494/503] OK GIE.Integration.Providers (2.01s) 2026-12-25T20:02:17+00:00
+[495/503] OK Equivalence.Families (2.05s) 2026-12-25T20:02:17+00:00
+[496/503] OK GIE.Integration.Main (2.02s) 2026-12-25T20:02:17+00:00
+[497/503] OK GIE.Example.Match (0.43s) 2026-12-25T20:02:17+00:00
+[498/503] OK Equivalence.Classification (5.21s) 2026-12-25T20:02:22+00:00
+[499/503] OK GIE.Integration.Classification (2.50s) 2026-12-25T20:02:25+00:00
+[500/503] OK GIE.Example.Ends (0.39s) 2026-12-25T20:02:25+00:00
+[501/503] OK GIE.Backend.FourPoints (0.47s) 2026-12-25T20:02:25+00:00
+[502/503] OK GIE.Integration.Explicit (1.94s) 2026-12-25T20:02:27+00:00
+structure GIE.CliqueSubdivision.{u_1} {V : Type u_1} (G : SimpleGraph V) (h : ℕ) : Type u_1
+number of parameters: 3
+fields:
+  GIE.CliqueSubdivision.branch : Fin h ↪ V
+  GIE.CliqueSubdivision.path : (e : GIE.Pair h) → G.Walk (self.branch (↑e).1) (self.branch (↑e).2)
+  GIE.CliqueSubdivision.simple : ∀ (e : GIE.Pair h), (self.path e).IsPath
+  GIE.CliqueSubdivision.ends : ∀ (e : GIE.Pair h) (i : Fin h),
+      self.branch i ∈ (self.path e).support → i = (↑e).1 ∨ i = (↑e).2
+  GIE.CliqueSubdivision.meet : ∀ (e f : GIE.Pair h),
+      e ≠ f → ∀ x ∈ (self.path e).support, x ∈ (self.path f).support → ∃ i, self.branch i = x
+constructor:
+  GIE.CliqueSubdivision.mk.{u_1} {V : Type u_1} {G : SimpleGraph V} {h : ℕ} (branch : Fin h ↪ V)
+    (path : (e : GIE.Pair h) → G.Walk (branch (↑e).1) (branch (↑e).2)) (simple : ∀ (e : GIE.Pair h), (path e).IsPath)
+    (ends : ∀ (e : GIE.Pair h) (i : Fin h), branch i ∈ (path e).support → i = (↑e).1 ∨ i = (↑e).2)
+    (meet : ∀ (e f : GIE.Pair h), e ≠ f → ∀ x ∈ (path e).support, x ∈ (path f).support → ∃ i, branch i = x) :
+    GIE.CliqueSubdivision G h
+def GIE.ExcludesCliqueSubdivision.{u_1} : {V : Type u_1} → SimpleGraph V → ℕ → Prop :=
+fun {V} G h => ¬Nonempty (GIE.CliqueSubdivision G h)
+def GIE.PairEncoding : {r s : ℕ} → SimpleGraph (Fin r) → SimpleGraph (Fin s) → GI.Bits → Prop :=
+fun {r s} G H w => ∃ a b, GI.Presents a G ∧ GI.Presents b H ∧ w = GIE.encodePair a b
+def GIE.encodePair : {r s : ℕ} → GI.Rows r → GI.Rows s → GI.Bits :=
+fun {r s} a b => GIE.pairCode.put (⟨r, a⟩, ⟨s, b⟩)
+def GIE.reply : (r s : ℕ) → GI.Codec (GIE.FullReply r s) :=
+fun r s => (GIE.bijection r s).option.pair ((GI.Codec.permutation r).list.pair (GI.Codec.permutation s).list)
+def GIE.Correct : {r s : ℕ} → SimpleGraph (Fin r) → SimpleGraph (Fin s) → Option (Fin r ≃ Fin s) → Prop :=
+fun {r s} G H x =>
+  match x with
+  | none => ¬Nonempty (G ≃g H)
+  | some e => ∀ (i j : Fin r), G.Adj i j ↔ H.Adj (e i) (e j)
+def GI.GeneratesAut : {n : ℕ} → SimpleGraph (Fin n) → List (Equiv.Perm (Fin n)) → Prop :=
+fun {n} G l =>
+  l.length ≤ (n + 1) ^ 2 ∧
+    ∀ (σ : Equiv.Perm (Fin n)), σ ∈ Subgroup.closure {g | g ∈ l} ↔ ∀ (i j : Fin n), G.Adj i j ↔ G.Adj (σ i) (σ j)
+def GIE.FullCorrect : {r s : ℕ} → SimpleGraph (Fin r) → SimpleGraph (Fin s) → GIE.FullReply r s → Prop :=
+fun {r s} G H z => GIE.Correct G H z.1 ∧ GI.GeneratesAut G z.2.1 ∧ GI.GeneratesAut H z.2.2
+def GIE.FullAnswers : {r s : ℕ} → GI.RAM.Program → SimpleGraph (Fin r) → SimpleGraph (Fin s) → GI.Bits → ℕ → Prop :=
+fun {r s} p G H input limit => ∃ z, GIE.FullCorrect G H z ∧ GI.RAM.RunsIn p input ((GIE.reply r s).put z) limit
+inductive GI.RAM.Program : Type
+number of parameters: 0
+constructors:
+GI.RAM.Program.skip : GI.RAM.Program
+GI.RAM.Program.op : GI.RAM.Op → GI.RAM.Program
+GI.RAM.Program.seq : GI.RAM.Program → GI.RAM.Program → GI.RAM.Program
+GI.RAM.Program.branch : GI.RAM.Test → GI.RAM.Program → GI.RAM.Program → GI.RAM.Program
+GI.RAM.Program.loop : GI.RAM.Test → GI.RAM.Program → GI.RAM.Program
+def GI.RAM.Op.cost : GI.RAM.State → GI.RAM.Op → ℕ :=
+fun s x =>
+  match x with
+  | GI.RAM.Op.push i b => 1
+  | GI.RAM.Op.pop i => 1
+  | GI.RAM.Op.load a dst => List.length (s.reg a) + 2
+  | GI.RAM.Op.store a src => List.length (s.reg a) + 2
+def GI.RAM.step : GI.RAM.Program → List GI.RAM.Program → GI.RAM.State → ℕ × GI.RAM.Config :=
+fun p k s =>
+  match p with
+  | GI.RAM.Program.skip => (1, { todo := k, state := s })
+  | GI.RAM.Program.op a => (GI.RAM.Op.cost s a, { todo := k, state := GI.RAM.Op.apply s a })
+  | p.seq q => (1, { todo := p :: q :: k, state := s })
+  | GI.RAM.Program.branch t y n => (1, { todo := (if GI.RAM.Test.eval s t = true then y else n) :: k, state := s })
+  | GI.RAM.Program.loop t b =>
+    (1, { todo := if GI.RAM.Test.eval s t = true then b :: GI.RAM.Program.loop t b :: k else k, state := s })
+def GI.RAM.run : ℕ → GI.RAM.Config → Option (ℕ × GI.RAM.State) :=
+fun x x_1 => Nat.brecOn (motive := fun x => GI.RAM.Config → Option (ℕ × GI.RAM.State)) x GI.RAM.run._f x_1
+def GI.RAM.RunsIn : GI.RAM.Program → GI.Bits → GI.Bits → ℕ → Prop :=
+fun p input output limit =>
+  ∃ c s,
+    GI.RAM.Halts { todo := [p], state := GI.RAM.State.initial input } c s ∧
+      s.reg 1 = output ∧ List.length input + c + List.length output ≤ limit
+def GI.LogSquaredBudget : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun a b n d => 2 ^ (a * Nat.clog 2 (d + 2) ^ 2) * (n + 2) ^ b
+def GIE.FullBound : GI.RAM.Program → ℕ → ℕ → Prop :=
+fun p a c =>
+  ∀ (n h r s : ℕ) (G : SimpleGraph (Fin r)) (H : SimpleGraph (Fin s)) (input : GI.Bits),
+    3 ≤ h →
+      r ≤ n →
+        s ≤ n →
+          GIE.ExcludesCliqueSubdivision G h →
+            GIE.ExcludesCliqueSubdivision H h →
+              GIE.PairEncoding G H input → GIE.FullAnswers p G H input (GI.LogSquaredBudget a c n h)
+def GIE.UniformExclusion : Prop :=
+∃ p a c, GIE.FullBound p a c
+def GIE.Literal : GI.RAM.Program → ℕ → ℕ → Prop :=
+fun p a c =>
+  ∀ (n h r s : ℕ) (G : SimpleGraph (Fin r)) (H : SimpleGraph (Fin s)) (u : Fin r → List (Fin r))
+    (v : Fin s → List (Fin s)),
+    3 ≤ h →
+      r ≤ n →
+        s ≤ n →
+          ¬Nonempty (GIE.CliqueSubdivision G h) →
+            ¬Nonempty (GIE.CliqueSubdivision H h) →
+              (∀ (i : Fin r), (u i).Nodup ∧ ∀ (j : Fin r), j ∈ u i ↔ G.Adj i j) →
+                (∀ (i : Fin s), (v i).Nodup ∧ ∀ (j : Fin s), j ∈ v i ↔ H.Adj i j) →
+                  have w := GIE.encodePair u v;
+                  have limit := 2 ^ (a * Nat.clog 2 (h + 2) ^ 2) * (n + 2) ^ c;
+                  ∃ k t z,
+                    GI.RAM.run limit
+                          { todo := [p], state := { reg := fun i => if i = 0 then w else [], mem := fun x => false } } =
+                        some (k, t) ∧
+                      List.length w + k + List.length (t.reg 1) ≤ limit ∧
+                        t.reg 1 = (GIE.reply r s).put z ∧
+                          (z.1 = none ↔ ¬Nonempty (G ≃g H)) ∧
+                            (∀ (e : Fin r ≃ Fin s), z.1 = some e → ∀ (i j : Fin r), G.Adj i j ↔ H.Adj (e i) (e j)) ∧
+                              z.2.1.length ≤ (r + 1) ^ 2 ∧
+                                (∀ (g : Equiv.Perm (Fin r)),
+                                    g ∈ Subgroup.closure {f | f ∈ z.2.1} ↔
+                                      ∀ (i j : Fin r), G.Adj i j ↔ G.Adj (g i) (g j)) ∧
+                                  z.2.2.length ≤ (s + 1) ^ 2 ∧
+                                    ∀ (g : Equiv.Perm (Fin s)),
+                                      g ∈ Subgroup.closure {f | f ∈ z.2.2} ↔
+                                        ∀ (i j : Fin s), H.Adj i j ↔ H.Adj (g i) (g j)
+GIE.literal_iff {p : GI.RAM.Program} {a c : ℕ} : GIE.FullBound p a c ↔ GIE.Literal p a c
+GIE.full_cosets {r s : ℕ} {G : SimpleGraph (Fin r)} {H : SimpleGraph (Fin s)} {z : GIE.FullReply r s}
+  (h : GIE.FullCorrect G H z) {f : Fin r ≃ Fin s} (hf : z.1 = some f) (g : Fin r ≃ Fin s) :
+  (GIE.Correct G H (some g) ↔ ∃ a ∈ Subgroup.closure {u | u ∈ z.2.1}, g = Equiv.trans a f) ∧
+    (GIE.Correct G H (some g) ↔ ∃ b ∈ Subgroup.closure {u | u ∈ z.2.2}, g = f.trans b)
+GIE.FullBound.short {p : GI.RAM.Program} {a c : ℕ} (b : GIE.FullBound p a c) (n h r s : ℕ) (G : SimpleGraph (Fin r))
+  (H : SimpleGraph (Fin s)) (input : GI.Bits) (hn : 2 ≤ n) (hh : 3 ≤ h) (hr : r ≤ n) (hs : s ≤ n)
+  (eg : GIE.ExcludesCliqueSubdivision G h) (eh : GIE.ExcludesCliqueSubdivision H h) (enc : GIE.PairEncoding G H input) :
+  GIE.FullAnswers p G H input (h ^ (9 * a * Nat.log 2 h) * n ^ (2 * c))
+GIE.FullBound.total {p : GI.RAM.Program} {a c r s : ℕ} {G : SimpleGraph (Fin r)} {H : SimpleGraph (Fin s)}
+  {input : GI.Bits} (hb : GIE.FullBound p a c) (hw : GIE.PairEncoding G H input) :
+  GIE.FullAnswers p G H input (GI.LogSquaredBudget a c (max r s) (max 3 (max r s + 1)))
+GIE.explicit_of_cfsg (classification : GI.CFSG) : ∃ p a b, GI.LogSquared.Explicit.Bound p a b ∧ GIE.Tests p a b
+def GIE.Labels.BoundarySolver : (ℕ → ℕ) → Prop :=
+fun F =>
+  ∃ p c,
+    ∀ (z : GIE.Labels.Instance),
+      ∃ out,
+        GIE.Labels.Correct z.left z.right out ∧
+          GI.RAM.RunsIn p z.input ((GI.Codec.fullReply z.b).put out) (F z.b * (z.size + 2) ^ c)
+def GIE.CoprimeBound : GI.RAM.Program → ℕ → ℕ → Prop :=
+fun p a b =>
+  ∀ (q : GIE.Vectors.Query),
+    ∃ r,
+      GI.FiniteAlgebra.Transport.answers r = {g | (q.N.action.act g) q.source = q.target} ∧
+        (∀ (z : GI.GeneratorCoset q.N.G), r = some z → z.generators.length ≤ q.s * q.s) ∧
+          GI.RAM.RunsIn p q.input (GI.RAM.First.Quartic.Inflation.Solvable.reply q.act r)
+            (GI.LogSquaredBudget a b (List.length q.input) q.d)
+def GIE.SubsetBound : GI.RAM.Program → ℕ → ℕ → Prop :=
+fun p a b =>
+  ∀ (q : GIE.Subsets.Request),
+    ∃ r,
+      GI.FiniteAlgebra.Transport.answers r = {g | GIE.Transport.move q.A.family (q.ρ g) = q.B.family} ∧
+        (∀ (z : GI.GeneratorCoset q.G), r = some z → z.generators.length ≤ q.v * q.v) ∧
+          GI.RAM.RunsIn p q.input (GI.RAM.First.Quartic.Inflation.Solvable.reply q.D.embedding r)
+            (GI.LogSquaredBudget a b (List.length q.input) q.t)
+def GIE.RecordBound.{u_1} : {ι : Type u_1} →
+  (v : ι → ℕ) → (ι → ℕ) → (ι → GI.Bits) → ((i : ι) → Set (Equiv.Perm (Fin (v i)))) → GI.RAM.Program → ℕ → ℕ → Prop :=
+fun {ι} v d x solutions p a b =>
+  ∀ (i : ι),
+    ∃ z,
+      GI.FiniteAlgebra.Transport.answers z = solutions i ∧
+        (∀ (r : GI.GeneratorCoset (Equiv.Perm (Fin (v i)))), z = some r → r.generators.length ≤ v i * v i) ∧
+          GI.RAM.RunsIn p (x i)
+            (GI.RAM.First.Quartic.Inflation.Solvable.reply (MonoidHom.id (GI.Faithful.Perm (v i))) z)
+            (GI.LogSquaredBudget a b (List.length (x i)) (d i))
+def GIE.ListBound : GI.RAM.Program → ℕ → ℕ → Prop :=
+fun p a c =>
+  ∀ (q : GIE.Labels.Instance),
+    ∃ z,
+      GI.FiniteAlgebra.Transport.answers z = {g | GIE.Labels.Matches q.left q.right g} ∧
+        (∀ (r : GI.GeneratorCoset (GIE.Maps q.b)), z = some r → r.generators.length ≤ q.b * q.b) ∧
+          GI.RAM.RunsIn p q.input (GIE.Candidate.record z) (GI.LogSquaredBudget a c (List.length q.input) q.b)
+def GIE.Trees.BoundaryBound : ℕ → ℕ → ℕ → Prop :=
+fun h b t =>
+  ∀ (n : ℕ) (C : GIE.Pieces.Cut n),
+    GIE.ExcludesCliqueSubdivision C.piece.graph h →
+      ∀ S ≤ C.piece.inside,
+        (∀ (x : Fin n), C.core x ↔ C.piece.inside x ∧ GIE.Closure.cl C.piece.inside (GIE.Cores.link C.piece) t S x) →
+          ∀ (j : Fin n), GIE.Closure.amount (C.rim j) ≤ b
+def GIE.Trees.SeedClass : ℕ → ℕ → Prop :=
+fun h t =>
+  ∀ (n : ℕ) (C : GIE.Pieces.Cut n),
+    GIE.ExcludesCliqueSubdivision C.piece.graph h →
+      (∃ x, C.rest x) →
+        GIE.Trees.Connected C →
+          ∀ (c : GIE.Saturation.Palette n), GIE.Saturation.Coherent C t c → ∃ x, GIE.Saturation.good C t c x
+def GIE.Structure.width : ℕ → ℕ :=
+fun h => 128 * h
+GIE.boundary_estimate : GIE.BoundaryEstimate GIE.Structure.width
+GIE.seed_estimate : GIE.SeedEstimate GIE.Structure.width
+def GIE.Hypergraph.BoundOn : (GIE.Hypergraph.Instance → GI.Bits) → GI.RAM.Program → ℕ → ℕ → Prop :=
+fun w p a b =>
+  ∀ (n m r s : ℕ),
+    r ≤ n →
+      s ≤ n →
+        ∀ (X : GIE.Hypergraph.Edges r) (Y : GIE.Hypergraph.Edges s),
+          List.length X ≤ m →
+            List.length Y ≤ m →
+              ∃ z,
+                GIE.Hypergraph.Correct X Y z ∧
+                  GI.RAM.RunsIn p (w ({ n := r, X := X }, { n := s, X := Y })) ((GIE.reply r s).put z)
+                    (GIE.Hypergraph.price a b n m)
+def GIE.Hypergraph.Bound : GI.RAM.Program → ℕ → ℕ → Prop :=
+GIE.Hypergraph.BoundOn GIE.Hypergraph.input
+def GIE.Hypergraph.MatrixBound : GI.RAM.Program → ℕ → ℕ → Prop :=
+GIE.Hypergraph.BoundOn GIE.Hypergraph.incidence
+def GIE.Hypergraph.Side.matrix : GIE.Hypergraph.Side → GI.Bits :=
+fun x => GI.Codec.nat.put x.n ++ GIE.Wire.records GI.RAM.QuarticProjection.Listed.mask x.X
+GIE.Hypergraph.row_bits {n : ℕ} (e : Finset (Fin n)) :
+  GI.RAM.QuarticProjection.Listed.mask e = List.ofFn fun j => decide (j ∈ e)
+def GIE.Hypergraph.Correct : {r s : ℕ} → GIE.Hypergraph.Edges r → GIE.Hypergraph.Edges s → GIE.FullReply r s → Prop :=
+fun {r s} X Y z =>
+  (∀ (f : Fin r ≃ Fin s), z.1 = some f → GIE.Hypergraph.Isomorphism X Y f) ∧
+    (z.1 = none ↔ ¬∃ f, GIE.Hypergraph.Isomorphism X Y f) ∧
+      GIE.Hypergraph.Generates X z.2.1 ∧ GIE.Hypergraph.Generates Y z.2.2
+def GIE.Hypergraph.Generates : {n : ℕ} → GIE.Hypergraph.Edges n → List (Equiv.Perm (Fin n)) → Prop :=
+fun {n} X l => l.length ≤ n * n ∧ ∀ (g : Equiv.Perm (Fin n)), g ∈ GI.listGroup l ↔ GIE.Hypergraph.Isomorphism X X g
+def GIE.Hypergraph.Isomorphism : {r s : ℕ} → GIE.Hypergraph.Edges r → GIE.Hypergraph.Edges s → Fin r ≃ Fin s → Prop :=
+fun {r s} X Y f => (List.map (fun e => Finset.map f.toEmbedding e) X).Perm Y
+def GIE.Hypergraph.price : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun a b n m => 2 ^ (a * Nat.clog 2 (n + 2) ^ 2) * (m + 1) ^ b
+def GI.CFSG : Prop :=
+∀ (T : Type) [inst : Group T] [Finite T] [IsSimpleGroup T],
+  (∃ p, Nat.Prime p ∧ Nonempty (T ≃* Multiplicative (ZMod p))) ∨
+    (∃ n, 5 ≤ n ∧ Nonempty (T ≃* ↥(alternatingGroup (Fin n)))) ∨
+      GI.Simple.ClassicalFamily T ∨
+        GI.Simple.SuzukiFamily T ∨
+          GI.Simple.SmallRee T ∨
+            GI.Simple.LargeRee T ∨
+              GI.Simple.SplitExceptional T ∨ GI.Simple.DiagramExceptional T ∨ ∃ i, Nonempty (T ≃* i.Group)
+GIE.exclusion_of_cfsg (classification : GI.CFSG) :
+  ∃ p a c,
+    ∀ (n h r s : ℕ) (G : SimpleGraph (Fin r)) (H : SimpleGraph (Fin s)) (input : GI.Bits),
+      3 ≤ h →
+        r ≤ n →
+          s ≤ n →
+            GIE.ExcludesCliqueSubdivision G h →
+              GIE.ExcludesCliqueSubdivision H h →
+                GIE.PairEncoding G H input → GIE.FullAnswers p G H input (GI.LogSquaredBudget a c n h)
+GIE.hypergraph_of_cfsg (classification : GI.CFSG) : ∃ p a b, GIE.Hypergraph.Bound p a b
+GIE.incidence_of_cfsg (classification : GI.CFSG) : ∃ p a b, GIE.Hypergraph.MatrixBound p a b
+GI.Equivalence.axiomMath : TauCeti.ClassificationStatement
+GI.Equivalence.classification : GI.CFSG
+GIE.exclusion : GIE.UniformExclusion
+GIE.exclusion_checked : ∃ p a c, GIE.FullBound p a c ∧ GIE.Literal p a c
+GIE.hypergraph : ∃ p a c, GIE.Hypergraph.Bound p a c
+GIE.incidence : ∃ p a c, GIE.Hypergraph.MatrixBound p a c
+Proof dependency GI.Equivalence.catalog -> CFSG.RankThree.PartOne.TCB.catalogBridgeFor_all
+Proof dependency GI.Equivalence.exceptional -> GI.Equivalence.split
+Proof dependency GI.Equivalence.exceptional -> GI.Equivalence.twisted
+Proof dependency GI.Equivalence.exceptional -> GI.Equivalence.suzuki
+Proof dependency GI.Equivalence.exceptional -> GI.Equivalence.Ree.small
+Proof dependency GI.Equivalence.exceptional -> GI.Equivalence.Ree.large
+Proof dependency GI.Equivalence.exceptional -> GI.Equivalence.Ree.tits
+Proof dependency GI.Equivalence.listed_of_catalog -> GI.Equivalence.classical
+Proof dependency GI.Equivalence.listed_of_catalog -> GI.Equivalence.exceptional
+Proof dependency GI.Equivalence.listed_of_catalog -> GI.Equivalence.sporadic
+Proof dependency GI.Equivalence.of_classification -> GI.Equivalence.catalog
+Proof dependency GI.Equivalence.of_classification -> GI.Equivalence.listed_of_catalog
+Proof dependency GI.Equivalence.axiomMath -> CFSG.Certified.classification_finite_simple_groups
+Proof dependency GI.Equivalence.classification -> GI.Equivalence.of_classification
+Proof dependency GI.Equivalence.classification -> GI.Equivalence.axiomMath
+Proof dependency GIE.exclusion_of_cfsg -> GIE.exclusion_of_estimates
+Proof dependency GIE.exclusion_of_cfsg -> GIE.boundary_estimate
+Proof dependency GIE.exclusion_of_cfsg -> GIE.seed_estimate
+Proof dependency GIE.exclusion -> GIE.exclusion_of_cfsg
+Proof dependency GIE.exclusion -> GI.Equivalence.classification
+Proof dependency GIE.exclusion_checked -> GIE.exclusion
+Proof dependency GIE.exclusion_checked -> GIE.literal_iff
+Proof dependency GIE.incidence_of_cfsg -> GIE.Hypergraph.export_program
+Proof dependency GIE.incidence_of_cfsg -> GIE.Hypergraph.readIncidence
+Proof dependency GIE.incidence_of_cfsg -> GIE.Hypergraph.incidence_paid
+Proof dependency GIE.incidence -> GIE.incidence_of_cfsg
+Proof dependency GIE.incidence -> GI.Equivalence.classification
+Proof dependency GIE.hypergraph -> GIE.hypergraph_of_cfsg
+Proof dependency GIE.hypergraph -> GI.Equivalence.classification
+GIE.exists_encoding depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.reordered depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.PairEncoding.orders depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.PairEncoding.unique depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.PairEncoding.length_ge depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.PairEncoding.length_le depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.no_suffix depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.fullAnswers_iff depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.fullAnswers_self depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.reply_unequal depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.exact_witness depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.full_cosets depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.ExcludesCliqueSubdivision.of_injective depends on axioms [propext, Quot.sound]
+GIE.ExcludesCliqueSubdivision.induce depends on axioms [propext, Quot.sound]
+GIE.at_actual_order depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.FullBound.total depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.FullBound.execution depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Backend.call_iff depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Backend.price depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Backend.wire_orientation depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Backend.FourPoints.denominator_strict depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Backend.FourPoints.kernel_all depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Backend.three_points depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.providers_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.explicit_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Threshold.boundary_budget depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.key_test depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.two_sided_test depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.Correct.full depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.differences depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.Correct.output_length depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.forward_move depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.forward_self depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.decode_witness depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.forward_cycle depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.distinct_orders depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.count_candidates depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.solve_correct depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.solve_empty depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.solve_small depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Wire.records_length depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Wire.partial_width depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Machine.iterate depends on axioms [propext, Quot.sound]
+GIE.Labels.Expansion.implementation depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Machine.factorial_price depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.factorial_service depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.factorial_solver depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.support_bound depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.detect depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.gram_iff depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.Covers.square depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.final_test depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.integral_project depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.integer_certificate depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.certificate_mod depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.large_prime depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.common_prime depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.characteristic_safe depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.compact_spans depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.compact_test depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.compact_size depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.safe_levels depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.advance depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.passes_move depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.Chart.mul depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.Round.exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.Round.dimension depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.pair_exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Fiber.place_exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Acting.coprime depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Space.dimension depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.chooseSieve depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Transport.transport_exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Slots.scalar_bound depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Slots.field_size depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Slots.Roots.classicalFamily depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Slots.simple_index depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Slots.projective_index depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Slots.slot_index depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Slots.slots depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.backends depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Machine.Routine.branch depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Machine.Routine.loop depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Machine.Routine.collect depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Machine.Routine.vector depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Acting.receive_correct depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Backend.Tables.array depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Cells.shift_answers depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Induced.exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Vectors.Simple.grid_exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Vectors.Simple.routine depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Vectors.stable_of_le depends on axioms [propext, Quot.sound]
+GIE.Vectors.nonzero_map depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Vectors.arrows_iff depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Vectors.candidate_span depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Vectors.Chosen.exists_live depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Vectors.Query.Screen.obtainRows depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Vectors.Query.Screen.drops depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Vectors.Query.invariant depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Vectors.Query.tests depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Backend.Tables.simultaneous depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Vectors.Query.Read.stage depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Vectors.Query.slot depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Vectors.Query.routine depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.coprime_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Columns.choose depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Columns.trimmed depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Columns.find_prime depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Columns.shift_entry depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Columns.pair_word depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Columns.pair_image depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Columns.write_query depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Columns.fourth_word depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Columns.tensor_image depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Machine.Routine.started depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.second_table depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Subsets.Read.start depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Subsets.Active.query depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Subsets.live_program depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Subsets.Request.bounded depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Subsets.routine depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.subsets_service depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.subsets_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Wire.Records.dedup depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Records.blocks_push depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Records.Weighted.same_graph depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Records.pack_equiv depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Records.support_word depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Records.Rows.correct depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Records.Rows.routine depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Records.Weighted.recode depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Nested.necessary depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Nested.compare depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Nested.Live.exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Nested.Active.second depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Nested.routine depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Records.Rows.Coset.exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Records.Rows.Coset.routine depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Tuples.injective depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Tuples.exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Tuples.Request.correct depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Tuples.Request.Coset.exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Tuples.Request.Coset.routine depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.records_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.tuples_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Fiber.stabilizer depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Fiber.witness depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Hypergraph.spec depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Hypergraph.correct depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Hypergraph.program depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Hypergraph.paid depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Hypergraph.convert depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.hypergraph_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Closure.stable depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Closure.least depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Closure.cl_mono depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Closure.idempotent depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Closure.equivariant depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Closure.histogram depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Closure.ordinary_counts depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Closure.execute depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Closure.ordinary_mask depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Closure.paired_mask depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Occurrences.cover_small depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Occurrences.Family.contained depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Occurrences.Family.complete depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Candidate.compress_eq depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Lift.Scene.signature_equal depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Lift.Batch.cover depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Lift.Expansion.complete depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Lift.Expansion.routine depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.expansion_service depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.closure_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Machine.Reserve.continuation depends on axioms [propext, Quot.sound]
+GIE.Machine.Reserve.charge depends on axioms [propext, Quot.sound]
+GIE.Machine.Routine.reserve depends on axioms [propext, Quot.sound]
+GIE.Backend.Tables.strings depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pasting.Entry.correct depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pasting.Box.routine depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pasting.Trial.sound depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pasting.Trial.complete depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pasting.Trial.short depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pasting.Trial.routine depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Boundary.agree depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Boundary.adjust depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Boundary.Shows.unique depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Boundary.Shows.mul depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Boundary.Shows.symm depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Boundary.Shows.one depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Boundary.restriction depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Boundary.Projection.exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Boundary.Image.exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Boundary.Image.word depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Boundary.compact_short depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Boundary.unite_exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Boundary.unite_word depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Threshold.slow_limit depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.enumeration_exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.paid_port depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Lists.Index.Law.matches depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Lists.Index.Visible.batch_word depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Lists.Job.accepts depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Lists.Job.routine depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Machine.Routine.view depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Machine.Routine.grid depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Piece.closed depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Piece.maps_mul depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Piece.maps_inv depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Cut.tag_eq depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Cut.Transport.permute depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Cut.Patch.paste depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Arrays.path_iff depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Arrays.Board.paths depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Arrays.Truth.word depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Cut.together depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Cut.patch depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Cut.Related.eq depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Cut.related depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Cut.Transport.same depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Cut.base_of_rows depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Cut.Directory.exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Query.match_cell depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Query.covered depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Query.sound depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Query.complete depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Query.exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Query.short depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Cut.Known.child depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Cut.Known.labels depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Query.trial depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Pieces.Query.routine depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Saturation.exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Saturation.bound depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Saturation.uniform depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Saturation.coherent depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Saturation.moved depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Saturation.pick_exists depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Saturation.controlled depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Saturation.invariant depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Saturation.table_bound depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Saturation.reach_board depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Saturation.update depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Saturation.compute depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Saturation.selected_mask depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Cores.last depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Cores.small_prior depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Cores.empty depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Cores.full depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Cores.prior_map depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Cores.core_map depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Cores.core_known depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Cores.anchor depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Cores.Test.covers depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Cores.Test.short depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Cores.Test.routine depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Cores.Compare.cover depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Cores.Compare.short depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Cores.Compare.exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Cores.Compare.routine depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Trees.Layer.keep depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Trees.Ink.at_child depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Trees.Ink.pass depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Trees.structural depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Trees.large depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Trees.Ink.Known.test depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Trees.PairInput.bounded depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Trees.PairInput.linear depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Trees.Round.choose depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Tables.Solved.law depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Tables.Solved.lower depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Tables.child depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Tables.unit_cell depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Tables.next_data depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Tables.root_hit depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Tables.advance depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Tables.length depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Tables.table depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Tables.decide_pair depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Search.pass_color depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Search.forced depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Search.tested depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Search.continues depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Search.forcedRows_hit depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Search.image depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Search.answer_spec depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Search.Ask.check depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Search.Ask.build depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Search.Ask.solve depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Groups.cross depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Groups.Side.exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Groups.Side.full depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Groups.Side.group depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Groups.Packet.valid depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Groups.Packet.correct depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Groups.Packet.compare depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Groups.Packet.run depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Groups.Input.least depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Groups.Input.linear depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Groups.Input.width depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Groups.Input.valid depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Groups.split_rows depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Groups.read_edges depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Groups.Input.program depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.word_size depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.adaptive_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.first_adaptive depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Adaptive.apply depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.first_exclusion depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.sharp_exclusion depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Example.degrees depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Example.number depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Example.make_surj depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Example.count depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Example.opening depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.by_parts depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.rekey depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Carries.up depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Carries.present depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Stamp.same depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.send_mul depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.delta_mul depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Stamp.correct depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Stamp.equivariant depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Stamp.step depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Step.correct depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Step.next_spec depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Step.program depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Step.run depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Node.finished depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Node.increase depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Task.terminal depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Node.size depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Turn.run depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Task.run depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.batch_iff depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.intersection depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.correct depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.execute depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.port_of_provider depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.list_of_provider depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.adaptive_of_provider depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.exclusion_of_provider depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.incomplete depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.supplement depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.chief depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Given.selected depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Given.comm_bit depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.comm_split depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.retract_left depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.retract_right depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Given.change depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Given.retract depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.provider depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.points_fixed depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Detector.build depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Probe.fixed depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Probe.complete depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Probe.Visible.shown depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Probe.Visible.test depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Trials.run depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Detector.matched depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Presented.finish depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.overlap_normal depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Chart.separate depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Chart.detects depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Chart.kills depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Chart.independent depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Chart.element_split depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Chart.order_small depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Chart.order_present depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Chart.natural_split depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.fromPiece depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.member depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.assemble depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.realizes depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.small_case depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Large.complete depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Large.visible depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.Large.solve depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.product_plan depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.nonabelian_plan depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.Port.full_correct depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Labels.Port.run_full depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.boundary_of_provider depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.strict_of_abelian depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Scalars.exhaust depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Scalars.vanish depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Scalars.Record.period_bound depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Scalars.pair_period depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Scalars.scalar depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.character_count depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.stationary depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.elementary depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.rotation_bound depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.Choice.cost depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.Choice.proportional depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.plain depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.local_group depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.turn depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.still depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.tensor_ne depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.tensor_scale depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.tensor_partial depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.realized depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.operator_ne depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.scales depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.parts depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.rest depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.total depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.bound depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Scalars.period_on_origin depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Scalars.index_exact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.live depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.hits depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Positions.stabilizes depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.entries depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.corner depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.answer depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.embedded depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.table depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.product depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.index_num depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.seed_eval depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.moved depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.equal depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.fits depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.Deck.covers depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.Deck.injective depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.Deck.at_step depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.Known.representatives depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.Known.step depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.Known.value depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.Deck.direct depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.Deck.fixed depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.Deck.shifted depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Directions.Known.table depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.elementary_simple depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.degree_limit depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.dimension_limit depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.shift_trivial depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.shift_upper depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.shift_surjective depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.elementary_data depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.board_data depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.translate_table depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.affine_images depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.affine_shown depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Descent.Gap.abelian_plan depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.descent_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.list_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.boundary_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.adaptive_sharp depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.exclusion_of_estimates depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Flow.Link.together depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Flow.Link.separate depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Flow.Link.barrier depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Flow.Link.matching depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Flow.Matching.separate depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Flow.Matching.arrives depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Flow.Matching.inside depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Flow.spread depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Flow.Band.propagate depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Flow.Flexible.extend depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Flow.Flexible.prepend depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Packing.Scheme.join depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Packing.Scheme.stem depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Packing.forest depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Packing.pack depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Packing.subdivision depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Packing.forbidden depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Packing.Partition.network depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Packing.Partition.boundary depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Structure.boundary depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Density.obtain_minimal depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Density.Minimal.cohesive depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Density.Cohesive.link depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Density.Minimal.fork depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Density.merge_cost depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Density.reduce depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Density.many depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Density.dense_bags depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Routes.Optimal.associate depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Routes.Optimal.many depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Routes.initial depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Routes.rows depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Routes.middle depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Routes.Middle.apart depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Routes.realize depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Routes.force depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Routes.sparse depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Drawing.Diagram.lift depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Drawing.Diagram.bound depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Packing.Network.chain depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Packing.Partition.intact depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.identify depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.fiber_large depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.Component.full depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.central depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.shortest depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.Leg.unique depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.cross.small depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Flow.Band.prepend depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Flow.Band.denials depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Flow.Band.full depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Drawing.arms depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Drawing.Arm.join depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.apart depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.Minimum.gates depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.Leg.band depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.Leg.local_loss depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.reserves depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.Leg.capacity depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.hinge depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.Hinge.incident depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.Plan.sum depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.Plan.extend depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.maximal depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.Routing.diagram depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.Plan.bound depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Counting.Uniform.lift depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Counting.rare_escape depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Counting.recover depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.Leg.rare depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.Plan.collisions depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.projection depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.endpoints depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.startPivot depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.endPivot depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.Hinge.escape depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Seeds.Setup.impossible depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Structure.seed_class depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Structure.wide depends on axioms [propext]
+GIE.Structure.seed_width depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.boundary_estimate depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.seed_estimate depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.first_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.FullBound.short depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.short_budget depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.exclusion_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.exclusion depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.exclusion_checked depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.hypergraph depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Hypergraph.row_bits depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Hypergraph.decodeRow depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Hypergraph.decodeRows depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Hypergraph.readMatrix depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Hypergraph.readIncidence depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Hypergraph.matrix_size depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Hypergraph.matrix_paid depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Hypergraph.incidence_paid depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.Hypergraph.export_program depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.incidence_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.incidence depends on axioms [propext, Classical.choice, Quot.sound]
+GIE.literal_iff depends on axioms [propext, Classical.choice, Quot.sound]
+GI.Equivalence.catalog depends on axioms [propext, Classical.choice, Quot.sound]
+GI.Equivalence.exceptional depends on axioms [propext, Classical.choice, Quot.sound]
+GI.Equivalence.listed_of_catalog depends on axioms [propext, Classical.choice, Quot.sound]
+GI.Equivalence.of_classification depends on axioms [propext, Classical.choice, Quot.sound]
+GI.Equivalence.axiomMath depends on axioms [propext, Classical.choice, Quot.sound]
+GI.Equivalence.classification depends on axioms [propext, Classical.choice, Quot.sound]
+Checked 560 theorem roots.
+[503/503] OK Verification.GlobalAudit (7.62s) 2026-12-25T20:02:35+00:00
+Rechecking the source closure, GI products, Mathlib and supplied inputs.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+GIE source and configuration SHA-256: b7256a476baf8e48cc79cdf1f65033fc91b84f2de78d3e0bf76b99b516d88f87
+GI revision 9e749ecf3ff5f4bfbb83c4759cb27442e3762acf Mathlib revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842 CFSG revision b78a4e29973b8eaa19bd9f951f597338d80ff356
+Mathlib 8713 modules. Six products SHA-256: 22362ef75a1718d4036d5d3832691523f76d3fbdb781727e51407942b84d2a60
+Modules to verify 503 names SHA-256: f3c5572672ba96317b6f64ceaebecce431f6fdc2154e8f72660585480d0c74a5
+GI cache source group Cli 3
+GI cache source group Graph-Isomorphism 17793
+GI cache source group GraphIsomorphismLog2 2379
+GI cache source group LeanSearchClient 4
+GI cache source group MarotiOrdersOfPrimitiveGroups 95
+GI cache source group Qq 14
+GI cache source group aesop 132
+GI cache source group batteries 187
+GI cache source group graph-iso-lean 299
+GI cache source group importGraph 38
+GI cache source group plausible 13
+GI cache source group proofwidgets 16
+GI cache source group tau-ceti 1941
+Checked sources and import closure, Mathlib, toolchain and visibility.
+External source SHA-256: de2b1d9d3feada423f9ad487059ea385ea5ed197d2717e57dbc2cb221e98bc4f Mathlib SHA-256: 7fc920e589d7fe29ee6261e15333c9c757ee339ff4fefdd06031e91108b3d05a
+GI core 22914 classification bridge 35 available interfaces 166 actual root closure 23417
+2026-12-25T20:02:45+00:00 Verifying the isolated CFSG and Certificates input.
+Checked supplied input: CFSG 48958 modules
+Checked supplied input: Certificates 11824 modules
+Verified CFSG input SHA-256: dbe98ac18bfe3dc2e9dca842316bd5171132b6702659ddd7004f639af1f57cd1
+2026-12-25T20:04:14+00:00 Verified six products, names and imports for 22914 modules. Products SHA-256: 023b52392a2d86c7f6cafa800502d29bfe9c00a2981e1b30e3e44ea06cf720fb
+Verified GI cache SHA-256: 023b52392a2d86c7f6cafa800502d29bfe9c00a2981e1b30e3e44ea06cf720fb
+Development verification. GI and Mathlib are reused. CFSG and Certificates are supplied inputs.
+2026-12-25T20:04:14+00:00 Verified six products, names and imports for 503 modules. Products SHA-256: 10e280a8e007d48edb205ff4a20838b23d8b422f8a6ac4b31a9af0bb314328d2
+Matched the six products captured at completion for each of the 503 modules.
+Peak service memory (bytes): 6180233216
+PASS 503 fresh modules, 22914 pinned GI modules, 560 theorem roots, 29 proof dependencies.
+2026-12-25T20:04:14+00:00 Exit code: 0 elapsed seconds: 496.0

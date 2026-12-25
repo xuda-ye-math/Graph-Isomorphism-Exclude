@@ -1,0 +1,227 @@
+.verification { --gold:#9a5816; --paper:#fcf8ef; font-size:18px; line-height:1.6; }
+.verification .top div,.signature,.doclinks,.controls,.controls>div,.actions,.verification footer {display:flex; align-items:center; gap:16px}
+.verification .top a {font-weight:550}
+.verification .top .language {border-left:1px solid var(--edge);padding-left:17px}
+.mast {display:flex;justify-content:space-between;gap:25px;align-items:flex-end;border-bottom:1px solid var(--edge);padding:32px 0 28px}
+.over {font:650 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.12em;color:var(--teal)}
+.mast h1 {margin:8px 0;line-height:1.12}
+.mast p {margin:0;font-size:17px;color:var(--quiet)}
+.signature {align-items:flex-end;flex-direction:column;gap:10px;white-space:nowrap;font:600 14px/1.5 var(--sans);padding-bottom:4px}
+.layout {display:grid;grid-template-columns:208px minmax(0,1fr);gap:48px;align-items:start}
+.contents {font:550 14px/1.4 var(--sans);display:flex;flex-direction:column;position:sticky;top:25px;padding-top:10px;margin-top:28px}
+.contents a {padding:12px 7px 12px 14px;border-left:2px solid var(--edge);color:var(--quiet);display:flex;gap:13px;align-items:center}
+.contents b {font:12px var(--mono)}
+.contents a[aria-current],.contents a:hover {border-color:var(--teal);background:var(--wash);color:var(--teal);text-decoration:none}
+.verification article {min-width:0}
+.verification section {border-bottom:1px solid var(--edge);padding:36px 0 38px;scroll-margin-top:0}
+.verification section:last-child {border:0;padding-bottom:0}
+.verification h2 {font-size:29px;display:flex;align-items:baseline;gap:13px;margin:0 0 17px}
+.verification h2 small {font:600 14px var(--mono);color:var(--teal)}
+.verification h3 {font:700 21px/1.25 var(--serif);margin:25px 0 10px}
+.verification :is(p,li) {text-wrap:pretty}
+.verification article a:not(.doclinks a) {text-decoration:underline;text-decoration-color:#93bab4;text-underline-offset:.17em}
+.verification article a:hover {text-decoration-color:currentColor}
+.verification li+li {margin-top:7px}
+.verification ul {padding-left:23px}
+.verification li::marker {color:var(--teal)}
+.verification .result {padding:19px 25px 21px;margin:20px 0 17px;background:var(--wash);border-left:3px solid var(--teal);border-radius:0 8px 8px 0}
+.verification .result p:last-child {margin:0;font-size:17px}
+.verification .result .eq {font-size:clamp(22px,3.55vw,29px);margin:14px 0}
+.verification .source {border:1px solid var(--edge);border-radius:7px;min-width:0;margin-top:8px;overflow:hidden}
+.verification .source summary,.verification .bits summary {margin:0;font:550 14px/1.55 var(--sans);padding:12px 15px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:9px}
+.verification .source summary::-webkit-details-marker,.verification .bits summary::-webkit-details-marker {display:none}
+.verification summary::after {content:'+';font:500 20px/1 var(--sans);color:var(--teal)}
+.verification details[open]>summary::after {content:'−'}
+.verification .source summary:hover,.verification .source[open] summary {background:var(--wash)}
+.verification .source summary>span {display:flex;gap:12px;align-items:baseline;min-width:0}
+.verification .source summary code {font:550 13px/1.5 var(--mono);color:var(--ink);overflow-wrap:anywhere;min-width:0}
+.leanmark {font:650 10px/1.6 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);flex-shrink:0}
+.verification .source pre {margin:0;border:0;border-radius:0;background:#f7faf9;padding:14px 15px;line-height:1.55;max-height:33em;white-space:pre;overflow:auto}
+.verification .source pre code {font-size:13px}
+.verification .source pre .lean-keyword {color:#79378b;font-weight:600}
+.verification .source pre .lean-name {color:#175592;font-weight:600}
+.verification .source pre .lean-type {color:#006b62}
+.verification .source pre .lean-operator {color:#824287}
+.verification .source pre .lean-value {color:#964412}
+.verification .source pre .lean-string {color:#815318}
+.verification .source pre .lean-comment {color:#526c65;font-style:italic}
+.srcbar {font:500 12px/1.5 var(--sans);padding:9px 15px;overflow-wrap:anywhere}
+.verification .source .source-note {margin:0;padding:1px 15px 14px;color:#3c5356;font:400 15px/1.6 var(--sans)}
+.verification:lang(zh) .source .source-note {line-height:1.8}
+.verification .formula {font-size:clamp(17px,2.2vw,22px);color:var(--teal);overflow-x:auto}
+.verification .formula mjx-container,.verification .eq mjx-container {max-width:100%;overflow:auto hidden;padding:3px 0}
+.verification .eq mjx-container {padding:8px 0}
+.verification td:last-child,.verification th:last-child {text-align:right;padding-right:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.verification .example-panel,.demo {margin:21px 0;padding:18px 22px 20px;border:1px solid #c2d9d5;border-radius:10px;scroll-margin-top:20px}
+.controls,.slider,.actions,.case-answer,.caption,.theorems .caption {font:15px/1.55 var(--sans)}
+.controls {justify-content:space-between;flex-wrap:wrap;gap:9px}
+.controls>div {gap:0;max-width:100%;border:1px solid var(--edge);border-radius:6px;overflow:hidden}
+.verification button {font:600 13px/1.4 var(--sans);padding:8px 13px;background:white;color:var(--teal);border:1px solid var(--edge);border-radius:6px;cursor:pointer}
+.controls button {border:none;border-radius:0}
+.verification button:hover:not(:disabled),.verification button[aria-pressed=true],.verification #forward:enabled {background:var(--teal);color:white}
+.verification button:disabled {cursor:default;color:#63767b;background:#f3f6f5}
+.verification button:focus-visible,.verification summary:focus-visible {outline:2px solid #b76e16;outline-offset:-3px}
+#drawings {display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;text-align:center;margin:12px 0 18px;gap:6px}
+#drawings figure {margin:0;min-width:0}
+#drawings svg {display:block;width:min(100%,230px);margin:auto}
+#drawings path {stroke:var(--ink);stroke-width:2.3;fill:none}
+#drawings .closing {stroke:var(--gold)}
+#drawings circle {fill:white;stroke-width:1.8;stroke:var(--teal)}
+#drawings .gold circle {fill:#fae5b7;stroke:#b5701d}
+#drawings .green circle {fill:var(--teal)}
+#drawings .blue circle {fill:#cde5e2}
+#drawings text {font:bold 14px var(--sans);text-anchor:middle;fill:var(--ink)}
+#drawings .green text {fill:white}
+#drawings figcaption {font:550 13px/1.55 var(--sans);color:var(--quiet)}
+#drawings>span {font:36px var(--serif);color:var(--teal);margin-bottom:20px}
+.case-answer {background:var(--wash);padding:14px 16px;border-radius:5px}
+.case-answer b {color:var(--teal)}
+.case-answer p {margin:0}
+.case-answer p+p {margin-top:5px}
+.verification .bits summary {padding:12px 1px 8px}
+#binary {display:grid;grid-template-columns:1fr 1fr;gap:18px;font:14px/1.5 var(--sans);margin:10px 0}
+#binary p {margin:4px 0}
+#binary span {display:block;color:var(--quiet);font-size:12px}
+#binary code {display:block;word-break:break-all;letter-spacing:.04em}
+.verification .caption {margin:7px 0 0;color:var(--quiet);font:14px/1.5 var(--sans)}
+.verification .demo h3 {margin-top:0}
+.verification .demo>p {font-size:17px}
+.slider {display:grid;grid-template-columns:auto 1fr minmax(9em,auto);gap:18px;align-items:center;background:var(--wash);padding:11px 13px;border-radius:5px}
+.slider input {min-width:0;width:100%;accent-color:var(--teal)}
+.slider label {font-weight:600}
+.slider code {text-align:right}
+.verification .steps td {font:14px/1.5 var(--sans);font-variant-numeric:tabular-nums;padding:8px 6px}
+.verification .steps .now {background:var(--paper);color:#814500;font-weight:bold}
+.verification .steps .pending {color:var(--quiet)}
+#bill {padding:11px 14px;border-left:3px solid var(--teal);background:var(--wash);font:15px/1.7 var(--sans);font-variant-numeric:tabular-nums}
+#bill strong {color:var(--teal)}
+.actions {gap:8px;justify-content:end;margin-top:12px;flex-wrap:wrap}
+.verification .theorems {border-top:1px solid var(--edge)}
+.theorems>div {padding:12px 0;border-bottom:1px solid var(--edge)}
+.theorems p {font-size:16px;margin:3px 0 0}
+.theorems a {font-weight:550;font-size:16px}
+.doclinks {flex-wrap:wrap;gap:10px 20px;font:600 14px/1.6 var(--sans);margin-top:22px}
+.verification footer {justify-content:space-between;margin-top:40px}
+html:lang(zh-CN) .verification h2,html:lang(zh-CN) .verification h3 {font-family:"Songti SC","Noto Serif CJK SC",serif}
+html:lang(zh-CN) .verification article p {line-height:1.8}
+@media (max-width:930px) {
+ .layout {grid-template-columns:1fr;gap:0}
+ .contents {background:white;flex-direction:row;z-index:5;top:0;overflow-x:auto;white-space:nowrap;margin:0;padding:0;border-bottom:1px solid var(--edge);scrollbar-width:thin}
+ .contents a {border-left:none;border-bottom:2px solid transparent;padding:13px 11px;gap:6px;font-size:13px}
+ .contents b {display:none}
+ .verification section {scroll-margin-top:52px}
+ .verification .example-panel,.verification .demo {scroll-margin-top:61px}
+ .mast {padding:22px 0}
+ .mast h1 {font-size:36px}
+}
+@media (max-width:700px){
+ .mast {display:block}
+ .signature {flex-direction:row;flex-wrap:wrap;gap:7px 16px;align-items:center;margin-top:12px;font-size:13px}
+ .mast p {font-size:15px}
+ .verification h2 {font-size:24px;gap:9px}
+ .verification .top div {gap:9px}
+ .verification .top .language {padding-left:9px}
+ .verification section {padding:26px 0}
+ .verification,.verification .result p:last-child,.verification .demo>p {font-size:16px}
+ .verification .result,.verification .example-panel,.demo {padding:14px}
+ .verification .source summary {padding:11px}
+ .verification .source summary>span {gap:7px}
+ .verification .source summary code {font-size:12px}
+ .verification .source pre {white-space:pre-wrap;overflow-wrap:anywhere;padding-inline:11px}
+ .verification .source .source-note,.verification .srcbar {padding-inline:11px}
+ #drawings {grid-template-columns:1fr 22px 1fr;margin:14px 0}
+ #drawings>span {font-size:26px}
+ #drawings figcaption {font-size:11px}
+ .verification table td {font-size:14px}
+ .verification table th {font-size:11px;letter-spacing:0}
+ .verification .steps th,.verification .steps td {padding-inline:3px}
+ .case-answer {padding:11px;font-size:14px}
+ #binary {grid-template-columns:1fr}
+ .slider {grid-template-columns:1fr auto;gap:5px}
+ .slider input {grid-area:2/1/3/3}
+ .slider code {font-size:12px}
+ .verification button {font-size:12px;padding:8px 9px}
+ .verification .formula {font-size:16px}
+}
+@media (max-width:390px){
+ .verification .result .eq {font-size:18px}
+ .verification .top {font-size:12px}
+ .verification .mast h1 {font-size:30px}
+ .verification .actions {gap:4px;justify-content:start}
+ .verification .formula {font-size:14px}
+ .verification .over {font-size:11px}
+}
+@media (max-width:350px){
+ .verification #interfaces p {font-size:15px}
+}
+
+/* In the narrow view the section index scrolls inside the viewport. */
+@media (max-width:930px) {
+ .layout {grid-template-columns:minmax(0,1fr)}
+ .contents {min-width:0}
+ .mast h1 {font-size:clamp(27px,5vw,36px)}
+}
+.verification .result .over {display:block}
+.verification .source + p, .verification .source + .doclinks {margin-top:18px}
+.verification .source pre code {overflow-wrap:normal}
+.verification .source pre:focus-visible {outline:2px solid var(--teal);outline-offset:-3px}
+.verification .theorems code {font-size:.9em}
+.verification .theorems a {font-family:var(--sans)}
+.verification .doclinks {font-weight:550}
+.verification .pipeline {display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 11px;margin:17px 0 20px;font:600 15px/1.6 var(--sans)}
+.pipeline span {color:var(--quiet)}
+.verification .source code {tab-size:2}
+.verification .scope td {font-size:16px}
+.verification .scope td:first-child {width:32%}
+.verification .scope td a {overflow-wrap:anywhere}
+.verification .scope th {letter-spacing:.02em}
+.verification .receipt {color:var(--teal);margin:22px 0 8px;font:600 14px/1.55 var(--sans)}
+.verification .controls>div {border:1px solid var(--edge);border-radius:6px;align-items:stretch}
+.verification .controls button {border:none;border-radius:0}
+.verification .controls button+button {border-left:1px solid var(--edge)}
+.verification .client {white-space:pre;overflow:auto}
+.verification #binary>div {min-width:0}
+.verification #binary code {font-size:13px}
+.verification .top a {white-space:nowrap}
+.verification .demo[hidden],.verification .example-panel[hidden] {display:none}
+@media (max-width:700px) {
+ .verification .source pre code {overflow-wrap:anywhere;font-size:12px}
+ .verification .result .eq {font-size:clamp(15px,4.6vw,25px)}
+ .verification .scope td {font-size:14px}
+ .verification .steps td code {font-size:12px}
+ .verification .controls>div {width:100%}
+ .verification .controls button {padding-inline:5px;flex:1 1 auto}
+ .verification .pipeline {font-size:13px}
+ .verification .case-answer {font-size:14px}
+ .verification .doclinks {gap:6px 17px}
+ .verification #drawings {grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr)}
+}
+@media (max-width:400px) {
+ .verification .top {font-size:11px}
+ .verification .top div {gap:7px}
+ .verification .top .language {padding-left:7px}
+ .verification .scope td {font-size:13px}
+ .verification .source summary code {font-size:11.5px}
+}
+@media print {
+ .verification .contents,.verification .top,.verification .actions,.verification .signature {display:none}
+ .layout {display:block}
+ .verification section {padding:15px 0}
+ .verification .source pre {white-space:pre-wrap;max-height:none;overflow:visible}
+ .verification .source {break-inside:avoid}
+}
+.verification .srcbar {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 12px}
+.verification .srcbar .download {white-space:nowrap;color:var(--quiet)}
+.verification .srcbar a {min-width:0}
+.verification .source .source-note {text-wrap:pretty}
+.verification #build .scope tbody tr:nth-child(3) {border-bottom:2px solid #9ab8b4}
+.verification .demo > p {margin-bottom:14px}
+.verification .case-answer code {white-space:nowrap}
+.verification .receipt {text-wrap:balance}
+.verification .cosets {font-size:clamp(13px,4.1vw,21px)}
+.verification .controls button {line-height:1.45}
+@media (max-width:380px) {
+ .verification .controls button {font-size:11px}
+ .verification .controls {gap:7px}
+ .verification .scope th {font-size:10.5px}
+}

@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph isomorphism in Lean · Graph Isomorphism with an Excluded Topological Minor</title>
+<meta name="description" content="The Lean proof of graph isomorphism excluding a clique subdivision. Explore the bit RAM, verified outputs, hypergraph corollary and AxiomMath classification proof.">
+<meta name="theme-color" content="#104940">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" sizes="32x32" href="assets/icon-32.png">
+<link rel="icon" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="canonical" href="https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/verification.html">
+<link rel="alternate" hreflang="en" href="https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/verification.html">
+<link rel="alternate" hreflang="zh" href="https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/verification-zh.html">
+<link rel="stylesheet" href="assets/page.css?v=20261225">
+<link rel="stylesheet" href="assets/verification.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    enableMenu: false
+  }
+};
+</script>
+<script id="MathJax-script" defer src="assets/mathjax-3.2.2/es5/tex-mml-chtml.js"></script>
+<script defer src="assets/verification.js"></script>
+</head>
+<body class="verification">
+<header>
+ <div class="top"><a href="index.html">← Project homepage</a><div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/tree/main/Lean/">Lean sources ↗</a><a class="language" lang="zh-CN" href="verification-zh.html">中文</a></div></div>
+ <div class="mast"><div><span class="over">Lean 4.36.0 · Formal verification</span>
+ <h1>Graph isomorphism in Lean</h1><p>Graph Isomorphism with an Excluded Topological Minor</p></div>
+ <div class="signature"><a href="Paper/main.pdf#page=44">Formal verification · p. 44 ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/README.md#verification">Verification guide ↗</a><a href="Lean/Build.log">Build.log ↗</a></div></div>
+</header>
+<main class="layout">
+ <nav class="contents" aria-label="On this page"><a href="#theorem"><b>01</b>Theorem</a><a href="#classification"><b>02</b>Classification</a><a href="#words"><b>03</b>Input and output</a><a href="#machine"><b>04</b>Bit RAM</a><a href="#cost"><b>05</b>Bit costs</a><a href="#interfaces"><b>06</b>Interfaces</a><a href="#hypergraphs"><b>07</b>Hypergraphs</a><a href="#build"><b>08</b>Verification</a></nav>
+ <article>
+ <section id="theorem"><h2><small>01</small>One program for every excluded clique size</h2>
+ <p class="premise">Lean 4 verifies <a href="Paper/main.pdf#page=3">Theorem 1</a> and the <a href="#hypergraphs">hypergraph corollary</a>. The final theorems use <strong><a href="https://github.com/AxiomMath/CFSG">AxiomMath’s proof</a></strong> of the classification of finite simple groups through a <a href="#classification">separate Lean module</a>.</p>
+ <p>Two simple undirected graphs have $r$ and $s$ vertices, respectively. One deterministic program returns an isomorphism if one exists and reports nonisomorphism otherwise. In either case it returns <strong>a generating set for each full automorphism group</strong>. The orders may differ, and either graph may be empty or disconnected.</p>
+ <div class="result"><span class="over">Theorem 1 · Worst-case bit cost</span>
+ <p class="eq">\[ T(n,h)\le 2^{a\lceil\log(h+2)\rceil^2}(n+2)^c. \]</p>
+ <p>The bound holds for every $n\ge\max(r,s)$ and every $h\ge3$ for which neither graph contains a subdivision of $K_h$. Only the two graphs are given to the program.</p>
+ </div>
+ <p>The program and the natural numbers $a,c$ are fixed before any size or graph is chosen. All logarithms have base two. For $n\ge2$, Lean derives $h^{9a\lfloor\log h\rfloor}n^{2c}$ for the same program, giving $h^{O(\log h)}n^{O(1)}$.</p>
+ <details class="source" open>
+  <summary><span><span class="leanmark">Lean</span><code>GIE.exclusion · GIE.exclusion_checked</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Classification.lean#L18-L25">GIE/Integration/Classification.lean · 18–25 ↗</a><a class="download" href="Lean/GIE/Integration/Classification.lean" download>Source ↓</a></div>
+  <p class="source-note">The final module supplies the classification proof. The conjunction uses the same program and constants for the compact statement and the <a href="#cost">expanded evaluator statement</a>.</p>
+  <pre tabindex="0"><code>public theorem exclusion : UniformExclusion :=
+  exclusion_of_cfsg GI.Equivalence.classification
+
+/-- The very same program satisfies the expanded evaluator specification. -/
+public theorem exclusion_checked :
+    ∃ (p : GI.RAM.Program) (a c : ℕ), FullBound p a c ∧ Literal p a c := by
+  obtain ⟨p,a,c,h⟩ := exclusion
+  exact ⟨p,a,c,h,literal_iff.mp h⟩</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.UniformExclusion · GIE.FullBound</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Model/Bound.lean#L16-L22">GIE/Model/Bound.lean · 16–22 ↗</a><a class="download" href="Lean/GIE/Model/Bound.lean" download>Source ↓</a></div>
+  <p class="source-note">The existential quantifiers in UniformExclusion enclose the universal quantifiers in FullBound. Neither the bound on the orders nor the excluded clique size can select a new program.</p>
+  <pre tabindex="0"><code>def FullBound (p : RAM.Program) (a c : ℕ) : Prop :=
+  ∀ (n h r s : ℕ) (G : SimpleGraph (Fin r)) (H : SimpleGraph (Fin s)) (input : Bits),
+    3 ≤ h → r ≤ n → s ≤ n →
+    ExcludesCliqueSubdivision G h → ExcludesCliqueSubdivision H h →
+    PairEncoding G H input → FullAnswers p G H input (LogSquaredBudget a c n h)
+
+def UniformExclusion : Prop := ∃ (p : RAM.Program) (a c : ℕ), FullBound p a c</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GI.LogSquaredBudget</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/Graph-Isomorphism/GIModel/LogSquared.lean#L15-L16">External/Graph-Isomorphism/GIModel/LogSquared.lean · 15–16 ↗</a><a class="download" href="Lean/External/Graph-Isomorphism/GIModel/LogSquared.lean" download>Source ↓</a></div>
+  <p class="source-note">The GI library calls the last parameter d. In FullBound above, GIE instantiates it with the excluded clique order h. The ceiling in the exponent is the base-two ceiling logarithm.</p>
+  <pre tabindex="0"><code>def LogSquaredBudget (a b n d : ℕ) :=
+  2 ^ (a * (Nat.clog 2 (d + 2))^2) * (n + 2)^b</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.CliqueSubdivision · GIE.ExcludesCliqueSubdivision</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Model/Graphs.lean#L12-L25">GIE/Model/Graphs.lean · 12–25 ↗</a><a class="download" href="Lean/GIE/Model/Graphs.lean" download>Source ↓</a></div>
+  <p class="source-note">The branches are distinct. Each pair is joined by a simple path. Its interior avoids all branches and all other path interiors. Extra edges in the ambient graph are allowed.</p>
+  <pre tabindex="0"><code>abbrev Pair (h : ℕ) := {e : Fin h × Fin h // e.1 &lt; e.2}
+
+/-- Every unordered pair is oriented from the smaller branch label to the larger one.
+Additional edges of the ambient graph do not enter the definition. -/
+structure CliqueSubdivision {V : Type*} (G : SimpleGraph V) (h : ℕ) where
+  branch : Fin h ↪ V
+  path : ∀ e : Pair h, G.Walk (branch e.val.1) (branch e.val.2)
+  simple : ∀ e, (path e).IsPath
+  ends : ∀ e i, branch i ∈ (path e).support → i = e.val.1 ∨ i = e.val.2
+  meet : ∀ e f, e ≠ f → ∀ x, x ∈ (path e).support → x ∈ (path f).support →
+    ∃ i, branch i = x
+
+def ExcludesCliqueSubdivision {V : Type*} (G : SimpleGraph V) (h : ℕ) : Prop :=
+  ¬ Nonempty (CliqueSubdivision G h)</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.FullBound.short</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Model/Short.lean#L37-L44">GIE/Model/Short.lean · 37–44 ↗</a><a class="download" href="Lean/GIE/Model/Short.lean" download>Source ↓</a></div>
+  <p class="source-note">This theorem changes the numerical budget on the existing run. The padded formula above still covers orders zero and one.</p>
+  <pre tabindex="0"><code>theorem FullBound.short {p : RAM.Program} {a c : ℕ} (b : GIE.FullBound p a c)
+    (n h r s : ℕ) (G : SimpleGraph (Fin r)) (H : SimpleGraph (Fin s)) (input : Bits)
+    (hn : 2 ≤ n) (hh : 3 ≤ h) (hr : r ≤ n) (hs : s ≤ n)
+    (eg : ExcludesCliqueSubdivision G h) (eh : ExcludesCliqueSubdivision H h)
+    (enc : PairEncoding G H input) :
+    GIE.FullAnswers p G H input (h^(9*a*Nat.log 2 h) * n^(2*c)) := by
+  obtain ⟨z,u,v⟩ := b n h r s G H input hh hr hs eg eh enc
+  exact ⟨z,u,v.mono (short_budget a c hn hh)⟩</code></pre>
+ </details>
+ <p>Every legal pair has an answer. Take $h=\max(3,1+\max(r,s))$ and neither graph has enough branch vertices for the forbidden subdivision. A smaller admissible $h$ gives a tighter bound on the very same run.</p>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.FullBound.total</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Model/Bound.lean#L40-L44">GIE/Model/Bound.lean · 40–44 ↗</a><a class="download" href="Lean/GIE/Model/Bound.lean" download>Source ↓</a></div>
+  <p class="source-note">The proof instantiates the theorem with a guaranteed excluded order. Its caller supplies only a legal encoding of the graphs.</p>
+  <pre tabindex="0"><code>/-- The promise controls the price only. The program must answer every legal pair. -/
+theorem FullBound.total (hb : FullBound p a c) (hw : PairEncoding G H input) :
+    FullAnswers p G H input (LogSquaredBudget a c (max r s) (max 3 (max r s + 1))) :=
+  hb _ _ _ _ G H _ (le_max_left ..) (le_max_left ..) (le_max_right ..)
+    (excludes_of_lt G (by omega)) (excludes_of_lt H (by omega)) hw</code></pre>
+ </details>
+ </section>
+
+ <section id="classification"><h2><small>02</small>From AxiomMath to the graph theorem</h2>
+ <p>The graph proof starts with a precise statement about finite simple groups, <code>GI.CFSG</code>. The <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/tree/9e749ecf3ff5f4bfbb83c4759cb27442e3762acf/Lean">bounded-degree library of Ye, Chu and Lin</a> proves that the <a href="https://github.com/AxiomMath/CFSG/tree/b78a4e29973b8eaa19bd9f951f597338d80ff356">certified classification theorem of AxiomMath</a>, expressed in the <a href="https://github.com/TauCetiProject/TauCeti">Tau Ceti</a> catalogue, implies this statement.</p>
+ <div class="pipeline"><a href="https://github.com/AxiomMath/CFSG/tree/b78a4e29973b8eaa19bd9f951f597338d80ff356">AxiomMath/CFSG</a> <span>→</span> <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/Graph-Isomorphism/Equivalence/Families.lean#L67-L68">GI.CFSG</a> <span>→</span> <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Classification.lean#L18-L25">GIE.exclusion_checked</a></div>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.exclusion_of_cfsg</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Main.lean#L32-L43">GIE/Integration/Main.lean · 32–43 ↗</a><a class="download" href="Lean/GIE/Integration/Main.lean" download>Source ↓</a></div>
+  <p class="source-note">The proof supplies the boundary and seed estimates inside the theorem. The remaining argument is the classification statement. The graph program receives no proof, width or decomposition as input.</p>
+  <pre tabindex="0"><code>theorem exclusion_of_cfsg (classification : GI.CFSG) :
+    ∃ (p : GI.RAM.Program) (a c : ℕ),
+      ∀ (n h r s : ℕ) (G : SimpleGraph (Fin r)) (H : SimpleGraph (Fin s))
+        (input : GI.Bits),
+        3 ≤ h → r ≤ n → s ≤ n →
+        GIE.ExcludesCliqueSubdivision G h →
+        GIE.ExcludesCliqueSubdivision H h →
+        GIE.PairEncoding G H input →
+        GIE.FullAnswers p G H input (GI.LogSquaredBudget a c n h) :=
+  exclusion_of_estimates classification (C := 128+1)
+    (fun _ _ =&gt; ⟨by omega,linear_padding (C := 128) le_rfl⟩)
+    boundary_estimate seed_estimate</code></pre>
+ </details>
+ <p>The implication needed here is coverage. Every finite simple group is isomorphic to a cyclic group of prime order, an alternating group of degree at least five, a group in one of the specified classical or exceptional families, or one of the 26 sporadic groups. Overlaps are harmless. No converse about all the displayed models is needed.</p>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GI.CFSG</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/Graph-Isomorphism/GITheory/FPT/Classification.lean#L24-L31">External/Graph-Isomorphism/GITheory/FPT/Classification.lean · 24–31 ↗</a><a class="download" href="Lean/External/Graph-Isomorphism/GITheory/FPT/Classification.lean" download>Source ↓</a></div>
+  <p class="source-note">This is the actual predicate used in the graph library. Its alternatives use group isomorphisms. The sporadic branch refers to Tau Ceti’s indexed presentations.</p>
+  <pre tabindex="0"><code>def CFSG : Prop :=
+  ∀ (T : Type) [Group T] [Finite T] [IsSimpleGroup T],
+    (∃ p : ℕ, p.Prime ∧ Nonempty (T ≃* Multiplicative (ZMod p))) ∨
+    (∃ n : ℕ, 5 ≤ n ∧ Nonempty (T ≃* alternatingGroup (Fin n))) ∨
+    ClassicalFamily T ∨
+    SuzukiFamily.{0,0} T ∨ SmallRee.{0,0} T ∨ LargeRee.{0,0} T ∨
+    SplitExceptional.{0,0} T ∨ DiagramExceptional.{0,0} T ∨
+    (∃ i : TauCeti.SporadicName, Nonempty (T ≃* i.Group))</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>CFSG.Certified.classification_finite_simple_groups</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/cfsg/CFSG/Certified/Classification.lean#L4615-L4617">External/cfsg/CFSG/Certified/Classification.lean · 4615–4617 ↗</a><a class="download" href="Lean/External/cfsg/CFSG/Certified/Classification.lean" download>Source ↓</a></div>
+  <p class="source-note">This retained source interface exposes AxiomMath’s theorem at its certified name. The <a href="#build">verification record</a> identifies the compiled inputs used here.</p>
+  <pre tabindex="0"><code>theorem CFSG.Certified.classification_finite_simple_groups :
+    type_of% CFSG.classification_finite_simple_groups :=
+  CFSG.classification_finite_simple_groups</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GI.Equivalence.of_classification</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/Graph-Isomorphism/Equivalence/Families.lean#L66-L68">External/Graph-Isomorphism/Equivalence/Families.lean · 66–68 ↗</a><a class="download" href="Lean/External/Graph-Isomorphism/Equivalence/Families.lean" download>Source ↓</a></div>
+  <p class="source-note">The <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/Graph-Isomorphism/Equivalence/Families.lean#L27-L64">family comparison</a> handles the different models, including the twisted exceptional groups and the Tits group. This implication is enough to use the upstream theorem.</p>
+  <pre tabindex="0"><code>/-- Classification in the upstream convention suffices for every local family. -/
+theorem of_classification (h : TauCeti.ClassificationStatement.{0}) : GI.CFSG :=
+  cfsg_iff_listed.mpr fun T _ _ _ =&gt; listed_of_catalog (catalog h T)</code></pre>
+ </details>
+ <details class="source" open>
+  <summary><span><span class="leanmark">Lean</span><code>GI.Equivalence.axiomMath · GI.Equivalence.classification</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/Graph-Isomorphism/Equivalence/Classification.lean#L19-L24">External/Graph-Isomorphism/Equivalence/Classification.lean · 19–24 ↗</a><a class="download" href="Lean/External/Graph-Isomorphism/Equivalence/Classification.lean" download>Source ↓</a></div>
+  <p class="source-note">The first declaration restates AxiomMath’s theorem using the Tau Ceti predicate. The second applies the family comparison and supplies the exact argument of GIE.exclusion_of_cfsg.</p>
+  <pre tabindex="0"><code>public theorem axiomMath : TauCeti.ClassificationStatement.{0} :=
+  TauCeti.classificationStatement_iff.mpr fun T _ _ _ =&gt;
+    _root_.CFSG.Certified.classification_finite_simple_groups T
+
+/-- A closed proof of the exact classification proposition used by GI. -/
+public theorem classification : GI.CFSG := of_classification axiomMath</code></pre>
+ </details>
+ <p>The <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Classification.lean">final module</a> applies this proof to the graph and hypergraph theorems. Neither requires a classification argument from its caller. Some imported group algorithms also rely on AxiomMath results, including the <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/GraphIsomorphismLog2/Workspace/Cited/Facts.lean">string isomorphism solver</a>.</p>
+ </section>
+
+ <section id="words"><h2><small>03</small>Two graphs and one complete answer</h2>
+ <p>Choose a pair below. All three examples exclude a subdivision of $K_4$. The last pair already differs in order. Its answer still describes the symmetries of a path and of a triangle.</p>
+ <div class="example-panel" id="graphs" hidden>
+  <div class="controls"><strong>Graph pairs</strong><div role="group" aria-label="Choose a pair">
+   <button type="button" data-case="yes" aria-pressed="false">Two paths</button>
+   <button type="button" data-case="no" aria-pressed="false">Path and cycle</button>
+   <button type="button" data-case="unequal" aria-pressed="true">Path and triangle</button>
+  </div></div>
+  <div id="drawings"></div>
+  <div class="case-answer" aria-live="polite"><p id="answer"></p><p id="groups"></p></div>
+  <details class="bits"><summary>Inspect the input and output bits</summary><div id="binary"></div></details>
+  <p class="caption">Each example shows one valid reply. The theorem permits any correct witness and generating lists within the size bounds.</p>
+ </div>
+ <h3>Encoding the two orders</h3>
+ <p>Write $U(k)=1^k0$. A list begins with its length in this code. A vertex $i$ is represented by $U(i+1)$, so the neighbor list $[0,2]$ reads <code>110 10 1110</code>. Spaces mark boundaries for the reader. Each row contains every neighbor exactly once, in any order.</p>
+ <p>First comes $U(r)$ and the table of $G$, then $U(s)$ and the table of $H$. The table itself starts with the row count, so the two copies of each order have different roles. There is no field for $h$ or $n$. The theorem makes no claim about malformed words.</p>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.encodePair · GIE.PairEncoding</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Model/Encoding.lean#L39-L50">GIE/Model/Encoding.lean · 39–50 ↗</a><a class="download" href="Lean/GIE/Model/Encoding.lean" download>Source ↓</a></div>
+  <p class="source-note">The two indexed tables have independent lengths. Each uses the <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/Graph-Isomorphism/GIModel/Encoding.lean#L67-L68">row codec</a> of the GI library. The presentation condition links the two tables to their graph relations.</p>
+  <pre tabindex="0"><code>abbrev TableInput := Σ n, Rows n
+def graphCode : Codec TableInput := indexed Codec.rows
+def pairCode := graphCode.pair graphCode
+
+variable {r s n : ℕ} {G : SimpleGraph (Fin r)} {H : SimpleGraph (Fin s)} {w : Bits}
+
+def encodePair (a : Rows r) (b : Rows s) : Bits :=
+  pairCode.put (⟨r,a⟩,⟨s,b⟩)
+
+/-- No threshold, size bound or structural promise is part of the word. -/
+def PairEncoding (G : SimpleGraph (Fin r)) (H : SimpleGraph (Fin s)) (w : Bits) : Prop :=
+  ∃ (a : Rows r) (b : Rows s), Presents a G ∧ Presents b H ∧ w = encodePair a b</code></pre>
+ </details>
+ <h3>A witness and two generating sets</h3>
+ <p>The first bit is 1 exactly when an isomorphism follows. The program writes permutations as lists of images in vertex order. Whether the bit is 0 or 1, two lists follow the optional witness. They contain at most $(r+1)^2$ and $(s+1)^2$ permutations and generate exactly the two full automorphism groups.</p>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.FullReply · GIE.reply</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Model/Answers.lean#L26-L30">GIE/Model/Answers.lean · 26–30 ↗</a><a class="download" href="Lean/GIE/Model/Answers.lean" download>Source ↓</a></div>
+  <p class="source-note">A bijection has one source and one target. Each generating list instead contains permutations of its own vertex set. This type also covers unequal orders.</p>
+  <pre tabindex="0"><code>abbrev FullReply (r s : ℕ) := Option (Fin r ≃ Fin s) ×
+  List (Equiv.Perm (Fin r)) × List (Equiv.Perm (Fin s))
+
+def reply (r s : ℕ) : Codec (FullReply r s) :=
+  (bijection r s).option.pair ((Codec.permutation r).list.pair (Codec.permutation s).list)</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.Correct · GIE.FullCorrect · GIE.FullAnswers</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Model/Answers.lean#L36-L46">GIE/Model/Answers.lean · 36–46 ↗</a><a class="download" href="Lean/GIE/Model/Answers.lean" download>Source ↓</a></div>
+  <p class="source-note">A negative answer rules out every isomorphism. The two group obligations hold independently of this answer, and RunsIn ties the encoded reply to the machine.</p>
+  <pre tabindex="0"><code>def Correct (G : SimpleGraph (Fin r)) (H : SimpleGraph (Fin s)) :
+    Option (Fin r ≃ Fin s) → Prop
+  | none =&gt; ¬ Nonempty (G ≃g H)
+  | some e =&gt; ∀ i j, G.Adj i j ↔ H.Adj (e i) (e j)
+
+def FullCorrect (G : SimpleGraph (Fin r)) (H : SimpleGraph (Fin s)) (z : FullReply r s) :
+    Prop := Correct G H z.1 ∧ GeneratesAut G z.2.1 ∧ GeneratesAut H z.2.2
+
+def FullAnswers (p : RAM.Program) (G : SimpleGraph (Fin r)) (H : SimpleGraph (Fin s))
+    (input : Bits) (limit : ℕ) : Prop :=
+  ∃ z : FullReply r s, FullCorrect G H z ∧ RAM.RunsIn p input ((reply r s).put z) limit</code></pre>
+ </details>
+ <p>When a witness $\sigma$ exists, either generating set describes all isomorphisms. Composing from left to right gives</p>
+ <div class="formula cosets">\[ \operatorname{Aut}(G)\sigma=\operatorname{Iso}(G,H)=\sigma\operatorname{Aut}(H). \]</div>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.full_cosets</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Model/Answers.lean#L101-L107">GIE/Model/Answers.lean · 101–107 ↗</a><a class="download" href="Lean/GIE/Model/Answers.lean" download>Source ↓</a></div>
+  <p class="source-note">The statement characterizes every proposed bijection by membership in either coset. Lean writes left-to-right composition as trans.</p>
+  <pre tabindex="0"><code>/-- Each returned generating set parameterizes the entire witness set. -/
+theorem full_cosets {z : FullReply r s} (h : FullCorrect G H z)
+    {f : Fin r ≃ Fin s} (hf : z.1 = some f) (g : Fin r ≃ Fin s) :
+    (Correct G H (some g) ↔
+      ∃ a : Equiv.Perm (Fin r), a ∈ Subgroup.closure {u | u ∈ z.2.1} ∧ g = a.trans f) ∧
+    (Correct G H (some g) ↔
+      ∃ b : Equiv.Perm (Fin s), b ∈ Subgroup.closure {u | u ∈ z.2.2} ∧ g = f.trans b) := by</code></pre>
+ </details>
+ </section>
+
+ <section id="machine"><h2><small>04</small>The deterministic bit RAM</h2>
+ <p>A program is a finite syntax tree. Register indices are constants in the program. Each register holds a stack of bits, with the first bit on top. Register 0 starts with the complete input word, all other registers start empty, and memory initially contains zero at every finite bit-string address. On termination register 1 holds the entire reply.</p>
+ <table><thead><tr><th>Instruction</th><th>One transition</th><th>Cost</th></tr></thead><tbody>
+ <tr><td><code>skip</code> · <code>seq</code></td><td>Advance to the next command or expand a sequence.</td><td>$1$</td></tr>
+ <tr><td><code>branch</code> · <code>loop</code></td><td>Test emptiness, nonemptiness or the top bit. Each loop test counts.</td><td>$1$</td></tr>
+ <tr><td><code>push</code> · <code>pop</code></td><td>Push a fixed bit or remove the first bit. Popping an empty stack leaves it empty.</td><td>$1$</td></tr>
+ <tr><td><code>load</code></td><td>At the address in the first register operand, read one bit and push it onto the destination stack.</td><td>$k+2$</td></tr>
+ <tr><td><code>store</code></td><td>At that address, write the source top bit. An empty stack supplies zero.</td><td>$k+2$</td></tr>
+ </tbody></table>
+ <p>Here $k$ is the address length immediately before the access. Each access costs one control step, one data bit and all $k$ address bits. The evaluator uses a fuel limit to bound the number of transitions it simulates. The program cannot read that limit. If fuel runs out with commands pending, the evaluator returns no result.</p>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>State · State.initial</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/Graph-Isomorphism/GIModel/Program.lean#L23-L28">External/Graph-Isomorphism/GIModel/Program.lean · 23–28 ↗</a><a class="download" href="Lean/External/Graph-Isomorphism/GIModel/Program.lean" download>Source ↓</a></div><p class="source-note">The machine definition separates registers, which hold bit strings, from memory, which holds a single bit at each address. The initial state places the complete input in register 0.</p><pre tabindex="0"><code>structure State where
+  reg : Nat → Bits
+  mem : Bits → Bool
+
+def State.initial (input : Bits) : State :=
+  ⟨fun i =&gt; if i = 0 then input else [], fun _ =&gt; false⟩</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>Test · Op · Op.apply · Op.cost</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/Graph-Isomorphism/GIModel/Program.lean#L45-L70">External/Graph-Isomorphism/GIModel/Program.lean · 45–70 ↗</a><a class="download" href="Lean/External/Graph-Isomorphism/GIModel/Program.lean" download>Source ↓</a></div><p class="source-note">The instruction definitions specify the effect and charge of each primitive operation. For a load or store, the cost uses the length of the address register before the instruction changes the state.</p><pre tabindex="0"><code>inductive Test
+  | empty (i : Nat)
+  | nonempty (i : Nat)
+  | top (i : Nat)
+
+def Test.eval (s : State) : Test → Bool
+  | .empty i =&gt; (s.reg i).isEmpty
+  | .nonempty i =&gt; !(s.reg i).isEmpty
+  | .top i =&gt; (s.reg i).headD false
+
+inductive Op
+  | push (i : Nat) (b : Bool)
+  | pop (i : Nat)
+  | load (addr dst : Nat)
+  | store (addr src : Nat)
+
+def Op.apply (s : State) : Op → State
+  | .push i b =&gt; s.set i (b :: s.reg i)
+  | .pop i =&gt; s.set i (s.reg i).tail
+  | .load a i =&gt; s.set i (s.mem (s.reg a) :: s.reg i)
+  | .store a i =&gt;
+    { s with mem := fun w =&gt; if w = s.reg a then (s.reg i).headD false else s.mem w }
+
+def Op.cost (s : State) : Op → Nat
+  | .push .. | .pop .. =&gt; 1
+  | .load a _ | .store a _ =&gt; (s.reg a).length + 2</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>Program · Config · step</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/Graph-Isomorphism/GIModel/Program.lean#L75-L93">External/Graph-Isomorphism/GIModel/Program.lean · 75–93 ↗</a><a class="download" href="Lean/External/Graph-Isomorphism/GIModel/Program.lean" download>Source ↓</a></div><p class="source-note">This part of the machine file gives the control rules. One transition takes the next instruction from the pending list and returns both its cost and the next configuration. A loop queues its own test again after its body.</p><pre tabindex="0"><code>inductive Program
+  | skip
+  | op (action : Op)
+  | seq (first second : Program)
+  | branch (test : Test) (yes no : Program)
+  | loop (test : Test) (body : Program)
+
+/-- The pending commands are control information. A loop reuses its code. -/
+structure Config where
+  todo : List Program
+  state : State
+
+def step (p : Program) (k : List Program) (s : State) : Nat × Config :=
+  match p with
+  | .skip =&gt; (1, ⟨k, s⟩)
+  | .op a =&gt; (a.cost s, ⟨k, a.apply s⟩)
+  | .seq p q =&gt; (1, ⟨p :: q :: k, s⟩)
+  | .branch t y n =&gt; (1, ⟨(if t.eval s then y else n) :: k, s⟩)
+  | .loop t b =&gt; (1, ⟨if t.eval s then b :: .loop t b :: k else k, s⟩)</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>GI.RAM.run</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/Graph-Isomorphism/GIModel/Program.lean#L101-L106">External/Graph-Isomorphism/GIModel/Program.lean · 101–106 ↗</a><a class="download" href="Lean/External/Graph-Isomorphism/GIModel/Program.lean" download>Source ↓</a></div><p class="source-note">The evaluator iterates the transition rule and adds the individual charges. It checks for an empty instruction list before checking fuel, so a computation that halts on the last allowed step succeeds.</p><pre tabindex="0"><code>def run : Nat → Config → Option (Nat × State)
+  | _, ⟨[], s⟩ =&gt; some (0, s)
+  | 0, ⟨_ :: _, _⟩ =&gt; none
+  | fuel + 1, ⟨p :: k, s⟩ =&gt;
+    let (c, next) := step p k s
+    (run fuel next).map fun r =&gt; (c + r.1, r.2)</code></pre></details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GI.RAM.Halts · GI.RAM.RunsIn</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/Graph-Isomorphism/GIModel/Program.lean#L108-L117">External/Graph-Isomorphism/GIModel/Program.lean · 108–117 ↗</a><a class="download" href="Lean/External/Graph-Isomorphism/GIModel/Program.lean" download>Source ↓</a></div>
+  <p class="source-note">Halts adds the transition costs until the control list is empty. RunsIn then requires the exact output in register 1 and charges for both the input and the output.</p>
+  <pre tabindex="0"><code>/-- Finite execution from the given configuration until the program halts. -/
+inductive Halts : Config → Nat → State → Prop
+  | done (s : State) : Halts ⟨[], s⟩ 0 s
+  | next {p : Program} {k : List Program} {s t : State} {c n : Nat} {cfg : Config}
+      (move : step p k s = (c, cfg)) (tail : Halts cfg n t) :
+      Halts ⟨p :: k, s⟩ (c + n) t
+
+def RunsIn (p : Program) (input output : Bits) (limit : Nat) : Prop :=
+  ∃ c s, Halts ⟨[p], State.initial input⟩ c s ∧
+    s.reg 1 = output ∧ input.length + c + output.length ≤ limit</code></pre>
+ </details>
+ </section>
+
+ <section id="cost"><h2><small>05</small>How the run is charged</h2>
+ <p>Let $w$ be the encoded input, $k$ the cost returned by the evaluator and $y$ the final contents of register 1. The checked inequality is</p>
+ <div class="formula">\[ |w|+k+|y|\le 2^{a\lceil\log(h+2)\rceil^2}(n+2)^c. \]</div>
+ <p>The execution cost already includes every address bit. Even a zero-length address costs two units to access. The input and output lengths count in addition to the work done inside the machine.</p>
+ <div class="demo" id="trace" hidden>
+ <h3>A five-step program</h3>
+ <p>Take the input word itself as an address. Push one into register 2, store it at that address, then load the bit into register 1. The two sequence nodes also cost one step each. This small program illustrates the machine rules.</p>
+ <div class="slider"><label for="width">Address length <output for="width" id="width-label">4</output> bits</label><input type="range" min="0" max="16" step="1" value="4" id="width"><code id="addr">1010</code></div>
+ <table class="steps"><thead><tr><th>Step</th><th>Operation</th><th>Charge</th><th>Running cost</th></tr></thead>
+ <tbody id="steps"></tbody></table>
+ <div id="bill" aria-live="polite"></div>
+ <div class="actions"><button id="restart" type="button">Reset</button><button id="forward" type="button">Next step</button><button id="finish" type="button">Run to end</button></div>
+ </div>
+ <h3>Reading the final assertion</h3>
+ <p>The <a href="#theorem">final theorem</a> gives the same program and constants in two forms. <code>FullBound</code> describes the graph problem. <code>Literal</code> spells out the initial state, the successful run, the full output and both subgroup equalities. The equivalence below holds for every fixed program and pair of constants.</p>
+ <details class="source" open>
+  <summary><span><span class="leanmark">Lean</span><code>GIE.Literal</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Model/Literal.lean#L17-L37">GIE/Model/Literal.lean · 17–37 ↗</a><a class="download" href="Lean/GIE/Model/Literal.lean" download>Source ↓</a></div>
+  <p class="source-note">The run must halt within the evaluator’s step limit and meet the stronger bit budget. In each of the last two equivalences the generated subgroup contains precisely the adjacency-preserving permutations.</p>
+  <pre tabindex="0"><code>def Literal (p : RAM.Program) (a c : ℕ) : Prop :=
+  ∀ (n h r s : ℕ) (G : SimpleGraph (Fin r)) (H : SimpleGraph (Fin s))
+    (u : Fin r → List (Fin r)) (v : Fin s → List (Fin s)),
+    3 ≤ h → r ≤ n → s ≤ n →
+    (¬ Nonempty (CliqueSubdivision G h)) → (¬ Nonempty (CliqueSubdivision H h)) →
+    (∀ i, (u i).Nodup ∧ ∀ j, j ∈ u i ↔ G.Adj i j) →
+    (∀ i, (v i).Nodup ∧ ∀ j, j ∈ v i ↔ H.Adj i j) →
+    let w := encodePair u v
+    let limit := 2^(a * (Nat.clog 2 (h+2))^2) * (n+2)^c
+    ∃ (k : ℕ) (t : RAM.State) (z : GIE.FullReply r s),
+      RAM.run limit ⟨[p], ⟨fun i =&gt; if i = 0 then w else [], fun _ =&gt; false⟩⟩ = some (k,t) ∧
+      w.length + k + (t.reg 1).length ≤ limit ∧
+      t.reg 1 = (reply r s).put z ∧
+      (z.1 = none ↔ ¬ Nonempty (G ≃g H)) ∧
+      (∀ e, z.1 = some e → ∀ i j, G.Adj i j ↔ H.Adj (e i) (e j)) ∧
+      z.2.1.length ≤ (r+1)^2 ∧
+      (∀ g : Equiv.Perm (Fin r), g ∈ Subgroup.closure {f | f ∈ z.2.1} ↔
+        ∀ i j, G.Adj i j ↔ G.Adj (g i) (g j)) ∧
+      z.2.2.length ≤ (s+1)^2 ∧
+      (∀ g : Equiv.Perm (Fin s), g ∈ Subgroup.closure {f | f ∈ z.2.2} ↔
+        ∀ i j, H.Adj i j ↔ H.Adj (g i) (g j))</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.literal_iff</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Model/Literal.lean#L39-L52">GIE/Model/Literal.lean · 39–52 ↗</a><a class="download" href="Lean/GIE/Model/Literal.lean" download>Source ↓</a></div>
+  <p class="source-note">One direction observes the terminating computation with enough fuel. The other recovers a halting proof and decodes the same register. Neither direction changes the program.</p>
+  <pre tabindex="0"><code>theorem literal_iff {p : RAM.Program} {a c : ℕ} : GIE.FullBound p a c ↔ Literal p a c := by
+  constructor
+  · intro b n h r s G H u v hh hr hs g l hu hv
+    obtain ⟨z,e,k,t,steps,out,cost⟩ := b n h r s G H _ hh hr hs g l ⟨u,v,hu,hv,rfl⟩
+    rw [← out] at cost
+    exact ⟨k,t,z,steps.run_eq (LogSquaredBudget a c n h) (by omega),cost,out,
+      (exact_witness e).1,(exact_witness e).2,e.2.1.1,e.2.1.2,e.2.2⟩
+  · rintro b n h r s G H _ hh hr hs g l ⟨u,v,hu,hv,rfl⟩
+    obtain ⟨k,t,z,steps,cost,out,miss,hit,gl,gg,hl,hg⟩ := b n h r s G H u v hh hr hs g l hu hv
+    have answer : GIE.Correct G H z.1 := by
+      cases e : z.1 with
+      | none =&gt; exact miss.mp e
+      | some f =&gt; exact hit f e
+    exact ⟨z,⟨answer,⟨gl,gg⟩,hl,hg⟩,k,t,RAM.halts_of_run _ steps,out,by rwa [← out]⟩</code></pre>
+ </details>
+ </section>
+
+ <section id="interfaces"><h2><small>06</small>The interfaces behind the bound</h2>
+ <p>A star can have arbitrarily large maximum degree while excluding every subdivision of $K_3$. The reduction uses the bounded-degree project’s algorithms for group actions and vectors on the boundaries, where the relevant group parameter can be controlled.</p>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.providers_of_cfsg</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Providers.lean#L14-L19">GIE/Integration/Providers.lean · 14–19 ↗</a><a class="download" href="Lean/GIE/Integration/Providers.lean" download>Source ↓</a></div>
+  <p class="source-note">The two programs for explicit actions and vector transport come from GI. Their running times enter the proof whenever the reduction calls them.</p>
+  <pre tabindex="0"><code>/-- Both services come from the same classification input. The slot exponent
+is chosen once before the vector program is applied to any leaf. -/
+theorem providers_of_cfsg (classification : GI.CFSG) :
+    Explicit.Uniform ∧ ∀ k : ℕ, AllVectors k :=
+  ⟨GI.log_squared_explicit_of_cfsg classification,
+    GI.log_squared_all_vectors_of_cfsg classification⟩</code></pre>
+ </details>
+ <h3>From vectors to boundary labelings</h3>
+ <p>The intermediate programs describe all matches by a coset when any exist. In the boundary problem the number $b$ of boundary points controls the quasipolynomial factor. Every row, color and multiplicity contributes to the length of the encoded instance.</p>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.CoprimeBound</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Coprime.lean#L16-L21">GIE/Integration/Coprime.lean · 16–21 ↗</a><a class="download" href="Lean/GIE/Integration/Coprime.lean" download>Source ↓</a></div>
+  <p class="source-note">The <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Coprime.lean#L23-L33">vector theorem</a> returns the set of elements sending the source vector to the target. The cost uses the length of the written query and its group parameter.</p>
+  <pre tabindex="0"><code>def CoprimeBound (p : RAM.Program) (a b : ℕ) : Prop :=
+  ∀ q : Query, ∃ r : Option (GeneratorCoset q.N.G),
+    answers r = {g | q.N.action.act g q.source = q.target} ∧
+    (∀ z, r = some z → z.generators.length ≤ q.s*q.s) ∧
+    RAM.RunsIn p q.input (Solvable.reply q.act r)
+      (LogSquaredBudget a b q.input.length q.d)</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.SubsetBound</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Subsets.lean#L23-L28">GIE/Integration/Subsets.lean · 23–28 ↗</a><a class="download" href="Lean/GIE/Integration/Subsets.lean" download>Source ↓</a></div>
+  <p class="source-note">The <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Subsets.lean#L30-L36">subset theorem</a> characterizes the entire set of group elements carrying one family to the other, even when the listed subsets are not closed under the action.</p>
+  <pre tabindex="0"><code>def SubsetBound (p : RAM.Program) (a b : ℕ) : Prop :=
+  ∀ q : Request, ∃ r : Option (GeneratorCoset q.G),
+    answers r = {g | Transport.move q.A.family (q.ρ g) = q.B.family} ∧
+    (∀ z, r = some z → z.generators.length ≤ q.v*q.v) ∧
+    RAM.RunsIn p q.input (Solvable.reply q.D.embedding r)
+      (LogSquaredBudget a b q.input.length q.t)</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.RecordBound</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Records.lean#L16-L22">GIE/Integration/Records.lean · 16–22 ↗</a><a class="download" href="Lean/GIE/Integration/Records.lean" download>Source ↓</a></div>
+  <p class="source-note">The <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Records.lean#L24-L45">record and tuple theorems</a> specialize this common specification to two input encodings. Each output represents exactly the prescribed set of permutations.</p>
+  <pre tabindex="0"><code>def RecordBound {ι : Type*} (v d : ι → ℕ) (x : ι → Bits)
+    (solutions : ∀ i, Set (Equiv.Perm (Fin (v i)))) (p : RAM.Program) (a b : ℕ) : Prop :=
+  ∀ i, ∃ z : Option (GeneratorCoset (Equiv.Perm (Fin (v i)))),
+    answers z = solutions i ∧
+    (∀ r, z = some r → r.generators.length ≤ v i * v i) ∧
+    RAM.RunsIn p (x i) (Solvable.reply (MonoidHom.id _) z)
+      (LogSquaredBudget a b (x i).length (d i))</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.ListBound</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Descent.lean#L19-L23">GIE/Integration/Descent.lean · 19–23 ↗</a><a class="download" href="Lean/GIE/Integration/Descent.lean" download>Source ↓</a></div>
+  <p class="source-note">The <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Sharp.lean#L21-L27">boundary theorems</a> give the matches of two lists of labeling cosets. The solution uses at most $b^2$ generators, regardless of the number of rows.</p>
+  <pre tabindex="0"><code>def ListBound (p : RAM.Program) (a c : ℕ) : Prop :=
+  ∀ q : Instance, ∃ z : Candidate.Result q.b,
+    answers z = {g | Labels.Matches q.left q.right g} ∧
+    (∀ r, z = some r → r.generators.length ≤ q.b*q.b) ∧
+    RAM.RunsIn p q.input (Candidate.record z) (LogSquaredBudget a c q.input.length q.b)</code></pre>
+ </details>
+ <h3>Finding a width without knowing the excluded order</h3>
+ <p>The program tries common widths beginning at 2. It tests each width on both graphs and uses the first that works for both. Testing through $\max(r,s)+2$ suffices for termination. The proof bounds the cost of the search as well as the comparisons that follow.</p>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.Groups.Input.found · GIE.Groups.Input.packet</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Groups/Input.lean#L31-L50">GIE/Groups/Input.lean · 31–50 ↗</a><a class="download" href="Lean/GIE/Groups/Input.lean" download>Source ↓</a></div>
+  <p class="source-note">The word contains the two adjacency tables and their orders. The first successful test selects a packet that can be used on both sides even when the orders differ.</p>
+  <pre tabindex="0"><code>def word := encodePair a.x a.y
+def order := max a.r a.s
+def works (b : ℕ) := Works a.G b ∧ Works a.H b
+
+theorem top (h : a.order ≤ degree b) : a.works b :=
+  ⟨Ink.pass (large _ _ ((le_max_left ..).trans h)),
+    Ink.pass (large _ _ ((le_max_right ..).trans h))⟩
+
+theorem found : ∃ i : Fin (a.order+1), a.works (i.val+2) :=
+  ⟨⟨a.order,Nat.lt_succ_self _⟩,a.top ((Nat.le_add_right _ _).trans (fits _))⟩
+
+def packet : Packet where
+  r := a.r
+  s := a.s
+  G := a.G
+  H := a.H
+  b := (Machine.first a.found).val+2
+  lo := Nat.le_add_left ..
+  left := (first_hit a.found).1
+  right := (first_hit a.found).2</code></pre>
+ </details>
+ <p>If both graphs exclude a subdivision of $K_h$, the <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Structure/Boundary.lean">boundary estimate</a> and the <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Structure/Seed.lean#L34-L52">seed estimate</a> prove that $128h$ suffices. The chosen width $b$ is therefore at most $128h$. This is an estimate in the proof, so the caller need not supply $h$.</p>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.boundary_estimate · GIE.seed_estimate</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Main.lean#L19-L22">GIE/Integration/Main.lean · 19–22 ↗</a><a class="download" href="Lean/GIE/Integration/Main.lean" download>Source ↓</a></div>
+  <p class="source-note">Both structural estimates are proved here at the same width. These are the two arguments passed to the final reduction.</p>
+  <pre tabindex="0"><code>theorem boundary_estimate : BoundaryEstimate width :=
+  fun h l =&gt; boundary (by omega) (tall h) (by unfold width; omega)
+
+theorem seed_estimate : SeedEstimate width := fun _ h =&gt; seed_width h</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.Groups.Input.width</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Groups/Input.lean#L74-L78">GIE/Groups/Input.lean · 74–78 ↗</a><a class="download" href="Lean/GIE/Groups/Input.lean" download>Source ↓</a></div>
+  <p class="source-note">The least successful width is at most any width meeting the two estimates. This argument uses no monotonicity assumption about the success tests.</p>
+  <pre tabindex="0"><code>def promise (h : ℕ) := ExcludesCliqueSubdivision a.G h ∧ ExcludesCliqueSubdivision a.H h
+
+theorem width {h : ℕ} (e : a.promise h) (r : 2 ≤ b)
+    (f : BoundaryBound h b (degree b)) (g : SeedClass h (degree b)) : a.packet.b ≤ b :=
+  a.least r ⟨Ink.pass (structural f g e.1),Ink.pass (structural f g e.2)⟩</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.Adaptive</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Adaptive.lean#L18-L20">GIE/Integration/Adaptive.lean · 18–20 ↗</a><a class="download" href="Lean/GIE/Integration/Adaptive.lean" download>Source ↓</a></div>
+  <p class="source-note">The cost bound is first expressed in terms of the selected width and the larger of the two orders. The result already includes the witness and both generating sets.</p>
+  <pre tabindex="0"><code>def Adaptive (p : RAM.Program) (a c : ℕ) (rate : ℕ → ℕ) :=
+  ∀ u : Groups.Input, GIE.FullAnswers p u.G u.H u.word
+    (2^(a * rate u.packet.b) * (u.order+2)^c)</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.adaptive_sharp · GIE.exclusion_of_estimates</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Sharp.lean#L29-L36">GIE/Integration/Sharp.lean · 29–36 ↗</a><a class="download" href="Lean/GIE/Integration/Sharp.lean" download>Source ↓</a></div>
+  <p class="source-note">The strict descent for boundary labelings gives the squared logarithm of the selected width. The two estimates then convert this into the bound of Theorem 1.</p>
+  <pre tabindex="0"><code>theorem adaptive_sharp (classification : GI.CFSG) :
+    ∃ (r : RAM.Program) (a c : ℕ), Adaptive r a c (fun b =&gt; (Nat.clog 2 (b+2))^2) :=
+  (descent_of_cfsg classification).elim (adaptive_of_provider classification)
+
+theorem exclusion_of_estimates (classification : GI.CFSG)
+    {b : ℕ → ℕ} {C : ℕ} (poly : ∀ h, 3 ≤ h → 2 ≤ b h ∧ b h+2 ≤ (h+2)^C)
+    (boundary : BoundaryEstimate b) (seed : SeedEstimate b) : UniformExclusion :=
+  sharp_exclusion (adaptive_sharp classification) poly boundary seed</code></pre>
+ </details>
+ <h3>Where the output comes from</h3>
+ <p>The proof <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Search/Reply.lean">fixes successive vertex images</a> by testing whether a partial matching extends. For each graph separately, it applies these tests along a <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Groups/Chain.lean">stabilizer chain</a>. Even if no map exists between the two graphs, these two searches still recover all their symmetries.</p>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.sharp_exclusion</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Structure.lean#L64-L76">GIE/Integration/Structure.lean · 64–76 ↗</a><a class="download" href="Lean/GIE/Integration/Structure.lean" download>Source ↓</a></div>
+  <p class="source-note">A polynomial upper bound on the width is enough. Squaring the logarithmic estimate changes the first constant to $aC^2$ and leaves the exponent of the order unchanged.</p>
+  <pre tabindex="0"><code>theorem sharp_exclusion {b : ℕ → ℕ} {C : ℕ}
+    (algorithm : ∃ (p : RAM.Program) (a c : ℕ),
+      Adaptive p a c (fun w =&gt; (Nat.clog 2 (w+2))^2))
+    (poly : ∀ h, 3 ≤ h → 2 ≤ b h ∧ b h+2 ≤ (h+2)^C)
+    (boundary : BoundaryEstimate b) (seed : SeedEstimate b) :
+    UniformExclusion := by
+  obtain ⟨p,a,c,t⟩ := algorithm
+  refine ⟨p,a*C^2,c,t.apply (s := fun h =&gt; (Nat.clog 2 (h+2))^2)
+    (fun h e =&gt; (poly h e).1) boundary seed ?_⟩
+  intro h hh w _ d
+  have q := Threshold.clog_power h C w ((Nat.add_le_add_right d 2).trans (poly h hh).2)
+  rw [← mul_pow]
+  exact Nat.pow_le_pow_left q 2</code></pre>
+ </details>
+ </section>
+
+ <section id="hypergraphs"><h2><small>07</small>Hypergraphs with repeated edges</h2>
+ <p><a href="Paper/main.pdf#page=9">Corollary 2.4</a> allows at most $n$ vertices and $m$ explicit edge occurrences on each side. An isomorphism permutes the vertices so that the multisets of edges agree. The order of rows is irrelevant, but their multiplicities matter.</p>
+ <div class="result"><span class="over">Corollary 2.4 · Bit cost for either encoding</span>
+ <p class="eq">\[ 2^{a\lceil\log(n+2)\rceil^2}(m+1)^b. \]</p>
+ <p>Each encoding has its own program and constants. Both programs return a witness on success and a generating set for each full <strong>vertex</strong> automorphism group on every input.</p>
+ </div>
+ <p>With zero vertices, two copies of the empty edge and three copies give different hypergraphs. Every incidence row then has length zero. The number of rows and the length of each row are recorded, so the two inputs remain distinguishable.</p>
+ <details class="source" open>
+  <summary><span><span class="leanmark">Lean</span><code>GIE.hypergraph · GIE.incidence</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Classification.lean#L27-L35">GIE/Integration/Classification.lean · 27–35 ↗</a><a class="download" href="Lean/GIE/Integration/Classification.lean" download>Source ↓</a></div>
+  <p class="source-note">The first theorem accepts sorted vertex lists for the edges. The second starts from binary incidence rows. Both declarations apply the same classification proof.</p>
+  <pre tabindex="0"><code>/-- The repeated-edge hypergraph consequence uses the same classification proof. -/
+public theorem hypergraph :
+    ∃ (p : GI.RAM.Program) (a c : ℕ), Hypergraph.Bound p a c :=
+  hypergraph_of_cfsg GI.Equivalence.classification
+
+/-- The binary incidence interface includes the price of decoding every row. -/
+public theorem incidence :
+    ∃ (p : GI.RAM.Program) (a c : ℕ), Hypergraph.MatrixBound p a c :=
+  incidence_of_cfsg GI.Equivalence.classification</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.Hypergraph.Correct</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Hypergraph/Edges.lean#L20-L31">GIE/Hypergraph/Edges.lean · 20–31 ↗</a><a class="download" href="Lean/GIE/Hypergraph/Edges.lean" download>Source ↓</a></div>
+  <p class="source-note">A list of finite subsets allows repeated and empty edges. List.Perm preserves multiplicity. The generating lists describe permutations of vertices, with at most the square of the order on each side.</p>
+  <pre tabindex="0"><code>abbrev Edges (n : ℕ) := List (Finset (Fin n))
+variable {r s n : ℕ}
+
+def Isomorphism (X : Edges r) (Y : Edges s) (f : Fin r ≃ Fin s) : Prop :=
+  List.Perm (X.map (fun e =&gt; e.map f.toEmbedding)) Y
+
+def Generates (X : Edges n) (l : List (Perm (Fin n))) : Prop :=
+  l.length ≤ n*n ∧ ∀ g, g ∈ listGroup l ↔ Isomorphism X X g
+
+def Correct (X : Edges r) (Y : Edges s) (z : FullReply r s) : Prop :=
+  (∀ f, z.1 = some f → Isomorphism X Y f) ∧
+  (z.1 = none ↔ ¬ ∃ f, Isomorphism X Y f) ∧ Generates X z.2.1 ∧ Generates Y z.2.2</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.Hypergraph.BoundOn · MatrixBound</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Hypergraph.lean#L19-L28">GIE/Integration/Hypergraph.lean · 19–28 ↗</a><a class="download" href="Lean/GIE/Integration/Hypergraph.lean" download>Source ↓</a></div>
+  <p class="source-note">The two statements have identical output and cost specifications. Only the encoding function of the input word changes.</p>
+  <pre tabindex="0"><code>def BoundOn (w : Instance → Bits) (p : RAM.Program) (a b : ℕ) : Prop :=
+  ∀ n m r s : ℕ, r ≤ n → s ≤ n → ∀ (X : Edges r) (Y : Edges s),
+    X.length ≤ m → Y.length ≤ m → ∃ z : FullReply r s, Correct X Y z ∧
+      RAM.RunsIn p (w (⟨r,X⟩,⟨s,Y⟩)) ((reply r s).put z) (price a b n m)
+
+/-- The list encoding writes the members of each edge in increasing order. -/
+def Bound := BoundOn input
+
+/-- The matrix encoding writes one incidence bit per vertex per occurrence. -/
+def MatrixBound := BoundOn incidence</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.Hypergraph.price</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Hypergraph/Price.lean#L37-L45">GIE/Hypergraph/Price.lean · 37–45 ↗</a><a class="download" href="Lean/GIE/Hypergraph/Price.lean" download>Source ↓</a></div>
+  <p class="source-note">This converts the subset routine’s size parameters to the vertex bound and the number of listed occurrences. The latter enters with a fixed polynomial exponent.</p>
+  <pre tabindex="0"><code>def price (a b n m : ℕ) := 2^(a*(Nat.clog 2 (n+2))^2) * (m+1)^b
+
+theorem convert (a b n m : ℕ) :
+    GI.LogSquaredBudget a b m (max 5 n) ≤ price (a*3^2+b) b n m := by
+  unfold GI.LogSquaredBudget price
+  apply (Nat.mul_le_mul_left _ (scale n m b (ceilings n))).trans
+  rw [← mul_assoc,← pow_add]
+  exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide)
+    (absorb _ _ _ _ _ (Threshold.clog_power _ _ _ (cube n))))</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.Hypergraph.row_bits · Side.matrix</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Hypergraph/Incidence.lean#L25-L30">GIE/Hypergraph/Incidence.lean · 25–30 ↗</a><a class="download" href="Lean/GIE/Hypergraph/Incidence.lean" download>Source ↓</a></div>
+  <p class="source-note">The bit at column j records membership of vertex j. The matrix begins with the order and uses a framed record for each occurrence.</p>
+  <pre tabindex="0"><code>theorem row_bits {n : ℕ} (e : Finset (Fin n)) :
+    mask e = List.ofFn fun j =&gt; decide (j ∈ e) := rfl
+
+def Side.matrix (x : Side) := Codec.nat.put x.n ++ records mask x.X
+
+def incidence (q : Instance) := pair q.1.matrix q.2.matrix</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>GIE.incidence_of_cfsg</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/GIE/Integration/Hypergraph.lean#L54-L58">GIE/Integration/Hypergraph.lean · 54–58 ↗</a><a class="download" href="Lean/GIE/Integration/Hypergraph.lean" download>Source ↓</a></div>
+  <p class="source-note">The matrix proof passes the decoder and the input size estimate to the program construction. This accounts for the conversion from rows to lists.</p>
+  <pre tabindex="0"><code>theorem incidence_of_cfsg (classification : GI.CFSG) :
+    ∃ (p : RAM.Program) (a b : ℕ), Hypergraph.MatrixBound p a b := by
+  obtain ⟨S,h⟩ := subsets_service classification
+  exact Hypergraph.export_program (S := S) (k := 17)
+    (Hypergraph.service (Records.Rows.routine h)) Hypergraph.readIncidence Hypergraph.incidence_paid</code></pre>
+ </details>
+ </section>
+
+ <section id="build"><h2><small>08</small>What Lean checked</h2>
+ <div class="receipt">Passed · 25 December 2026 · Lean 4.36.0 · 496&nbsp;seconds</div>
+ <p>The <a href="Lean/Build.log">recorded run</a> compiled <strong>503 modules</strong> from source and reused pinned dependencies. Its <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Build.log#L1397-L1398">final result</a> records a successful exit. The elapsed time measures verification, independently of the bit cost of the graph algorithm.</p>
+ <table class="scope">
+  <thead><tr><th>Library</th><th>Verification</th><th>Modules</th></tr></thead>
+  <tbody>
+   <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/tree/main/Lean/GIE">GIE</a></td><td>Compiled from project sources</td><td>467</td></tr>
+   <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/tree/main/Lean/External/Graph-Isomorphism/Equivalence">GI family comparison</a></td><td>Compiled from pinned GI sources</td><td>35</td></tr>
+   <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Verification/GlobalAudit.lean">Global audit</a></td><td>Compiled after the theorem modules</td><td>1</td></tr>
+   <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Build.log#L10-L31">GI and dependencies</a></td><td>Reused after checking names, imports and products</td><td>22,914</td></tr>
+   <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Build.log#L5-L9">Mathlib</a></td><td>Reused at the pinned revision</td><td>8,713</td></tr>
+   <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/cfsg/Inputs.md">CFSG and Certificates</a></td><td>Supplied separately and checked by digest</td><td>60,782</td></tr>
+  </tbody>
+ </table>
+ <h3>What the audit checks</h3>
+ <p>The <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Verification/GlobalAudit.lean">global audit</a> checks the printed <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Build.log#L768-L772">theorem interfaces</a> and requires <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Build.log#L773-L801">29 direct proof dependencies</a>. For example, the incidence theorem has to use the decoder and its size estimate. The <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Build.log#L1341-L1364">axiom check</a> covers 560 theorem roots and allows only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>Verification.GlobalAudit · theorem statements</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Verification/GlobalAudit.lean#L537-L546">Verification/GlobalAudit.lean · 537–546 ↗</a><a class="download" href="Lean/Verification/GlobalAudit.lean" download>Source ↓</a></div>
+  <p class="source-note">These typed examples check the argument to the classification step, the resulting graph assertion and both hypergraph encodings. In particular the checked graph assertion shares the program and constants.</p>
+  <pre tabindex="0"><code>example : GI.CFSG → GIE.UniformExclusion := GIE.exclusion_of_cfsg
+example : GI.CFSG := GI.Equivalence.classification
+example : GIE.UniformExclusion := GIE.exclusion
+example : ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.FullBound p a c ∧ GIE.Literal p a c :=
+  GIE.exclusion_checked
+example : ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.Hypergraph.Bound p a c :=
+  GIE.hypergraph
+
+example : ∃ (p : GI.RAM.Program) (a c : ℕ), GIE.Hypergraph.MatrixBound p a c :=
+  GIE.incidence</code></pre>
+ </details>
+ <details class="source">
+  <summary><span><span class="leanmark">Lean</span><code>Verification.GlobalAudit · collectAxioms</code></span></summary>
+  <div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Verification/GlobalAudit.lean#L1140-L1160">Verification/GlobalAudit.lean · 1140–1160 ↗</a><a class="download" href="Lean/Verification/GlobalAudit.lean" download>Source ↓</a></div>
+  <p class="source-note">This part of the audit tests the required constants in proof terms. It then collects transitive axioms using the <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/Verification/GlobalAudit.lean#L550">allowlist</a>. Any unexpected assumption fails the audit.</p>
+  <pre tabindex="0"><code>  unless auditNames.eraseDups.length == auditNames.length do
+    throwError "Duplicate theorem in the global audit"
+  for (root, required) in checks do
+    unless auditNames.contains root do
+      throwError "Proof dependency check outside the global audit: {root}"
+    let some (.thmInfo info) := env.find? root
+      | throwError "Expected a theorem at {root}"
+    let used := info.value.getUsedConstants
+    for dep in required do
+      unless used.contains dep do
+        throwError "Missing direct proof dependency {root} -&gt; {dep}"
+      logInfo m!"Proof dependency {root} -&gt; {dep}"
+  for root in auditNames do
+    let some (.thmInfo _) := (← getEnv).find? root
+      | throwError "Expected a theorem at {root}"
+    let axs ← collectAxioms root
+    for ax in axs do
+      unless allowed.contains ax do
+        throwError "Unexpected assumption {ax} in {root}"
+    logInfo m!"{root} depends on axioms {axs.toList}"
+  logInfo m!"Checked {auditNames.length} theorem roots."</code></pre>
+ </details>
+ <h3>Scope of the result</h3>
+ <p>The verification proves that a finite deterministic program exists for the stated legal inputs. It does not extract an executable or formalize every consequence in the paper. It relies on the pinned Lean compiler and precompiled inputs. The <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/cfsg/Imports.md">166 retained source interfaces</a> are distinct from the 48,958 CFSG and 11,824 Certificates input modules. The hashes identify these products. This run did not rebuild them.</p>
+ <h3>Using the theorems</h3>
+ <p>After following the <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/README.md#verification">verification guide</a>, start a Lean client file with the following lines. The <code>module</code> header loads the public interfaces. The checks below display the statements available to a caller.</p>
+ <pre class="client" tabindex="0"><code>module
+
+import GIE.Integration.Classification
+
+#check GIE.exclusion_of_cfsg
+#check GI.Equivalence.classification
+#check GIE.exclusion_checked
+#check GIE.FullBound.short
+#check GIE.hypergraph
+#check GIE.incidence</code></pre>
+ <div class="doclinks">
+  <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/tree/main/Lean/GIE">GIE sources ↗</a>
+  <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/External/README.md">Libraries and authors ↗</a>
+  <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/README.md#verification">Reproduce the check ↗</a>
+  <a href="Lean/Build.log">Build.log ↗</a>
+  <a href="Paper/main.pdf#page=44">Paper · p. 44 ↗</a>
+ </div>
+ </section>
+ </article>
+</main>
+<footer><a href="index.html">← Project homepage</a><a href="#theorem">Back to theorem ↑</a></footer>
+</body>
+</html>

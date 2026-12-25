@@ -4,7 +4,7 @@ Xuda Ye · Deming Chu · Zhihan Zhang
 
 [Manuscript](main.pdf) · [Project overview](../README.md) · [Proof reader](../Pseudo-Proofs/dependencies.html) · [BibTeX](../citation.bib)
 
-The 23 December 2026 manuscript has 57 pages. The PDF page numbers match the printed numbers. Some sections share a page.
+The 25 December 2026 manuscript has 57 pages. The PDF page numbers match the printed numbers. Some sections share a page.
 
 ## Reading the argument
 
@@ -22,6 +22,7 @@ For the statement and applications, start with [Theorem 1](main.pdf#page=3) and 
 | [8. Simple factors](sections/08-simple.tex) | [38–42](main.pdf#page=38) | How can a nonabelian factor force a strict decrease? |
 | [9. Total cost](sections/09-exclusion.tex) | [42–44](main.pdf#page=42) | Why do at most $4n^4$ ordered boundary list comparisons suffice? |
 | [10. Conclusion](sections/10-conclusion.tex) | [44](main.pdf#page=44) | What remains open for canonical labeling? |
+| [Formal verification](verification.tex) | [44](main.pdf#page=44) | What does Lean check about the running time, outputs and classification theorem? |
 | [A. Local parameters](appendices/a-parameters.tex) | [45–46](main.pdf#page=45) | How do successful parameter choices bound the cost on a particular input? |
 | [B. Incidence moments](appendices/b-subsets.tex) | [47–55](main.pdf#page=47) | How can we double the order of a moment without storing the full tensor? |
 | [References](references.bib) | [56–57](main.pdf#page=56) | Which results are used from earlier work? |
@@ -29,6 +30,10 @@ For the statement and applications, start with [Theorem 1](main.pdf#page=3) and 
 [Corollary 2.4](main.pdf#page=9) gives the hypergraph bound. Its [proof](main.pdf#page=13) encodes the multiplicities of the edges in fixed positions, so only the vertices contribute to the group parameter.
 
 The [proof outline](../Pseudo-Proofs/README.md#reading-order) orders the arguments by dependency. In particular, [Proposition B.6](main.pdf#page=52) supplies the vector calculation for [Proposition 3.8](main.pdf#page=13), whose proof starts on [page 54](main.pdf#page=54).
+
+## Formal verification
+
+Lean 4 verifies [Theorem 1](main.pdf#page=3) and [Corollary 2.4](main.pdf#page=9). The [verification page](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/verification.html) explains the input words, the cost of each RAM instruction and the theorem statements. The [final module](../Lean/GIE/Integration/Classification.lean) applies the classification proof from [AxiomMath](https://github.com/AxiomMath/CFSG) through the bounded-degree library. The [verification instructions](../Lean/README.md#verification) identify the reused libraries and the [log](../Lean/Build.log) records the check.
 
 ## Results from the bounded-degree paper
 
@@ -44,4 +49,4 @@ From this directory, use a TeX Live installation with pdfLaTeX, BibTeX and latex
 latexmk -pdf -synctex=1 -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-The master file [main.tex](main.tex) fixes the manuscript date at 23 December 2026. After repagination, check links in both homepages, the reading guides and the offline reader. The comments beginning with `% PP` in the source identify related proof entries.
+The master file [main.tex](main.tex) fixes the manuscript date at 25 December 2026. After repagination, check links in both homepages, the reading guides and the offline reader. The comments beginning with `% PP` in the source identify related proof entries.

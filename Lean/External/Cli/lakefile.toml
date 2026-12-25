@@ -1,0 +1,9 @@
+name = "Cli"
+defaultTargets = ["Cli"]
+
+[leanOptions]
+experimental.module = true
+
+[[lean_lib]]
+name = "Cli"
+globs = ["Cli.*"]

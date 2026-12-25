@@ -10,7 +10,7 @@ The [main theorem](5_graphs/2_exclusion.md#5_graphs/2_exclusion::thm::exclusion)
 $$
                          h^{O(\log h)}n^{O(1)}.
 $$
-For all $n\ge0$, including empty and singleton inputs, the bound is $C\,2^{a\lceil\log(h+2)\rceil^2}(n+2)^c$ for absolute positive constants $C,a,c$. The algorithm always returns generators of **both** automorphism groups. It reports nonisomorphism or supplies a witness $\sigma$, in which case the entire isomorphism coset is $\operatorname{Iso}(G,H)=\operatorname{Aut}(G)\sigma=\sigma\operatorname{Aut}(H)$.
+For all $n\ge0$, including empty and singleton inputs, the bound is $C\cdot 2^{a\lceil\log(h+2)\rceil^2}(n+2)^c$ for absolute positive constants $C,a,c$. The algorithm always returns generators of **both** automorphism groups. It reports nonisomorphism or supplies a witness $\sigma$, in which case the entire isomorphism coset is $\operatorname{Iso}(G,H)=\operatorname{Aut}(G)\sigma=\sigma\operatorname{Aut}(H)$.
 
 Any forbidden topological minor on $h$ vertices gives the same bound, since a subdivision of $K_h$ contains a subdivision of that graph. The [structural parameters](5_graphs/3_consequences.md#5_graphs/3_consequences::cor::structural) give concrete choices of $h$. In particular [polynomial time](5_graphs/3_consequences.md#5_graphs/3_consequences::cor::window) holds throughout $h\le 2^{O(\sqrt{\log(n+2)})}$ when $n$ is the larger input order.
 

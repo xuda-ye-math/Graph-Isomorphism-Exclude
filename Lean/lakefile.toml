@@ -1,0 +1,75 @@
+name = "GIE"
+version = "0.1.0"
+defaultTargets = ["GIE"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "Cli"
+path = "External/Cli"
+
+[[require]]
+name = "batteries"
+path = "External/batteries"
+
+[[require]]
+name = "Qq"
+path = "External/Qq"
+
+[[require]]
+name = "aesop"
+path = "External/aesop"
+
+[[require]]
+name = "proofwidgets"
+path = "External/proofwidgets"
+
+[[require]]
+name = "importGraph"
+path = "External/importGraph"
+
+[[require]]
+name = "LeanSearchClient"
+path = "External/LeanSearchClient"
+
+[[require]]
+name = "plausible"
+path = "External/plausible"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "cfsg"
+path = "External/cfsg"
+
+[[require]]
+name = "TauCeti"
+path = "External/tau-ceti"
+
+[[require]]
+name = "MarotiOrdersOfPrimitiveGroups"
+path = "External/MarotiOrdersOfPrimitiveGroups"
+
+[[require]]
+name = "graphIsomorphismLog2"
+path = "External/GraphIsomorphismLog2"
+
+[[require]]
+name = "graphIso"
+path = "External/graph-iso-lean"
+
+[[require]]
+name = "Isomorphism"
+path = "External/Graph-Isomorphism"
+
+[[lean_lib]]
+name = "GIE"
+globs = ["GIE.+"]
+
+[[lean_lib]]
+name = "Verification"
+roots = ["Verification.GlobalAudit"]

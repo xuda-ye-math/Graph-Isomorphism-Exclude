@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Graph Isomorphism with an Excluded Topological Minor</title>
-<meta name="description" content="For graphs excluding a clique as a topological minor, a deterministic algorithm decides isomorphism and returns a generating set for each graph’s full automorphism group. Its running time is quasipolynomial in the clique order and polynomial in the graph order.">
+<meta name="description" content="Lean 4 verifies the graph isomorphism theorem for graphs excluding a clique subdivision, including bit complexity, a witness on success and both automorphism groups.">
 <meta name="theme-color" content="#104940">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="icon" sizes="32x32" href="assets/icon-32.png">
@@ -25,7 +25,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Graph Isomorphism with an Excluded Topological Minor">
-<meta property="og:description" content="For graphs excluding a clique as a topological minor, a deterministic algorithm decides isomorphism and returns a generating set for each graph’s full automorphism group. Its running time is quasipolynomial in the clique order and polynomial in the graph order.">
+<meta property="og:description" content="Lean 4 verifies the graph isomorphism theorem for graphs excluding a clique subdivision, including bit complexity, a witness on success and both automorphism groups.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -58,7 +58,7 @@
     }
   ],
   "inLanguage": "en",
-  "dateModified": "2026-12-23",
+  "dateModified": "2026-12-25",
   "url": "https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/",
   "encoding": {
     "@type": "MediaObject",
@@ -66,7 +66,7 @@
     "encodingFormat": "application/pdf"
   }
 }</script>
-<link rel="stylesheet" href="assets/page.css">
+<link rel="stylesheet" href="assets/page.css?v=20261225">
 <script>
 window.MathJax = {
   tex: {
@@ -85,7 +85,7 @@ window.MathJax = {
 <body>
 <header>
   <div class="top">
-    <span>Manuscript · 23 December 2026</span>
+    <span>Manuscript · 25 December 2026</span>
     <a href="index-zh.html" lang="zh-CN"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>中文</a>
   </div>
   <div class="intro">
@@ -102,6 +102,7 @@ window.MathJax = {
   <nav class="links" aria-label="Project resources">
     <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>Paper <small>PDF · 57 pages</small></a>
     <a class="secondary" href="Pseudo-Proofs/dependencies.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>Proof reader</a>
+    <a class="secondary" href="verification.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean proof</a>
     <a class="secondary" href="#guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4q5-2 10 1 5-3 10-1v16q-5-2-10 1-5-3-10-1zM12 5v16"/></svg>Reading guide</a>
     <a class="secondary" href="#cite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6v6q0 5-6 6l3-6H4zM14 6h6v6q0 5-6 6l3-6h-3z"/></svg>Cite</a>
     <a class="secondary" href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M10 5H4v15h15v-6"/></svg>GitHub</a>
@@ -114,6 +115,11 @@ window.MathJax = {
   <p>Suppose two simple undirected graphs each have at most $n$ vertices and neither contains a subdivision of $K_h$. Our deterministic algorithm decides whether the graphs are isomorphic and returns one isomorphism if they are. In either case, it returns <strong>a generating set for each graph’s full automorphism group</strong>. For $n\ge 2$ and $h\ge 3$, the worst-case number of bit operations satisfies</p>
   <p class="eq">\[T(n,h) \le h^{O(\log h)}\,n^{O(1)}.\]</p>
   <p>The two graphs are the only inputs. The exponent of $n$ is independent of $h$, so $h\le 2^{O(\sqrt{\log n})}$ suffices for <a href="Paper/main.pdf#page=6">polynomial time</a>.</p>
+</section>
+<section class="status" aria-labelledby="formal">
+  <h2 class="label" id="formal">Lean 4 verification complete <a href="verification.html">Computation model and theorem interfaces →</a></h2>
+  <p><strong><a href="verification.html#theorem">1. Graphs and hypergraphs.</a></strong> Lean verifies the bit complexity and all outputs of <a href="Paper/main.pdf#page=3">Theorem 1</a> and <a href="verification.html#hypergraphs">Corollary 2.4</a>. This includes the two generating sets even for graphs of different orders.</p>
+  <p><strong><a href="verification.html#classification">2. Classification.</a></strong> The graph proof names its hypothesis <code>GI.CFSG</code>. The final theorems supply it using <a href="https://github.com/AxiomMath/CFSG">AxiomMath’s proof</a> of the classification of finite simple groups and the bounded-degree library.</p>
 </section>
 <h2 id="guide">One boundary, many components</h2>
 <p>Remove the two diamonds from either graph in <a href="Paper/main.pdf#page=2">Figure 1</a>. Four identical paths remain. Any one path can be matched to any other if we can choose which diamond goes where. Can one choice work for all four?</p>
@@ -152,12 +158,27 @@ window.MathJax = {
   </div>
 </section>
 <p class="fine"><a href="Paper/main.tex">LaTeX source</a> · <a href="Paper/README.md">Build instructions</a> · <a href="Pseudo-Proofs/README.md">Outline by topic</a></p>
+<section class="proof lean-panel" aria-labelledby="lean">
+  <a href="verification.html#graphs"><img src="assets/lean-verification.webp" width="936" height="622" alt="A path and a triangle with different numbers of vertices and their two automorphism groups" loading="lazy"></a>
+  <div>
+    <h2 id="lean">Inside the Lean proof</h2>
+    <p>Compare the <a href="verification.html#words">input and output bits</a> for three graph pairs, then step through a memory access. The <a href="Paper/main.pdf#page=44">paper</a> describes the verification. Lean 4.36.0 compiled 503 modules, reusing the GI and Mathlib libraries and checking the supplied classification artifacts.</p>
+    <nav aria-label="Lean verification">
+      <a href="verification.html#words">Input and output ↗</a>
+      <a href="verification.html#cost">Bit costs ↗</a>
+      <a href="verification.html#interfaces">Theorem interfaces ↗</a>
+      <a href="verification.html#build">Build evidence ↗</a>
+      <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude/blob/main/Lean/README.md#verification">Verification guide ↗</a>
+      <a href="Lean/Build.log">Build.log ↗</a>
+    </nav>
+  </div>
+</section>
 <div class="cite-head"><h2 id="cite">Cite</h2><a href="citation.bib" download>Download BibTeX ↓</a></div>
 <pre>@misc{YeChuZhang2026,
   author = {Ye, Xuda and Chu, Deming and Zhang, Zhihan},
   title  = {Graph Isomorphism with an Excluded Topological Minor},
   year   = {2026},
-  note   = {Manuscript, 23 December 2026}
+  note   = {Manuscript, 25 December 2026}
 }</pre>
 <p>Questions and corrections are welcome at <a href="mailto:ye481@purdue.edu">ye481@purdue.edu</a> (Xuda Ye).</p>
 </main>

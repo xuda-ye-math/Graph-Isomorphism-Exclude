@@ -1,0 +1,9 @@
+name = "batteries"
+defaultTargets = ["Batteries"]
+
+[leanOptions]
+linter.missingDocs = true
+
+[[lean_lib]]
+name = "Batteries"
+globs = ["Batteries.*"]

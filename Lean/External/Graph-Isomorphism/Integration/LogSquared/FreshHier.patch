@@ -1,0 +1,16 @@
+--- a/Workspace/Impl/FreshHier.lean
++++ b/Workspace/Impl/FreshHier.lean
+@@ -184,6 +184,13 @@
+   have mx2 := mx (Val.list []).wt (Val.list [Val.list [encFun lab, Val.nat (Nat.card (orb G' a)),
+       Val.nat (Nat.card (orb G' a)), Val.nat 0]]).wt
+   simp only [hierK, loK, countK, orbitK] at *
++  rw [← hX] at mx1
++  rw [← q4] at wfh
++  rw [hinp,q1,q2]
++  have o := hrepc.trans_eq hrepc'
++  grw [mx1, mx2, o, horbc, weq', wnil, w7, wfh, w5, w4, w3, w2, w1, wlo, wi, wlab, wM,
++    wD1, wD2, wo, wns, wg, w0, w1', hMs]
++  clear * - hX hX1 p12 p23 p36 p615
+   omega
+ 
+ end GI.Impl

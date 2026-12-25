@@ -1,0 +1,70 @@
+module
+
+public import GIReduce.LogSquared.Positions.TreePassiveRoundReadPairs
+public import GIReduce.LogSquared.Positions.TreePassiveRoundRootProduct
+
+@[expose] public section
+
+/-!
+# Keep the factor bounds after choosing generators for the retained group
+-/
+
+noncomputable section
+namespace GI.LogSquared.Positions
+namespace Mixed
+open GI.Position GI.Position.Batches
+
+namespace Passive
+open GI.FiniteAlgebra GI.FiniteAlgebra.Transport Module
+open GI.Vector.Source Function GI.Abelian.Heavy RadicalFree
+variable {G Q : Type} [Group G] [Group Q] (q : G →* Q) (hq : Surjective q)
+    (P : ∀ M : minima Q, Power M) [Fintype (minima Q)]
+open Subgroup
+
+variable {I : Type} [Fintype I] (A : Named G I) (t : ℕ)
+    [Finite G] [∀ i, Finite (A.E i)] (main : CFSG)
+    (h : Gap A ⊤ t) {r : ℕ} (hw : ∀ i, A.width i ≤ r)
+
+open GI.LogSquared.Models
+variable [∀ i, DecidableEq (simpleType P i)] (tables : ∀ i, CoverTable (simpleType P i))
+    (b : ℕ)
+
+variable {Z : Type} [Group Z] {U : I → Type} [∀ i, Group (U i)]
+    (σ : G →* Z) (f : ∀ i, G →* U i) (data : Labels A σ f)
+
+variable (c : CoverFacts) (hb : 512 ≤ b)
+    [Group.IsSolvable q.ker] [Group.IsSolvable σ.range]
+    {p : ℕ} [Fact p.Prime] [∀ i, CharP (A.E i) p]
+open GI.Service
+variable {X : Type} [Fintype X] [DecidableEq X] [DecidableEq G] (D : Domain G X)
+    [DecidableEq (Survivors P tables b r)] [Fintype (Survivors P tables b r)]
+    [Finite Q] [DecidableEq Q] (hr : RadicalFree Q)
+    (roots : List G) (htop : listGroup roots = ⊤)
+    {a : ℕ} (ht : 0 < t) (hradius : r ≤ a*t^8)
+    {k : ℕ} (hk : 1 ≤ k)
+    (polar : ∀ j : Survivors P tables b r, ∀ M, (pickedModel P tables b j).2 = .quad M →
+      Nat.card (imageRead (remainder q P (discarded P tables b r)) (Fintype.card X^2) j).ker ≤
+        let a := (pickedModel P tables b j).1.val
+        (a.p ^ a.a) ^ (a.m*k))
+attribute [local instance] jointDefect_normal
+local notation "discard₀" => discarded P tables b r
+local notation "limit₀" => 2^(indexRate a (dropRate b) * ∑ i, A.width i)
+
+local notation "enough₀" => keep_limit q hq P A t main h hw tables b hr ht hradius
+local notation "roots₀" => keepSeeds q P discard₀ tables D roots htop limit₀ enough₀
+local notation "top₀" => keepSeeds_top q P discard₀ tables D roots htop limit₀ enough₀
+
+def rootPairs := readPairs q hq P A main hw tables b σ f data c hb (p := p)
+  D roots₀ top₀ hk polar
+
+theorem rootPairs_bound (j : Survivors P tables b r) :
+    (rootPairs q hq P A t main h hw tables b σ f data c hb (p := p)
+      D hr roots htop ht hradius hk polar j).KernelBound k :=
+  readPairs_bound q hq P A main hw tables b σ f data c hb (p := p) D roots₀ top₀ hk polar j
+
+end Passive
+
+end Mixed
+end GI.LogSquared.Positions
+end
+

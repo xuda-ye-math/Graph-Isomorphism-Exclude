@@ -1,0 +1,58 @@
+module
+
+public import Isomorphism.LogSquared.CoordinateRAM.PointSampleBasis
+
+@[expose] public section
+
+/-! # Apply a displayed ambient operator to any quotient vector in native coordinates -/
+
+noncomputable section
+set_option autoImplicit false
+namespace GI.LogSquared.Wide.Wire.CoordinatePlay
+
+open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.First.Image GI.Faithful
+open GI.RAM.First.Quartic.Inflation
+
+variable {α : Type} {Γ : Formula.Context α}
+
+open GI.LogSquared.Coordinates GI.LogSquared.Coordinates.Native
+open GI.LogSquared.Classical.Twist.Data GI.FiniteAlgebra Module
+open GI.Vector.Coordinates.Decompose.Effective GI.Vector.Affine
+open scoped TensorProduct
+attribute [local instance] Frame.FourthPower.spaceGroup Frame.FourthPower.spaceModule
+
+namespace SampleChart
+open GI.RAM.Quartic GI.LogSquared.Wide.Wire.RecoveryPlay
+open GI.Vector.Source GI.RAM.First.Quartic.Inflation.Affine
+open GI.FiniteAlgebra.ExtensionRows
+open scoped _root_.Classical
+variable {y : α → ChiefJob} (h : ChartData Γ y)
+    (i : ∀ b, Index (y b)) (hi : Num Γ (fun b => (i b).val))
+
+include h in
+theorem applyBlock (s : ∀ b, (rowProjection (y b) (i b)).Split) (t : Projected Γ i s)
+    (T : ∀ b, End (y b).N.powerBase.K (y b).N.Fourth)
+    (ht : Spectral.Table Γ (fun b => (y b).D.scalarBasis) (fun b => (y b).N.fourthRows)
+      (fun b => LinearMap.toMatrixAlgEquiv (y b).N.ambientFourthBasis (T b)))
+    (v : ∀ b, rowSpace (y b) (i b)) (hv : Word Γ (fun b => encode (y b) (i b) (v b))) :
+    Word Γ (fun b => encode (y b) (i b) ((s b).columns.q (T b ((s b).columns.inc (v b))))) := by
+  have k := measured h i s t
+  have f := h.data.scalarBasis (fun b => (y b).D)
+  have l := (layers h).fourthLength
+  have z : GI.RAM.Quartic.Columns.Vector Γ (fun b => (y b).D.scalarBasis)
+      (fun b => (y b).N.ambientFourthBasis) (fun b => (y b).N.fourthRows)
+      (fun b => (s b).columns.inc (v b)) := GI.RAM.Quartic.Columns.sectionVector (fun b => (s b).columns) f (w := v)
+    (k.decode (v := v) hv)
+  have w : GI.RAM.Quartic.Columns.Vector Γ (fun b => (y b).D.scalarBasis)
+      (fun b => (y b).N.ambientFourthBasis) (fun b => (y b).N.fourthRows)
+      (fun b => T b ((s b).columns.inc (v b))) := GI.RAM.Quartic.Columns.Vector.transform
+    (a := fun b => (y b).N.ambientFourthBasis) (z := fun b => (s b).columns.inc (v b))
+    (T := T) f l (fun b => (y b).N.fourthRows_spec) z ht
+  exact k.encode (v := fun b => (s b).columns.q (T b ((s b).columns.inc (v b))))
+    (GI.RAM.Quartic.Columns.projection (fun b => (s b).columns) f l
+      (fun b => (y b).N.fourthRows_spec) t (z := fun b => T b ((s b).columns.inc (v b))) w)
+
+end SampleChart
+
+end GI.LogSquared.Wide.Wire.CoordinatePlay
+end

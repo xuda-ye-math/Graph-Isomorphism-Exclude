@@ -1,0 +1,36 @@
+module
+
+public import GITheory.Group.Geck.Certificate
+
+@[expose] public section
+
+/-!
+# Closed lists of root labels for the exceptional Cartan matrices
+
+Starting with the simple rows, repeatedly subtract the appropriate
+Cartan multiple until no new labels occur. The lists retain only the
+nonnegative codes. The Lean kernel independently checks containment
+of all simple rows and closure under every simple reflection.
+-/
+
+namespace GI.Geck.Code
+
+private def e8Labels : List ℕ :=
+  [7, 55, 56, 62, 385, 440, 441, 447, 496, 503,
+   3144, 3529, 3584, 3585, 3591, 3640, 3647, 4025, 4032, 4087,
+   25088, 28232, 28617, 28672, 28673, 28679, 28728, 28735, 29113, 29120,
+   29175, 32257, 32264, 32319, 32704, 32760, 200704, 225792, 228936, 229321,
+   229376, 229377, 229383, 229432, 229439, 229817, 229824, 229879, 232961, 232968,
+   233023, 233408, 233464, 258049, 258056, 258111, 258496, 258552, 261640, 261696,
+   262081, 262136, 262143, 1605632, 1806336, 1831424, 1834568, 1834953, 1835008, 1835009,
+   1835015, 1835064, 1835071, 1835449, 1835456, 1835511, 1838593, 1838600, 1838655, 1839040,
+   1839096, 1863681, 1863688, 1863743, 1864128, 1864184, 1867272, 1867328, 1867713, 1867768,
+   1867775, 2064385, 2064392, 2064447, 2064832, 2064888, 2067976, 2068032, 2068417, 2068472,
+   2068479, 2093064, 2093120, 2093505, 2093560, 2093567, 2096649, 2096704, 2096711, 2097089,
+   2097096, 2097145, 2097151, 2097152, 2097207, 2097592, 2100736, 2125824, 2326528, 3932160]
+
+theorem e8 : Certified (CartanMatrix.E 8) 240 := by
+  refine ⟨e8Labels,by decide,?_⟩
+  decide +kernel
+
+end GI.Geck.Code

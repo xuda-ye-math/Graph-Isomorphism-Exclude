@@ -37,3 +37,6 @@ __pycache__/
 /Paper/build/
 /Paper/_minted*/
 # Keep Paper/main.pdf, .nojekyll and the offline proof reader.
+
+# Lean compiler products and local package caches
+.lake/

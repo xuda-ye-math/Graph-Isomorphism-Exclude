@@ -1,0 +1,6 @@
+name = "plausible"
+defaultTargets = ["Plausible"]
+
+[[lean_lib]]
+name = "Plausible"
+globs = ["Plausible.*"]

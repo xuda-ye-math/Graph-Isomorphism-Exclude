@@ -1,0 +1,3 @@
+# Only the CFSG and Certificates namespaces are supplied as binary inputs.
+# No library target in this package builds the classification or its certificates.
+name = "cfsg"

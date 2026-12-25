@@ -1,0 +1,570 @@
+--- a/GraphIso/CertProg/Cert.lean
++++ b/GraphIso/CertProg/Cert.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.CertProg.Step
+@@ -277,7 +278,7 @@
+       case hc =>
+         simp only [Prim.cost, loopRoundCost]
+         omega
+-    · exact Set.subset_eq_empty (pairCoset_antitone φ A A' x x' hi.le) hCi
++    · exact Set.eq_empty_of_subset (pairCoset_antitone φ A A' x x' hi.le) hCi
+   | some c =>
+     obtain ⟨σd, N', hs, e⟩ := c
+     obtain ⟨hσd, hN', hHv, hlen, hden, hWnd, hWmem⟩ := hsome _ rfl
+--- a/GraphIso/Certificates/Cases.lean
++++ b/GraphIso/Certificates/Cases.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.SplitJohnson.Output
+@@ -171,7 +172,7 @@
+   simp only [SubMulAction.val_smul] at hf0' hf1'
+   refine ⟨b⁻¹ * (f : P) * a, ?_⟩
+   ext i
+-  rw [Function.Embedding.smul_apply, mul_smul, mul_smul, inv_smul_eq_iff]
++  rw [smul_apply, mul_smul, mul_smul, inv_smul_eq_iff]
+   refine Fin.addCases (fun j => ?_) (fun j => ?_) i
+   · rw [ha j, hf j, hb j]
+   · fin_cases j
+--- a/GraphIso/Coherent/ListProg.lean
++++ b/GraphIso/Coherent/ListProg.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.Programs.List
+@@ -1092,7 +1093,7 @@
+     Prog.Wf r Γ (filterProg xs₁ p₁) (filterProg xs₂ p₂) := by
+   unfold filterProg
+   prog_wf
+-  all_goals exact hp _ (fun y hy => by simp [hy]) _ _ (by simp)
++  exact hp _ (fun y hy => by simp [hy]) _ _ (by simp)
+ 
+ theorem wfCmp_cmpNat :
+     WfCmp (S := S) (rec := rec) r Γ (fun x y => cmpNatProg (var := var₁) x y)
+@@ -1108,7 +1109,7 @@
+     Prog.Wf r Γ (lexCmpProg cmp₁ a₁ b₁) (lexCmpProg cmp₂ a₂ b₂) := by
+   unfold lexCmpProg lexStepProg
+   prog_wf
+-  all_goals exact hc _ (fun z hz => by simp [hz]) _ _ _ _ (by simp) (by simp)
++  exact hc _ (fun z hz => by simp [hz]) _ _ _ _ (by simp) (by simp)
+ 
+ theorem wfCmp_cmpN :
+     WfCmp (S := S) (rec := rec) r Γ (fun x y => cmpNProg (var := var₁) x y)
+@@ -1127,7 +1128,7 @@
+     Prog.Wf r Γ (insertProg cmp₁ a₁ l₁) (insertProg cmp₂ a₂ l₂) := by
+   unfold insertProg insStepProg
+   prog_wf
+-  all_goals exact hc _ (fun z hz => by simp [hz]) _ _ _ _ (by simp [ha]) (by simp)
++  exact hc _ (fun z hz => by simp [hz]) _ _ _ _ (by simp [ha]) (by simp)
+ 
+ theorem wf_sortProg {t : Ty} {cmp₁ : var₁ t → var₁ t → Prog S rec var₁ .nat}
+     {cmp₂ : var₂ t → var₂ t → Prog S rec var₂ .nat} (hc : WfCmp r Γ cmp₁ cmp₂)
+@@ -1145,7 +1146,7 @@
+     Prog.Wf r Γ (insertNewProg cmp₁ a₁ l₁) (insertNewProg cmp₂ a₂ l₂) := by
+   unfold insertNewProg insNewStepProg
+   prog_wf
+-  all_goals exact hc _ (fun z hz => by simp [hz]) _ _ _ _ (by simp [ha]) (by simp)
++  exact hc _ (fun z hz => by simp [hz]) _ _ _ _ (by simp [ha]) (by simp)
+ 
+ theorem wf_dedupSortProg {t : Ty} {cmp₁ : var₁ t → var₁ t → Prog S rec var₁ .nat}
+     {cmp₂ : var₂ t → var₂ t → Prog S rec var₂ .nat} (hc : WfCmp r Γ cmp₁ cmp₂)
+@@ -1162,7 +1163,7 @@
+     Prog.Wf r Γ (idxOfProg cmp₁ a₁ l₁) (idxOfProg cmp₂ a₂ l₂) := by
+   unfold idxOfProg idxStepProg
+   prog_wf
+-  all_goals exact hc _ (fun z hz => by simp [hz]) _ _ _ _ (by simp [ha]) (by simp)
++  exact hc _ (fun z hz => by simp [hz]) _ _ _ _ (by simp [ha]) (by simp)
+ 
+ end Wf
+ 
+--- a/GraphIso/Giant/Case1.lean
++++ b/GraphIso/Giant/Case1.lean
+@@ -1,5 +1,7 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
++public import Mathlib.Algebra.Group.Pointwise.Set.Card
+ public import GraphIso.Align.PartOps
+ public import GraphIso.Align.AlignProg
+ public import GraphIso.Certificates.Cases
+@@ -228,7 +230,8 @@
+     orbit (baseHom F n hF).range b = {c | n + c.val ∈ orbitOfD os (n + b)} := by
+   obtain ⟨-, -, hj⟩ := c1_orbitOfD hos (u := n + b) (by omega) (by omega)
+   ext c
+-  rw [Set.mem_ofPred_eq, hj, c1_sameOrbit_iff hF]
++  change c ∈ orbit (baseHom F n hF).range b ↔ n + c.val ∈ orbitOfD os (n + b)
++  rw [hj, c1_sameOrbit_iff hF]
+ 
+ /-- The orbit length is the length of the listed orbit. -/
+ theorem c1_card_orbit (hF : IsInvariant F (baseSet n N))
+--- a/GraphIso/Graph/Subsets.lean
++++ b/GraphIso/Graph/Subsets.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.Graph.Swap
+@@ -43,7 +44,7 @@
+       ∀ x, x ∈ tset (sort3 t) ↔ x ∈ tset t := by
+   obtain ⟨a, b, c⟩ := t
+   simp only [sort3, sort2, mem_tset]
+-  split_ifs <;> (try dsimp only) <;>
++  split_ifs <;> dsimp only <;>
+     refine ⟨by omega, by omega, fun x => ⟨fun h => by omega, fun h => by omega⟩⟩
+ 
+ /-- A canonical triple: increasing, with a repeated last pair only for a singleton. -/
+--- a/GraphIso/Main/DynSeq.lean
++++ b/GraphIso/Main/DynSeq.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.Main.Frame
+@@ -472,11 +473,10 @@
+     Prog.Wf r Γ (dynSeqProg h₁ xy₁ c₁ p₁) (dynSeqProg h₂ xy₂ c₂ p₂) := by
+   unfold dynSeqProg dynStep mkWindow markProg Toolkit.filterList mapList
+   prog_wf
+-  all_goals
+-    exact hh _ (fun y hy => by simp [hy]) _ _ _ _ _ _
+-      (by repeat (first | exact List.mem_cons_self | exact hxy | apply List.mem_cons_of_mem))
+-      (by repeat (first | exact List.mem_cons_self | exact hc | apply List.mem_cons_of_mem))
+-      (by repeat (first | exact List.mem_cons_self | exact hp | apply List.mem_cons_of_mem))
++  exact hh _ (fun y hy => by simp [hy]) _ _ _ _ _ _
++    (by repeat (first | exact hxy | apply List.mem_cons_of_mem))
++    (by simp)
++    (by simp)
+ 
+ end Wf
+ 
+--- a/GraphIso/Main/M2bLoop.lean
++++ b/GraphIso/Main/M2bLoop.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.Main.DynSeq
+@@ -1053,9 +1054,7 @@
+     Prog.Wf r Γ (mlHandle sub₁ L₁ n₀₁ n₁ xy₁ c₁ O₁) (mlHandle sub₂ L₂ n₀₂ n₂ xy₂ c₂ O₂) := by
+   unfold mlHandle mkWindow mkHInstProg mapList
+   prog_wf
+-  all_goals first
+-    | exact wf_ncBProg (by ml_mem) (by ml_mem) (by ml_mem) (by ml_mem)
+-    | exact hsub _ (fun y hy => by simp [hy]) _ _ (List.Mem.head _)
++  exact hsub _ (fun y hy => by simp [hy]) _ _ (List.Mem.head _)
+ 
+ theorem wf_mlInner {sub₁ : var₁ (hinstTy D) → Prog (groupSig D) rec var₁ (Ty.answer D)}
+     {sub₂ : var₂ (hinstTy D) → Prog (groupSig D) rec var₂ (Ty.answer D)}
+--- a/GraphIso/Main/M5Core.lean
++++ b/GraphIso/Main/M5Core.lean
+@@ -1,5 +1,7 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
++public import Mathlib.Data.List.Flatten
+ public import GraphIso.Main.M5Cases
+ 
+ /-!
+--- a/GraphIso/Main/M5Restrict.lean
++++ b/GraphIso/Main/M5Restrict.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.Main.Frame
+@@ -1304,10 +1305,7 @@
+   unfold restrictBaseProg rbPtsProg rbLabelsProg liftAnswerProg posProg restrictStrProg
+     restrictCompProg restrictPermProg mkWindow permOne permMul mapList
+   prog_wf
+-  all_goals first
+-    | exact Or.inl ⟨rfl, HEq.rfl⟩
+-    | simp [hI, hL]
+-    | exact hcont _ (fun y hy => by simp [hy]) _ _ (List.Mem.head _)
++  exact hcont _ (fun y hy => by simp [hy]) _ _ (List.Mem.head _)
+ 
+ end Wf
+ 
+--- a/GraphIso/Main/SharpWork.lean
++++ b/GraphIso/Main/SharpWork.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.Main.FullSharp
+@@ -333,7 +334,7 @@
+       GraphIso.Case2b.tuplesCost L' j' := by
+   unfold GraphIso.Case2b.tuplesCost
+   gcongr
+-  all_goals omega
++  omega
+ 
+ @[gcongr only] theorem CostMono.Case2b_allCost {m m' nΦ nΦ' j j' Cc Cc' Lc Lc' : ℕ} (h0 : m ≤ m')
+     (h1 : nΦ ≤ nΦ') (h2 : j ≤ j') (h3 : Cc ≤ Cc') (h4 : Lc ≤ Lc') (x0 : 1 ≤ nΦ') :
+@@ -455,7 +456,7 @@
+       GraphIso.Case2b.colCost m'' a' Btr' Bstab' Borb' := by
+   unfold GraphIso.Case2b.colCost
+   gcongr
+-  all_goals omega
++  omega
+ 
+ @[gcongr only] theorem CostMono.Case2b_extCost {m m' P P' L L' : ℕ} (h0 : m ≤ m') (h1 : P ≤ P')
+     (h2 : L ≤ L') :
+@@ -1239,14 +1240,14 @@
+       GraphIso.Main.c2bRU m' := by
+   unfold GraphIso.Main.c2bRU
+   gcongr
+-  all_goals omega
++  omega
+ 
+ @[gcongr only] theorem CostMono.Main_c2bRj {m m' jB jB' : ℕ} (h0 : m ≤ m') (h1 : jB ≤ jB') :
+     GraphIso.Main.c2bRj m jB ≤
+       GraphIso.Main.c2bRj m' jB' := by
+   unfold GraphIso.Main.c2bRj
+   gcongr
+-  all_goals omega
++  omega
+ 
+ @[gcongr only] theorem CostMono.Main_c3ClsCost {k k' m m' L L' : ℕ} (h0 : k ≤ k') (h1 : m ≤ m')
+     (h2 : L ≤ L') :
+@@ -1923,8 +1924,8 @@
+   unfold m5CasePt
+   gcongr
+   all_goals try omega
+-  all_goals try simp only [ssM5βns, ssM5β]
+-  all_goals try gcongr
++  simp only [ssM5βns, ssM5β]
++  gcongr
+ 
+ /-- `m5DispPt` is monotone in every size and datum except Case 2b's depth `j`, when `k'`, `m'`,
+ `mx'` and `my'` are positive and `j < nx', ny'`. -/
+--- a/GraphIso/Main/SimsM4.lean
++++ b/GraphIso/Main/SimsM4.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.Main.SimsRD
+@@ -95,12 +96,12 @@
+       (osGroup ssCtx.O N (msR n' N gs o) gs (msImgs n' N gs o)).2.1.length + 5 ≤ _
+     unfold stabCost
+     gcongr
+-    all_goals first | omega | exact Sims.buildCost_mono₂ (by omega) (hg.trans e)
++    first | omega | exact Sims.buildCost_mono₂ (by omega) (hg.trans e)
+   · change transCost (N + msR n' N gs o)
+       (osGroup ssCtx.O N (msR n' N gs o) gs (msImgs n' N gs o)).2.1.length + 5 ≤ _
+     unfold transCost
+     gcongr
+-    all_goals omega
++    omega
+ 
+ end LeafStab
+ 
+--- a/GraphIso/Programs/List.lean
++++ b/GraphIso/Programs/List.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.Cost.Spec
+@@ -270,7 +271,7 @@
+     Prog.Wf r Γ (mapList xs₁ f₁) (mapList xs₂ f₂) := by
+   unfold mapList
+   prog_wf
+-  all_goals exact hf _ (fun y hy => by simp [hy]) _ _ (by simp)
++  exact hf _ (fun y hy => by simp [hy]) _ _ (by simp)
+ 
+ theorem wf_mapArray {a' b' : Ty} {arr₁ : var₁ (.array a')} {arr₂ : var₂ (.array a')}
+     {f₁ : var₁ a' → Prog S rec var₁ b'} {f₂ : var₂ a' → Prog S rec var₂ b'}
+@@ -287,7 +288,7 @@
+     Prog.Wf r Γ (anyList xs₁ p₁) (anyList xs₂ p₂) := by
+   unfold anyList
+   prog_wf
+-  all_goals exact hp _ (fun y hy => by simp [hy]) _ _ (by simp)
++  exact hp _ (fun y hy => by simp [hy]) _ _ (by simp)
+ 
+ theorem wf_allList {a' : Ty} {xs₁ : var₁ (.list a')} {xs₂ : var₂ (.list a')}
+     {p₁ : var₁ a' → Prog S rec var₁ .bool} {p₂ : var₂ a' → Prog S rec var₂ .bool}
+@@ -295,7 +296,7 @@
+     Prog.Wf r Γ (allList xs₁ p₁) (allList xs₂ p₂) := by
+   unfold allList
+   prog_wf
+-  all_goals exact hp _ (fun y hy => by simp [hy]) _ _ (by simp)
++  exact hp _ (fun y hy => by simp [hy]) _ _ (by simp)
+ 
+ end Wf
+ 
+--- a/GraphIso/Pyber/CompA.lean
++++ b/GraphIso/Pyber/CompA.lean
+@@ -1,9 +1,10 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import Mathlib.GroupTheory.IsSubnormal
+ public import Mathlib.GroupTheory.Index
+ public import Mathlib.GroupTheory.Perm.Cycle.Type
+-public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
++public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
+ public import Mathlib.Data.ZMod.QuotientGroup
+ public import Mathlib.Data.Nat.Factorization.Basic
+ 
+--- a/GraphIso/Reductions/RestrictionProg.lean
++++ b/GraphIso/Reductions/RestrictionProg.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.Reductions.RestrictionData
+@@ -596,9 +597,7 @@
+   unfold restrictProg liftAnswerProg posProg restrictStrProg restrictCompProg restrictPermProg
+     mkWindow permOne permMul mapArray mapList
+   prog_wf
+-  all_goals first
+-    | exact Or.inl ⟨rfl, HEq.rfl⟩
+-    | exact hsub _ (fun y hy => by simp [hy]) _ _ (List.Mem.head _)
++  exact hsub _ (fun y hy => by simp [hy]) _ _ (List.Mem.head _)
+ 
+ end Wf
+ 
+--- a/GraphIso/Reductions/SequentialProg.lean
++++ b/GraphIso/Reductions/SequentialProg.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.Reductions.Data
+@@ -187,7 +188,7 @@
+     Prog.Wf r Γ (seqProg sub₁ xy₁ c₁ os₁) (seqProg sub₂ xy₂ c₂ os₂) := by
+   unfold seqProg seqStep mkWindow mapList
+   prog_wf
+-  all_goals exact hsub _ (fun y hy => by simp [hy]) _ _ (by simp)
++  exact hsub _ (fun y hy => by simp [hy]) _ _ (by simp)
+ 
+ end Wf
+ 
+--- a/GraphIso/SoJProg/DLTest.lean
++++ b/GraphIso/SoJProg/DLTest.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.SoJProg.Data
+@@ -1109,7 +1110,7 @@
+     Prog.Wf r Γ (findProg l₁ p₁) (findProg l₂ p₂) := by
+   unfold findProg
+   prog_wf
+-  all_goals exact hp _ (fun y hy => by simp [hy]) _ _ (by simp)
++  exact hp _ (fun y hy => by simp [hy]) _ _ (by simp)
+ 
+ theorem wf_takeProg {l₁ : var₁ (.list .nat)} {l₂ : var₂ (.list .nat)} {m₁ : var₁ .nat}
+     {m₂ : var₂ .nat} (hl : ⟨.list .nat, l₁, l₂⟩ ∈ Γ) (hm : ⟨.nat, m₁, m₂⟩ ∈ Γ) :
+--- a/GraphIso/SoJProg/WLSets.lean
++++ b/GraphIso/SoJProg/WLSets.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.SoJProg.Data
+@@ -259,17 +260,17 @@
+     rfl
+   · simp only [hi, hj, ↓reduceIte]
+     rw [sqAt_lt hi, sqAt_ge (by omega)]
+-    simp only [code]
++    simp only [SplitJohnson.code]
+     rw [hrel _ _ (by omega)]
+     simp [List.getD_eq_getElem?_getD, hi]
+   · simp only [hi, hj, ↓reduceIte]
+     rw [sqAt_ge (by omega), sqAt_lt hj]
+-    simp only [code]
++    simp only [SplitJohnson.code]
+     rw [hrel _ _ (by omega)]
+     simp [List.getD_eq_getElem?_getD, hj]
+   · simp only [hi, hj, ↓reduceIte]
+     rw [sqAt_ge (by omega), sqAt_ge (by omega)]
+-    simp only [code, extCells]
++    simp only [SplitJohnson.code, extCells]
+     have hm : setOf m (cs.get ⟨(y 0 : ℕ) - ps.length, by omega⟩) ∈ famOf m cs ∧
+         setOf m (cs.get ⟨(y 1 : ℕ) - ps.length, by omega⟩) ∈ famOf m cs :=
+       ⟨mem_famOf.2 ⟨_, List.get_mem _ _, rfl⟩, mem_famOf.2 ⟨_, List.get_mem _ _, rfl⟩⟩
+--- a/GraphIso/SoJTree/Frame.lean
++++ b/GraphIso/SoJTree/Frame.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.SoJTree.LeafData
+@@ -124,8 +125,8 @@
+     generalize (p 1).val = v at h1
+     rcases u with u | u <;> rcases v with v | v
+     · rfl
+-    · simp only [code, hA u v (Finset.inr_mem_disjSum.1 h1)]
+-    · simp only [code, hA v u (Finset.inr_mem_disjSum.1 h0)]
++    · simp only [SplitJohnson.code, hA u v (Finset.inr_mem_disjSum.1 h1)]
++    · simp only [SplitJohnson.code, hA v u (Finset.inr_mem_disjSum.1 h0)]
+     · rfl
+   · rfl
+ 
+@@ -1086,8 +1087,6 @@
+   split_ifs at h with h1 h2 h2
+   all_goals first
+     | exact congrArg Fin.val (Sum.inl_injective h)
+-    | exact absurd h Sum.inl_ne_inr
+-    | exact absurd h.symm Sum.inl_ne_inr
+     | (have := getD_inj_of_nodup hcs (u - m) (by omega) (v - m) (by omega)
+           (Sum.inr_injective h)
+        omega)
+--- a/GraphIso/SoJTree/StepProg.lean
++++ b/GraphIso/SoJTree/StepProg.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.SoJTree.Frame
+@@ -1512,20 +1513,17 @@
+   refine ⟨fun o h => ?_, fun opts kk h y => ?_⟩
+   · unfold cohSojD imprimTree at h
+     repeat' split at h
+-    all_goals first
++    all_goals try first
+       | (cases h; done)
+       | (cases h; exact sp_leafOK_partLeaf _ _ _)
+       | (cases h; trivial)
+-      | skip
+     · cases h
+       exact sp_leafOK_bipLeaf _ h₁ (by simp [hC₂]) fun l hl => by
+         obtain ⟨y, -, rfl⟩ := List.mem_map.1 hl
+         exact hcomp _ _
+   · unfold cohSojD imprimTree at h
+     repeat' split at h
+-    all_goals first
+-      | (cases h; done)
+-      | skip
++    all_goals try (cases h; done)
+     · cases h
+       exact sp_leafOK_bipLeaf _ h₁ ((List.length_map _).le.trans (hcomp _ _)) (hsing _)
+     · cases h
+@@ -2326,7 +2324,7 @@
+       simp
+     rw [this]
+     simp
+-  have hlt := Nat.pow_pred_clog_lt_self (by omega : 1 < k) (by omega : 1 < n)
++  have hlt := Nat.pow_pred_clog_lt_self k (by omega : 1 < n)
+   have hpos := Nat.clog_pos (by omega : 1 < k) (by omega : 1 < n)
+   have hc : k ^ Nat.clog k n ≤ k * n := by
+     have e : k ^ Nat.clog k n = k * k ^ (Nat.clog k n - 1) := by
+@@ -2837,7 +2835,7 @@
+   by_cases hn : n ≤ 1
+   · rw [Nat.clog_of_right_le_one hn]
+     exact Nat.zero_le _
+-  have h₁ := Nat.pow_pred_clog_lt_self (by norm_num : 1 < 2) (by omega : 1 < n)
++  have h₁ := Nat.pow_pred_clog_lt_self 2 (by omega : 1 < n)
+   have h₂ : (Nat.clog 2 n).pred < 2 ^ (Nat.clog 2 n).pred := Nat.lt_two_pow_self
+   rw [Nat.pred_eq_sub_one] at h₁ h₂
+   omega
+@@ -3426,13 +3424,13 @@
+     repeat' split at h
+     all_goals cases h
+     all_goals simp only [sp_LeafBlk, compPart, partLeaf, bipLeaf]
+-    all_goals first | exact hcomp _ | trivial | simp
++    all_goals first | exact hcomp _ | simp
+   · unfold cohSojD imprimTree at h
+     repeat' split at h
+     all_goals cases h
+     all_goals try (beta_reduce; unfold primLeaf; repeat' split)
+     all_goals simp only [sp_LeafBlk, colPartD, partLeaf, bipLeaf]
+-    all_goals first | exact hcol _ | trivial | simp
++    all_goals first | exact hcol _ | simp
+ 
+ /-- The leaves of `contI` are small. -/
+ theorem sp_contI_outSize {m t k : ℕ} {cs : List (List ℕ)} {D₁ D₂ C₁ : List ℕ}
+--- a/GraphIso/SoJTree/Trees.lean
++++ b/GraphIso/SoJTree/Trees.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.SoJTree.StepProg
+@@ -121,7 +122,7 @@
+     Nat.pair a b = (tr_key a b).1 * (tr_key a b).1 + (tr_key a b).2 ∧
+       (tr_key a b).2 ≤ 2 * (tr_key a b).1 := by
+   unfold tr_key Nat.pair
+-  split <;> constructor <;> (try simp) <;> omega
++  split <;> constructor <;> simp <;> omega
+ 
+ /-- Comparing pairs of colours by their codes, through the keys. -/
+ def tr_lt (p q : ℕ × ℕ) : Bool :=
+--- a/GraphIso/SplitJohnson/BipartiteCount.lean
++++ b/GraphIso/SplitJohnson/BipartiteCount.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.SplitJohnson.BipartiteBasic
+@@ -190,7 +191,7 @@
+     · rw [Nat.clog_of_right_le_one hn1, pow_zero]
+       nlinarith
+     · have hpos := Nat.clog_pos (by omega : 1 < v) (by omega : 1 < n)
+-      have hlt := Nat.pow_pred_clog_lt_self (by omega : 1 < v) (by omega : 1 < n)
++      have hlt := Nat.pow_pred_clog_lt_self v (by omega : 1 < n)
+       rw [Nat.pred_eq_sub_one] at hlt
+       have e : v ^ Nat.clog v n = v * v ^ (Nat.clog v n - 1) := by
+         rw [← pow_succ']
+--- a/GraphIso/Toolkit/Labels.lean
++++ b/GraphIso/Toolkit/Labels.lean
+@@ -1,3 +1,4 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import GraphIso.Toolkit.Base
+@@ -1007,7 +1008,7 @@
+     Prog.Wf r Γ (filterList xs₁ p₁) (filterList xs₂ p₂) := by
+   unfold filterList
+   prog_wf
+-  all_goals exact hp _ (fun y hy => by simp [hy]) _ _ (by simp)
++  exact hp _ (fun y hy => by simp [hy]) _ _ (by simp)
+ 
+ theorem wf_countList {a' : Ty} {xs₁ : var₁ (.list a')} {xs₂ : var₂ (.list a')}
+     {p₁ : var₁ a' → Prog S rec var₁ .bool} {p₂ : var₂ a' → Prog S rec var₂ .bool}
+@@ -1015,7 +1016,7 @@
+     Prog.Wf r Γ (countList xs₁ p₁) (countList xs₂ p₂) := by
+   unfold countList
+   prog_wf
+-  all_goals exact hp _ (fun y hy => by simp [hy]) _ _ (by simp)
++  exact hp _ (fun y hy => by simp [hy]) _ _ (by simp)
+ 
+ theorem wf_markProg {k₁ : var₁ .nat} {k₂ : var₂ .nat} {L₁ : var₁ (.list .nat)}
+     {L₂ : var₂ (.list .nat)} (hk : ⟨.nat, k₁, k₂⟩ ∈ Γ) (hL : ⟨.list .nat, L₁, L₂⟩ ∈ Γ) :
+@@ -1079,7 +1080,7 @@
+     Prog.Wf r Γ (mapLabelsProg L₁ w₁ f₁) (mapLabelsProg L₂ w₂ f₂) := by
+   unfold mapLabelsProg mapList
+   prog_wf
+-  all_goals exact hf _ (fun y hy => by simp [hy]) _ _ (by simp)
++  exact hf _ (fun y hy => by simp [hy]) _ _ (by simp)
+ 
+ end Wf
+ 
+--- a/GraphIso/Wielandt/Power.lean
++++ b/GraphIso/Wielandt/Power.lean
+@@ -1,8 +1,10 @@
++-- Adapted from troyjlee/graph-iso-lean (70d55e26) for Lean 4.36.0 and Mathlib fc4f59e577f.
+ module
+ 
+ public import Mathlib.GroupTheory.Perm.Cycle.Basic
+ public import Mathlib.GroupTheory.GroupAction.Period
+ public import Mathlib.Data.Nat.Factorization.Basic
++public import Mathlib.Data.Nat.GCD.BigOperators
+ public import Mathlib.RingTheory.Coprime.Lemmas
+ 
+ /-!
+@@ -39,7 +41,7 @@
+     rw [Finset.prod_insert har]
+     refine Nat.Coprime.mul_dvd_of_dvd_of_dvd ?_ (hd a (mem_insert_self _ _))
+       (ih (Set.Pairwise.mono (by simp) hs) fun b hb => hd b (mem_insert_of_mem hb))
+-    exact Nat.Coprime.prod_right fun b hb =>
++    exact Nat.coprime_prod_right_iff.mpr fun b hb =>
+       hs (by simp) (by simp [hb]) fun e => har (e ▸ hb)
+ 
+ /-- If `d ∣ M` and `d ∤ M / p` for a prime `p ∣ M`, then `p^{v_p(M)} ∣ d`. -/

@@ -1,0 +1,90 @@
+name = "Isomorphism"
+version = "1.0.0"
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "Cli"
+path = "../Cli"
+
+[[require]]
+name = "batteries"
+path = "../batteries"
+
+[[require]]
+name = "Qq"
+path = "../Qq"
+
+[[require]]
+name = "aesop"
+path = "../aesop"
+
+[[require]]
+name = "proofwidgets"
+path = "../proofwidgets"
+
+[[require]]
+name = "importGraph"
+path = "../importGraph"
+
+[[require]]
+name = "LeanSearchClient"
+path = "../LeanSearchClient"
+
+[[require]]
+name = "plausible"
+path = "../plausible"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "cfsg"
+path = "../cfsg"
+
+[[require]]
+name = "TauCeti"
+path = "../tau-ceti"
+
+[[require]]
+name = "MarotiOrdersOfPrimitiveGroups"
+path = "../MarotiOrdersOfPrimitiveGroups"
+
+[[require]]
+name = "graphIsomorphismLog2"
+path = "../GraphIsomorphismLog2"
+
+[[require]]
+name = "graphIso"
+path = "../graph-iso-lean"
+
+[[lean_lib]]
+name = "GIModel"
+globs = ["GIModel.+"]
+
+[[lean_lib]]
+name = "GITheory"
+globs = ["GITheory.+"]
+
+[[lean_lib]]
+name = "GIReduce"
+globs = ["GIReduce.+"]
+
+[[lean_lib]]
+name = "GIMachine"
+globs = ["GIMachine.+"]
+
+[[lean_lib]]
+name = "Isomorphism"
+globs = ["Isomorphism.+"]
+
+[[lean_lib]]
+name = "Integration"
+globs = ["Integration.+"]
+
+[[lean_lib]]
+name = "Equivalence"
+roots = ["Equivalence.Classification"]

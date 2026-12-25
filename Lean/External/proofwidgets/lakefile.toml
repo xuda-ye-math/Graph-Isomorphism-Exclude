@@ -1,0 +1,6 @@
+name = "proofwidgets"
+defaultTargets = ["ProofWidgets"]
+
+[[lean_lib]]
+name = "ProofWidgets"
+globs = ["ProofWidgets.+"]

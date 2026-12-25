@@ -1,0 +1,12 @@
+name = "aesop"
+defaultTargets = ["Aesop"]
+precompileModules = false
+platformIndependent = true
+
+[[require]]
+name = "batteries"
+path = "../batteries"
+
+[[lean_lib]]
+name = "Aesop"
+globs = ["Aesop.*"]

@@ -1,0 +1,6 @@
+name = "LeanSearchClient"
+defaultTargets = ["LeanSearchClient"]
+
+[[lean_lib]]
+name = "LeanSearchClient"
+globs = ["LeanSearchClient.*"]

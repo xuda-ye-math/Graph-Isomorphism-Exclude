@@ -22,6 +22,14 @@ The two graphs are the only inputs. The exponent of $n$ is independent of $h$, s
 
 If $\sigma$ is an isomorphism from $G$ to $H$, all such isomorphisms form the coset $\mathrm{Aut}(G)\sigma$ when maps are composed from left to right.
 
+### Lean verification
+
+**Lean 4 has verified [Theorem 1](Paper/main.pdf#page=3) and [Corollary 2.4](Paper/main.pdf#page=9).** The [graph theorem](Lean/GIE/Integration/Classification.lean#L18-L25) binds the running time and the complete output to one deterministic program. The two graphs may have different orders. The [hypergraph theorem](Lean/GIE/Integration/Classification.lean#L27-L35) charges for reading every incidence row, including repeated and empty edges.
+
+The [graph proof](Lean/GIE/Integration/Main.lean#L32-L43) states its classification hypothesis explicitly as `GI.CFSG`. The [bounded-degree library](Lean/External/Graph-Isomorphism/Equivalence/Classification.lean#L17-L24) derives it from [AxiomMath’s proof of the classification of finite simple groups](https://github.com/AxiomMath/CFSG) in the [Tau Ceti](https://github.com/TauCetiProject/TauCeti) formulation. The final theorems apply this proof and have no outstanding classification hypothesis.
+
+The [verification page](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/verification.html) presents the bit RAM and the Lean interfaces. The [verification guide](Lean/README.md#verification) and [build log](Lean/Build.log) distinguish the 503 modules compiled on 25 December 2026 from the reused GI and Mathlib libraries and the supplied classification artifacts.
+
 ### Why a small boundary matters
 
 [<img src="assets/boundary.svg" alt="The same four paths have leaves split three to one in the first graph and two to two in the second." width="440">](Paper/main.pdf#page=2)
@@ -47,7 +55,7 @@ The proof uses Neuen’s [structural results](Pseudo-Proofs/references.md#refere
 
 The [proof outline](Pseudo-Proofs/README.md#reading-order) has 22 numbered files in five chapters and a bibliography. Start with the [main theorem](Pseudo-Proofs/5_graphs/2_exclusion.md#5_graphs/2_exclusion::thm::exclusion) or follow its prerequisites in the [dependency graph](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Pseudo-Proofs/dependencies.html?graph=1). The [offline reader](Pseudo-Proofs/dependencies.html) searches 102 mathematical entries and 9 references by title, tag or page. Try **Proposition B.6** or **PDF 42**.
 
-Open [index.html](index.html) locally for the English homepage. Keep `Paper/` and `Pseudo-Proofs/` side by side for the links to the 57-page manuscript.
+Open the [homepage](index.html) or [Lean verification page](verification.html) locally. Keep `Paper/` and `Pseudo-Proofs/` side by side for the links to the 57-page manuscript.
 
 ## 中文
 
@@ -64,6 +72,14 @@ $$
 只需输入两个图，无需给出 $h$。$n$ 的指数与 $h$ 无关。只要 $h\le 2^{O(\sqrt{\log n})}$，算法就能在[多项式时间](Paper/main.pdf#page=6)内完成。[表 2](Paper/main.pdf#page=6) 给出了如何利用最大度、树宽、欧拉亏格或删除参数选取 $h$。例如，最大度不超过 $d$ 时可取 $h=d+2$。反过来，即使图中不含 $K_4$ 的细分，最大度仍可任意大。
 
 若 $\sigma$ 是从 $G$ 到 $H$ 的一个同构映射，则按从左到右复合映射的约定，从 $G$ 到 $H$ 的所有同构映射恰好组成陪集 $\mathrm{Aut}(G)\sigma$。
+
+### Lean 形式化验证
+
+**Lean 4 已验证[定理 1](Paper/main.pdf#page=3) 和[推论 2.4](Paper/main.pdf#page=9)。** [图同构定理](Lean/GIE/Integration/Classification.lean#L18-L25) 对同一个确定性程序证明了时间上界和完整输出的正确性。即使两图顶点数不同，也必须返回两组生成集。[超图同构定理](Lean/GIE/Integration/Classification.lean#L27-L35) 还计入了读取每一行关联矩阵的费用，包括重复边和空边。
+
+[图算法的证明](Lean/GIE/Integration/Main.lean#L32-L43) 将有限单群分类定理显式写成前提 `GI.CFSG`。[最大度项目的 Lean 库](Lean/External/Graph-Isomorphism/Equivalence/Classification.lean#L17-L24) 从 [AxiomMath](https://github.com/AxiomMath/CFSG) 已证明的 [Tau Ceti](https://github.com/TauCetiProject/TauCeti) 版本推出这一前提。最终定理已代入该证明，无需再假设分类定理。
+
+[验证页](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/verification-zh.html) 展示了比特 RAM 的计费方式和 Lean 定理接口。[复核指南](Lean/README.md#verification)和[构建日志](Lean/Build.log) 区分了 2026 年 12 月 25 日从源码编译的 503 个模块、复用的 GI 和 Mathlib 库，以及单独提供的分类定理编译产物。
 
 ### 小边界上的匹配问题
 
@@ -88,6 +104,6 @@ $$
 
 [证明提纲](Pseudo-Proofs/README.md#reading-order)共五章，含 22 个编号文件，另附参考文献。可以从[主定理](Pseudo-Proofs/5_graphs/2_exclusion.md#5_graphs/2_exclusion::thm::exclusion)读起，或在[交互式依赖图](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Pseudo-Proofs/dependencies.html?lang=zh&graph=1)中追溯前提。[离线阅读器](Pseudo-Proofs/dependencies.html?lang=zh)支持按标题、标签或页码检索 102 个数学条目和 9 条文献。可试搜 **命题 B.6** 或 **第 42 页**。
 
-在本地打开 [index-zh.html](index-zh.html) 即可浏览中文主页。请保持 `Paper/` 和 `Pseudo-Proofs/` 两个目录并列，以便跳转到 57 页手稿的对应页面。
+[中文主页](index-zh.html)和 [Lean 验证页](verification-zh.html)均可在本地打开。请保持 `Paper/` 和 `Pseudo-Proofs/` 两个目录并列，以便跳转到 57 页手稿的对应页面。
 
 Questions and corrections · 问题与建议请联系 [Xuda Ye](mailto:ye481@purdue.edu)。
